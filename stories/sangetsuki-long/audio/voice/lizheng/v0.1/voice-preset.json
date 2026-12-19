@@ -1,0 +1,1643 @@
+{
+  "_comment": "李徵角色音色预设，按台词 ID 指定（不再以文字为键，避免同名句歧义）。",
+  "character_id": "lizheng",
+  "display_name": "李徵",
+  "pronunciation_name": "李征",
+  "model": "speech-2.8-hd",
+  "voice_id": "Chinese (Mandarin)_Lyrical_Voice",
+  "voice_name": "抒情男声",
+  "api_tool": "connector__matrix__batch_text_to_audio",
+  "base_params": {
+    "speed": 0.92,
+    "pitch": -2,
+    "volume": 0.9,
+    "emotion": "neutral"
+  },
+  "pronunciation_layer": {
+    "李徵": "李征",
+    "袁傪": "袁俨",
+    "嗥": "嚎"
+  },
+  "delivery": {
+    "sample_rate_hz": 48000,
+    "bit_depth": 16,
+    "channels": 1,
+    "codec": "pcm_s16le",
+    "native": "MP3 32 kHz mono 128 kbps",
+    "convert_command": "afconvert -f WAVE -d LEI16@48000 -c 1 in.mp3 out.wav",
+    "global_gain_linear": 1.0,
+    "trim_lead_ms": 25,
+    "trim_tail_ms": 70,
+    "fade_out_ms": 110,
+    "reserve_ms": 160,
+    "group_gap_ms": 290
+  },
+  "lines": {
+    "P02-L01": {
+      "speaker": "草中人",
+      "page": "rustle",
+      "page_no": 2,
+      "text": "好险……好险。",
+      "start_ms": 2000,
+      "limit_ms": 12000,
+      "window_ms": 10000,
+      "clip_dur_ms": 5965.4,
+      "headroom_ms": 4074.6,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "好险……",
+          "page_start_ms": 2025.0,
+          "page_end_ms": 2955.7,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.72,
+            "emotion": "sad",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "好险。",
+          "page_start_ms": 7025.0,
+          "page_end_ms": 7688.1,
+          "gesture_target_ms": 7000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P03-L01": {
+      "speaker": "李徵",
+      "page": "old-friend",
+      "page_no": 3,
+      "text": "是我。陇西李徵。",
+      "start_ms": 0,
+      "limit_ms": 3000,
+      "window_ms": 3000,
+      "clip_dur_ms": 2759.0,
+      "headroom_ms": 281.0,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "是我。",
+          "page_start_ms": 25.0,
+          "page_end_ms": 1616.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "陇西李徵。",
+          "page_start_ms": 903.0,
+          "page_end_ms": 2475.4,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P03-L03": {
+      "speaker": "李徵",
+      "page": "old-friend",
+      "page_no": 3,
+      "text": "别过来。见了我，你就只记得这副模样了。",
+      "start_ms": 7000,
+      "limit_ms": 13000,
+      "window_ms": 6000,
+      "clip_dur_ms": 4030.9,
+      "headroom_ms": 2009.1,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "别过来。",
+          "page_start_ms": 7025.0,
+          "page_end_ms": 8568.7,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "见了我，你就只记得这副模样了。",
+          "page_start_ms": 8019.6,
+          "page_end_ms": 10755.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P03-L05": {
+      "speaker": "李徵",
+      "page": "old-friend",
+      "page_no": 3,
+      "text": "你倒是一点没变。",
+      "start_ms": 16000,
+      "limit_ms": 19000,
+      "window_ms": 3000,
+      "clip_dur_ms": 1595.5,
+      "headroom_ms": 1444.5,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "你倒是一点没变。",
+          "page_start_ms": 16025.0,
+          "page_end_ms": 17323.9,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P03-L07": {
+      "speaker": "李徵",
+      "page": "old-friend",
+      "page_no": 3,
+      "text": "也有人叫我的名字。袁傪，还记得长安放榜那天，你怎么叫我的吗？",
+      "start_ms": 25000,
+      "limit_ms": 32000,
+      "window_ms": 7000,
+      "clip_dur_ms": 6777.8,
+      "headroom_ms": 262.2,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "也有人叫我的名字。",
+          "page_start_ms": 25025.0,
+          "page_end_ms": 27551.7,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "袁傪，还记得长安放榜那天，你怎么叫我的吗？",
+          "page_start_ms": 27108.9,
+          "page_end_ms": 31503.4,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P04-L01": {
+      "speaker": "李徵",
+      "page": "golden-years",
+      "page_no": 4,
+      "text": "离家那天，天也还没亮。多少年，我都是这时候起来读书的。",
+      "start_ms": 0,
+      "limit_ms": 8000,
+      "window_ms": 8000,
+      "clip_dur_ms": 6515.7,
+      "headroom_ms": 1524.3,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "离家那天，天也还没亮。",
+          "page_start_ms": 25.0,
+          "page_end_ms": 2380.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "多少年，我都是这时候起来读书的。",
+          "page_start_ms": 3025.0,
+          "page_end_ms": 6235.1,
+          "gesture_target_ms": 3000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P04-L02": {
+      "speaker": "李徵",
+      "page": "golden-years",
+      "page_no": 4,
+      "text": "放榜那天，我站在人堆外头，没敢往里挤。",
+      "start_ms": 8000,
+      "limit_ms": 12000,
+      "window_ms": 4000,
+      "clip_dur_ms": 4039.8,
+      "headroom_ms": 0.2,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "放榜那天，我站在人堆外头，没敢往里挤。",
+          "page_start_ms": 8025.0,
+          "page_end_ms": 11759.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.96
+          }
+        }
+      ]
+    },
+    "P04-L04": {
+      "speaker": "李徵",
+      "page": "golden-years",
+      "page_no": 4,
+      "text": "我听见了。偏要等你喊第三声，才肯回头。",
+      "start_ms": 15500,
+      "limit_ms": 19100,
+      "window_ms": 3600,
+      "clip_dur_ms": 3496.6,
+      "headroom_ms": 143.4,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我听见了。",
+          "page_start_ms": 15525.0,
+          "page_end_ms": 18722.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "偏要等你喊第三声，才肯回头。",
+          "page_start_ms": 16647.5,
+          "page_end_ms": 18722.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 1.3
+          }
+        }
+      ]
+    },
+    "P04-L06": {
+      "speaker": "李徵",
+      "page": "golden-years",
+      "page_no": 4,
+      "text": "后来我做了江南尉。每天回家，孩子都要学他娘的样子，替我接官帽。手举得老高，还是够不着。",
+      "start_ms": 23500,
+      "limit_ms": 40000,
+      "window_ms": 16500,
+      "clip_dur_ms": 15091.6,
+      "headroom_ms": 1448.3,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "后来我做了江南尉。",
+          "page_start_ms": 23525.0,
+          "page_end_ms": 25342.7,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "每天回家，孩子都要学他娘的样子，替我接官帽。",
+          "page_start_ms": 27025.0,
+          "page_end_ms": 31969.6,
+          "gesture_target_ms": 27000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "手举得老高，还是够不着。",
+          "page_start_ms": 35525.0,
+          "page_end_ms": 38307.1,
+          "gesture_target_ms": 35500,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P04-L07": {
+      "speaker": "李徵",
+      "page": "golden-years",
+      "page_no": 4,
+      "text": "我就蹲下来。",
+      "start_ms": 40000,
+      "limit_ms": 44000,
+      "window_ms": 4000,
+      "clip_dur_ms": 1238.2,
+      "headroom_ms": 2801.8,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我就蹲下来。",
+          "page_start_ms": 40025.0,
+          "page_end_ms": 40961.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P05-L01": {
+      "speaker": "李徵",
+      "page": "unsent",
+      "page_no": 5,
+      "text": "可到了衙门里，见了那些人，我连腰也不肯弯一弯。",
+      "start_ms": 0,
+      "limit_ms": 9000,
+      "window_ms": 9000,
+      "clip_dur_ms": 6980.5,
+      "headroom_ms": 2059.5,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "可到了衙门里，见了那些人，",
+          "page_start_ms": 25.0,
+          "page_end_ms": 2540.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "我连腰也不肯弯一弯。",
+          "page_start_ms": 4025.0,
+          "page_end_ms": 6703.1,
+          "gesture_target_ms": 4000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P05-L02": {
+      "speaker": "李徵",
+      "page": "unsent",
+      "page_no": 5,
+      "text": "我辞了官。总以为往后一百年，还会有人念我的诗。",
+      "start_ms": 9000,
+      "limit_ms": 17000,
+      "window_ms": 8000,
+      "clip_dur_ms": 7732.5,
+      "headroom_ms": 307.5,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我辞了官。",
+          "page_start_ms": 9025.0,
+          "page_end_ms": 9896.3,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "总以为往后一百年，还会有人念我的诗。",
+          "page_start_ms": 11525.0,
+          "page_end_ms": 16461.4,
+          "gesture_target_ms": 11500,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P05-L03": {
+      "speaker": "李徵",
+      "page": "unsent",
+      "page_no": 5,
+      "text": "有一回，我挑了几首最得意的，想寄给你。信都写好了。写到末尾，“请指正”……",
+      "start_ms": 17000,
+      "limit_ms": 30300,
+      "window_ms": 13300,
+      "clip_dur_ms": 9066.8,
+      "headroom_ms": 4273.2,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "有一回，我挑了几首最得意的，想寄给你。",
+          "page_start_ms": 17025.0,
+          "page_end_ms": 21387.3,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "信都写好了。",
+          "page_start_ms": 22025.0,
+          "page_end_ms": 24636.4,
+          "gesture_target_ms": 22000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "写到末尾，",
+          "page_start_ms": 22025.0,
+          "page_end_ms": 25793.0,
+          "gesture_target_ms": 23600,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "“请指正”……",
+          "page_start_ms": 25025.0,
+          "page_end_ms": 25793.0,
+          "gesture_target_ms": 25000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P05-L04": {
+      "speaker": "李徵",
+      "page": "unsent",
+      "page_no": 5,
+      "text": "袁傪，你可曾收到过我的诗？",
+      "start_ms": 30300,
+      "limit_ms": 34000,
+      "window_ms": 3700,
+      "clip_dur_ms": 3531.7,
+      "headroom_ms": 208.3,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "袁傪，你可曾收到过我的诗？",
+          "page_start_ms": 30325.0,
+          "page_end_ms": 33552.9,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P06-L01": {
+      "speaker": "李徵",
+      "page": "eastbound",
+      "page_no": 6,
+      "text": "几年过去，诗名没挣来，家里的米也快吃尽了。为了妻儿的衣食，我只得再度东下，补一个地方小吏的缺。",
+      "start_ms": 0,
+      "limit_ms": 12000,
+      "window_ms": 12000,
+      "clip_dur_ms": 11114.6,
+      "headroom_ms": 925.4,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "几年过去，诗名没挣来，家里的米也快吃尽了。",
+          "page_start_ms": 25.0,
+          "page_end_ms": 4505.2,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "为了妻儿的衣食，我只得再度东下，",
+          "page_start_ms": 5025.0,
+          "page_end_ms": 8111.4,
+          "gesture_target_ms": 5000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "补一个地方小吏的缺。",
+          "page_start_ms": 9025.0,
+          "page_end_ms": 10844.3,
+          "gesture_target_ms": 9000,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P06-L02": {
+      "speaker": "李徵",
+      "page": "eastbound",
+      "page_no": 6,
+      "text": "说到底，我对自己的诗，也有些灰心了。",
+      "start_ms": 12000,
+      "limit_ms": 16600,
+      "window_ms": 4600,
+      "clip_dur_ms": 3903.2,
+      "headroom_ms": 736.8,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "说到底，我对自己的诗，也有些灰心了。",
+          "page_start_ms": 12025.0,
+          "page_end_ms": 15633.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P06-L03": {
+      "speaker": "李徵",
+      "page": "eastbound",
+      "page_no": 6,
+      "text": "当年同榜的几个人，早已坐到了上头。如今，其中一个把公文递给我，说了声——",
+      "start_ms": 16600,
+      "limit_ms": 26000,
+      "window_ms": 9400,
+      "clip_dur_ms": 8790.1,
+      "headroom_ms": 649.9,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "当年同榜的几个人，早已坐到了上头。",
+          "page_start_ms": 16625.0,
+          "page_end_ms": 19897.7,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "如今，其中一个把公文递给我，说了声——",
+          "page_start_ms": 21325.0,
+          "page_end_ms": 25119.8,
+          "gesture_target_ms": 21300,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P06-L05": {
+      "speaker": "李徵",
+      "page": "eastbound",
+      "page_no": 6,
+      "text": "我弯下腰，双手接了。",
+      "start_ms": 28100,
+      "limit_ms": 32000,
+      "window_ms": 3900,
+      "clip_dur_ms": 2411.2,
+      "headroom_ms": 1528.8,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我弯下腰，双手接了。",
+          "page_start_ms": 28125.0,
+          "page_end_ms": 30235.2,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P07-L01": {
+      "speaker": "李徵",
+      "page": "riverside",
+      "page_no": 7,
+      "text": "夜宿汝水边。",
+      "start_ms": 0,
+      "limit_ms": 1500,
+      "window_ms": 1500,
+      "clip_dur_ms": 1579.2,
+      "headroom_ms": -39.2,
+      "fits_window": false,
+      "groups": [
+        {
+          "text": "夜宿汝水边。",
+          "page_start_ms": 25.0,
+          "page_end_ms": 1300.5,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 1.45
+          }
+        }
+      ]
+    },
+    "P07-L03": {
+      "speaker": "李徵",
+      "page": "riverside",
+      "page_no": 7,
+      "text": "我应了一声，推开门。门外没人。",
+      "start_ms": 3000,
+      "limit_ms": 9300,
+      "window_ms": 6300,
+      "clip_dur_ms": 5541.3,
+      "headroom_ms": 798.7,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我应了一声，推开门。",
+          "page_start_ms": 3025.0,
+          "page_end_ms": 4985.4,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "门外没人。",
+          "page_start_ms": 7325.0,
+          "page_end_ms": 8263.8,
+          "gesture_target_ms": 7300,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P07-L05": {
+      "speaker": "李徵",
+      "page": "riverside",
+      "page_no": 7,
+      "text": "我追了出去。",
+      "start_ms": 10750,
+      "limit_ms": 14600,
+      "window_ms": 3850,
+      "clip_dur_ms": 1182.3,
+      "headroom_ms": 2707.6,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我追了出去。",
+          "page_start_ms": 10775.0,
+          "page_end_ms": 11660.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P07-L06": {
+      "speaker": "李徵",
+      "page": "riverside",
+      "page_no": 7,
+      "text": "跃过溪石，双手一撑地，我竟没再站起来。",
+      "start_ms": 14600,
+      "limit_ms": 25000,
+      "window_ms": 10400,
+      "clip_dur_ms": 4708.8,
+      "headroom_ms": 5731.2,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "跃过溪石，双手一撑地，",
+          "page_start_ms": 14625.0,
+          "page_end_ms": 19034.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "我竟没再站起来。",
+          "page_start_ms": 17625.0,
+          "page_end_ms": 19034.1,
+          "gesture_target_ms": 17600,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P08-L01": {
+      "speaker": "李徵",
+      "page": "night-eyes",
+      "page_no": 8,
+      "text": "我在林子里跑，越跑越快。",
+      "start_ms": 0,
+      "limit_ms": 4000,
+      "window_ms": 4000,
+      "clip_dur_ms": 2612.3,
+      "headroom_ms": 1427.7,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我在林子里跑，越跑越快。",
+          "page_start_ms": 25.0,
+          "page_end_ms": 2333.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P08-L02": {
+      "speaker": "李徵",
+      "page": "night-eyes",
+      "page_no": 8,
+      "text": "那么高的石头，轻轻一纵，就过去了。",
+      "start_ms": 4000,
+      "limit_ms": 13000,
+      "window_ms": 9000,
+      "clip_dur_ms": 4161.3,
+      "headroom_ms": 4878.7,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "那么高的石头，轻轻一纵，就过去了。",
+          "page_start_ms": 4025.0,
+          "page_end_ms": 7889.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P08-L03": {
+      "speaker": "李徵",
+      "page": "night-eyes",
+      "page_no": 8,
+      "text": "我俯下身去喝水。水里那双眼睛，也凑了过来。",
+      "start_ms": 13000,
+      "limit_ms": 19000,
+      "window_ms": 6000,
+      "clip_dur_ms": 5196.6,
+      "headroom_ms": 843.4,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我俯下身去喝水。",
+          "page_start_ms": 13025.0,
+          "page_end_ms": 16691.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "水里那双眼睛，也凑了过来。",
+          "page_start_ms": 15096.5,
+          "page_end_ms": 17921.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P08-L04": {
+      "speaker": "李徵",
+      "page": "night-eyes",
+      "page_no": 8,
+      "text": "我是人，还是兽？",
+      "start_ms": 19000,
+      "limit_ms": 21000,
+      "window_ms": 2000,
+      "clip_dur_ms": 1955.1,
+      "headroom_ms": 84.9,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我是人，还是兽？",
+          "page_start_ms": 19025.0,
+          "page_end_ms": 20677.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.96
+          }
+        }
+      ]
+    },
+    "P08-L05": {
+      "speaker": "李徵",
+      "page": "night-eyes",
+      "page_no": 8,
+      "text": "每天，还有几个时辰，我能说人话。可这几个时辰，越来越短。",
+      "start_ms": 21000,
+      "limit_ms": 27000,
+      "window_ms": 6000,
+      "clip_dur_ms": 5614.9,
+      "headroom_ms": 425.0,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "每天，还有几个时辰，我能说人话。",
+          "page_start_ms": 21025.0,
+          "page_end_ms": 25282.4,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 1.08
+          }
+        },
+        {
+          "text": "可这几个时辰，越来越短。",
+          "page_start_ms": 24086.0,
+          "page_end_ms": 26340.5,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P08-L06": {
+      "speaker": "李徵",
+      "page": "night-eyes",
+      "page_no": 8,
+      "text": "起先我总问，我怎么会变成一头虎？",
+      "start_ms": 27000,
+      "limit_ms": 31600,
+      "window_ms": 4600,
+      "clip_dur_ms": 3989.2,
+      "headroom_ms": 650.8,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "起先我总问，我怎么会变成一头虎？",
+          "page_start_ms": 27025.0,
+          "page_end_ms": 30718.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P08-L07": {
+      "speaker": "李徵",
+      "page": "night-eyes",
+      "page_no": 8,
+      "text": "后来却想……我从前，怎么会是个人呢？",
+      "start_ms": 31600,
+      "limit_ms": 36000,
+      "window_ms": 4400,
+      "clip_dur_ms": 3955.9,
+      "headroom_ms": 484.1,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "后来却想……我从前，怎么会是个人呢？",
+          "page_start_ms": 31625.0,
+          "page_end_ms": 35278.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P09-L02": {
+      "speaker": "李徵",
+      "page": "dictation",
+      "page_no": 9,
+      "text": "哎。",
+      "start_ms": 1000,
+      "limit_ms": 2000,
+      "window_ms": 1000,
+      "clip_dur_ms": 632.8,
+      "headroom_ms": 407.2,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "哎。",
+          "page_start_ms": 1025.0,
+          "page_end_ms": 1356.2,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P09-L03": {
+      "speaker": "李徵",
+      "page": "dictation",
+      "page_no": 9,
+      "text": "我写过几百首诗，如今只记得几十首了。你肯替我留下来吗？",
+      "start_ms": 2000,
+      "limit_ms": 9000,
+      "window_ms": 7000,
+      "clip_dur_ms": 6260.4,
+      "headroom_ms": 779.6,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我写过几百首诗，如今只记得几十首了。",
+          "page_start_ms": 2025.0,
+          "page_end_ms": 7988.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "你肯替我留下来吗？",
+          "page_start_ms": 6243.6,
+          "page_end_ms": 7988.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P09-L07": {
+      "speaker": "李徵",
+      "page": "dictation",
+      "page_no": 9,
+      "text": "可笑吧。到了这步田地，还梦见长安有人把我的诗集摆在案头。",
+      "start_ms": 27000,
+      "limit_ms": 34000,
+      "window_ms": 7000,
+      "clip_dur_ms": 6531.1,
+      "headroom_ms": 508.8,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "可笑吧。",
+          "page_start_ms": 27025.0,
+          "page_end_ms": 29258.7,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "到了这步田地，还梦见长安有人把我的诗集摆在案头。",
+          "page_start_ms": 28130.3,
+          "page_end_ms": 33245.0,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P09-L08": {
+      "speaker": "李徵",
+      "page": "dictation",
+      "page_no": 9,
+      "text": "容我再吟一首，证明这头虎的身子里，李徵还在。",
+      "start_ms": 34000,
+      "limit_ms": 41000,
+      "window_ms": 7000,
+      "clip_dur_ms": 5321.9,
+      "headroom_ms": 1718.1,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "容我再吟一首，证明这头虎的身子里，李徵还在。",
+          "page_start_ms": 34025.0,
+          "page_end_ms": 39051.9,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P09-L10": {
+      "speaker": "李徵",
+      "page": "dictation",
+      "page_no": 9,
+      "text": "此夕溪山对明月，不成长啸但成嗥。",
+      "start_ms": 48000,
+      "limit_ms": 55000,
+      "window_ms": 7000,
+      "clip_dur_ms": 4978.2,
+      "headroom_ms": 2061.8,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "此夕溪山对明月，不成长啸但成嗥。",
+          "page_start_ms": 48025.0,
+          "page_end_ms": 52707.4,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P10-L01": {
+      "speaker": "李徵",
+      "page": "pearl",
+      "page_no": 10,
+      "text": "袁傪，我从前想做个诗人，却不肯拜师，也不肯拿自己的诗去跟人切磋。你知道我怕什么吗？",
+      "start_ms": 0,
+      "limit_ms": 11000,
+      "window_ms": 11000,
+      "clip_dur_ms": 9298.9,
+      "headroom_ms": 1741.1,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "袁傪，我从前想做个诗人，却不肯拜师，也不肯拿自己的诗去跟人切磋。",
+          "page_start_ms": 25.0,
+          "page_end_ms": 9028.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "你知道我怕什么吗？",
+          "page_start_ms": 7751.4,
+          "page_end_ms": 9028.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P10-L02": {
+      "speaker": "李徵",
+      "page": "pearl",
+      "page_no": 10,
+      "text": "我怕自己原来并非明珠，便不敢下苦功去琢磨。可我心里又有几分相信，自己毕竟是颗明珠，便不肯同瓦砾一道，碌碌度日。",
+      "start_ms": 11000,
+      "limit_ms": 27000,
+      "window_ms": 16000,
+      "clip_dur_ms": 14331.7,
+      "headroom_ms": 1708.3,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我怕自己原来并非明珠，便不敢下苦功去琢磨。",
+          "page_start_ms": 11025.0,
+          "page_end_ms": 19411.2,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "可我心里又有几分相信，自己毕竟是颗明珠，便不肯同瓦砾一道，碌碌度日。",
+          "page_start_ms": 17046.8,
+          "page_end_ms": 25050.5,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P10-L03": {
+      "speaker": "李徵",
+      "page": "pearl",
+      "page_no": 10,
+      "text": "就这样，我一天比一天远离人世，疏远朋友。心里的愤懑和羞恨，倒把我那点怯懦的自尊心，一天天喂大了。",
+      "start_ms": 27000,
+      "limit_ms": 42000,
+      "window_ms": 15000,
+      "clip_dur_ms": 11852.6,
+      "headroom_ms": 3187.4,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "就这样，我一天比一天远离人世，疏远朋友。",
+          "page_start_ms": 27025.0,
+          "page_end_ms": 34031.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "心里的愤懑和羞恨，倒把我那点怯懦的自尊心，一天天喂大了。",
+          "page_start_ms": 31853.3,
+          "page_end_ms": 38574.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P10-L04": {
+      "speaker": "李徵",
+      "page": "pearl",
+      "page_no": 10,
+      "text": "听说，世上的人，个个都是驯兽师。各人要驯的那头猛兽，就是自己的性情。",
+      "start_ms": 42000,
+      "limit_ms": 53000,
+      "window_ms": 11000,
+      "clip_dur_ms": 7952.3,
+      "headroom_ms": 3087.7,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "听说，世上的人，个个都是驯兽师。",
+          "page_start_ms": 42025.0,
+          "page_end_ms": 48011.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "各人要驯的那头猛兽，就是自己的性情。",
+          "page_start_ms": 46105.3,
+          "page_end_ms": 49676.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P10-L05": {
+      "speaker": "李徵",
+      "page": "pearl",
+      "page_no": 10,
+      "text": "我的那头猛兽，就是那份自高自大的羞耻心。",
+      "start_ms": 53000,
+      "limit_ms": 61000,
+      "window_ms": 8000,
+      "clip_dur_ms": 5780.4,
+      "headroom_ms": 2259.6,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我的那头猛兽，就是那份自高自大的羞耻心。",
+          "page_start_ms": 53025.0,
+          "page_end_ms": 58509.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P10-L06": {
+      "speaker": "李徵",
+      "page": "pearl",
+      "page_no": 10,
+      "text": "是虎啊。",
+      "start_ms": 61000,
+      "limit_ms": 63000,
+      "window_ms": 2000,
+      "clip_dur_ms": 1452.0,
+      "headroom_ms": 588.0,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "是虎啊。",
+          "page_start_ms": 61025.0,
+          "page_end_ms": 62166.7,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P10-L07": {
+      "speaker": "李徵",
+      "page": "pearl",
+      "page_no": 10,
+      "text": "它毁了我，苦了我的妻儿，伤了我的朋友。到头来，连我这副皮相，也照着我内心的样子长成了。",
+      "start_ms": 63000,
+      "limit_ms": 75000,
+      "window_ms": 12000,
+      "clip_dur_ms": 10670.5,
+      "headroom_ms": 1369.5,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "它毁了我，苦了我的妻儿，伤了我的朋友。",
+          "page_start_ms": 63025.0,
+          "page_end_ms": 68466.9,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "到头来，连我这副皮相，也照着我内心的样子长成了。",
+          "page_start_ms": 67674.8,
+          "page_end_ms": 73390.8,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P11-L01": {
+      "speaker": "李徵",
+      "page": "farewell",
+      "page_no": 11,
+      "text": "还有一件事。你从岭南回来，劳你去一趟我家。只说我已经死了。今晚的事……别告诉他们。",
+      "start_ms": 0,
+      "limit_ms": 12000,
+      "window_ms": 12000,
+      "clip_dur_ms": 9213.7,
+      "headroom_ms": 2826.3,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "还有一件事。",
+          "page_start_ms": 25.0,
+          "page_end_ms": 2639.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "你从岭南回来，劳你去一趟我家。",
+          "page_start_ms": 1337.1,
+          "page_end_ms": 6534.4,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "只说我已经死了。",
+          "page_start_ms": 4893.1,
+          "page_end_ms": 7786.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "今晚的事……别告诉他们。",
+          "page_start_ms": 6927.4,
+          "page_end_ms": 8938.0,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P11-L02": {
+      "speaker": "李徵",
+      "page": "farewell",
+      "page_no": 11,
+      "text": "往后，别让我的妻儿挨饿受冻。",
+      "start_ms": 12000,
+      "limit_ms": 18000,
+      "window_ms": 6000,
+      "clip_dur_ms": 3488.7,
+      "headroom_ms": 2551.3,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "往后，别让我的妻儿挨饿受冻。",
+          "page_start_ms": 12025.0,
+          "page_end_ms": 15218.4,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P11-L04": {
+      "speaker": "李徵",
+      "page": "farewell",
+      "page_no": 11,
+      "text": "我若还是个人，头一件就该托你办这件事的。",
+      "start_ms": 21000,
+      "limit_ms": 27000,
+      "window_ms": 6000,
+      "clip_dur_ms": 4291.6,
+      "headroom_ms": 1748.4,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我若还是个人，头一件就该托你办这件事的。",
+          "page_start_ms": 21025.0,
+          "page_end_ms": 25021.5,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P11-L05": {
+      "speaker": "李徵",
+      "page": "farewell",
+      "page_no": 11,
+      "text": "袁傪，回来时，千万别再走这条路。我怕那时，已经认不得你了。",
+      "start_ms": 27000,
+      "limit_ms": 34000,
+      "window_ms": 7000,
+      "clip_dur_ms": 6715.0,
+      "headroom_ms": 325.0,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "袁傪，回来时，千万别再走这条路。",
+          "page_start_ms": 27025.0,
+          "page_end_ms": 31796.6,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        },
+        {
+          "text": "我怕那时，已经认不得你了。",
+          "page_start_ms": 30861.2,
+          "page_end_ms": 33443.5,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P11-L07": {
+      "speaker": "李徵",
+      "page": "farewell",
+      "page_no": 11,
+      "text": "再走一百步，有座小丘。到了丘上，回头看我一眼。",
+      "start_ms": 35000,
+      "limit_ms": 40000,
+      "window_ms": 5000,
+      "clip_dur_ms": 5037.6,
+      "headroom_ms": 2.4,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "再走一百步，有座小丘。",
+          "page_start_ms": 35025.0,
+          "page_end_ms": 38304.1,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 1.08
+          }
+        },
+        {
+          "text": "到了丘上，回头看我一眼。",
+          "page_start_ms": 37495.1,
+          "page_end_ms": 39751.0,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    },
+    "P11-L09": {
+      "speaker": "李徵",
+      "page": "farewell",
+      "page_no": 11,
+      "text": "我怕你不看这一眼，还会回来找我。",
+      "start_ms": 43000,
+      "limit_ms": 49000,
+      "window_ms": 6000,
+      "clip_dur_ms": 3625.6,
+      "headroom_ms": 2414.3,
+      "fits_window": true,
+      "groups": [
+        {
+          "text": "我怕你不看这一眼，还会回来找我。",
+          "page_start_ms": 43025.0,
+          "page_end_ms": 46355.5,
+          "gesture_target_ms": null,
+          "params": {
+            "pitch": -2,
+            "volume": 0.9,
+            "emotion": "neutral",
+            "speed": 0.92
+          }
+        }
+      ]
+    }
+  }
+}
