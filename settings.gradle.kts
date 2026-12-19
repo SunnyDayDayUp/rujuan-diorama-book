@@ -30,3 +30,5 @@ dependencyResolutionManagement {
 rootProject.name = "Rujuan"
 
 include(":app")
+
+project(":app").projectDir = file("pico/app")

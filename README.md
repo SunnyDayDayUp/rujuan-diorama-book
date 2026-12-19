@@ -38,12 +38,11 @@ cd rujuan-diorama-book
 准备 JDK 21、Android SDK 35 和 Python 3，设置 `JAVA_HOME` 和 `ANDROID_HOME`。以下命令从仓库根目录执行。
 
 ```sh
-cd pico
-./gradlew :app:testDebugUnitTest :app:assembleDebug
-python3 ../pipeline/verify_reader.py app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:testDebugUnitTest assembleRelease
+python3 pipeline/verify_reader.py pico/app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-输出为 `pico/app/build/outputs/apk/debug/app-debug.apk`。校验脚本会逐页检查正文、语音、字幕时间轴、三维场景和动画时长。
+云端构建从仓库根目录运行，发布签名交给平台。本地调试可执行 `./gradlew :app:assembleDebug`。校验脚本会逐页检查正文、语音、字幕时间轴、三维场景和动画时长。
 
 ### 桌面制作与审阅
 
@@ -56,6 +55,8 @@ npm start
 ```
 
 工作台使用 Electron 和 Three.js，支持编辑分页、切换美术稿、预览人物动作和在三维场景中添加批注。`npm start` 会先构建预览器。
+
+更新书页或全景模型后，先在根目录执行 `python3 pipeline/prepare_spatial.py`，提交更新后的 `pico/spatial/`。Gradle 直接使用预处理后的姿态和林地模型。
 
 ## 项目导航
 

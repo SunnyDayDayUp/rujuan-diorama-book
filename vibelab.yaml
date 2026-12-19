@@ -1,0 +1,51 @@
+app:
+  id: "7720803273506291752"
+  name: 入卷
+  slogan: 翻开纸上山河，听故人隔草叙旧。最后一页，回头望见山下的虎。
+  description: |-
+    一本书，可以把你带到故事中的哪一步？
+
+    《入卷》是一款为 PICO 设计的空间立体绘本应用。第一册改编自中岛敦的《山月记》。从书柜取出书，轻点封面，月下的山路沿着书脊展开。白马越走越近，芒草里传来一句「好险」。袁傪在这里认出了旧友李徵。
+
+    前十一页，你在书外看两人隔草叙旧。把书拉近，可以细看衣袖、马灯和草叶的动作。停在一页，可以听李徵从长安的得意说到汝水边的惊惧。临别时，他请故人走上一座小丘，再回头看他一眼。
+
+    翻到末页，你站在了袁傪的位置。请回头往山下望。虎在林缘徘徊，仰起头，最后隐入草丛。眼前又剩一本书，书里只余空山。
+
+    - 捏住书脊向外拉，点书名开卷。左右挥手或点箭头翻页。
+    - 双手拉开或收拢调节大小，也可以调整书页朝向和俯仰。
+    - 开启朗读听分角色对白，静音时阅读竖排字幕。每一页都可重播。
+    - 全书可离线阅读。末页全景需要头显位姿追踪，追踪不可用时保留微缩纸景。
+  tags:
+    - vibelab_server_vibe_app_tag_media_entertainment
+  category: application
+  icon: assets/icon.jpg
+  landscape: assets/landscape.jpg
+  detail_images:
+    - assets/detail-1.jpg
+    - assets/detail-2.jpg
+    - assets/detail-3.jpg
+    - assets/detail-4.jpg
+    - assets/detail-5.jpg
+  videos:
+    - file: assets/moon-road.mp4
+      cover: assets/moon-cover.jpg
+    - file: assets/tiger.mp4
+      cover: assets/tiger-cover.jpg
+version:
+  name: "1.2"
+  notes: |-
+    - 收录《山月记》十二页立体绘本，支持从书柜取书、手势翻页和双手缩放。
+    - 前十一页加入分角色朗读和逐句字幕，可在本页重播，也可静音阅读。
+    - 在第十二页以袁傪的视角回望山林，观看虎徘徊后走入密林，再回到纸景。
+    - 支持离线阅读，提供书页朝向、俯仰和工具条间距调节。
+build:
+  repo_url: https://github.com/SunnyDayDayUp/rujuan-diorama-book
+  repo_visibility: public
+  tech_stack: android_spatial
+  ai_tool: Codex CLI
+  ai_model: GPT-6
+  features:
+    - hand_tracking
+    - mixed_reality
+  teammates:
+    - ronghua
