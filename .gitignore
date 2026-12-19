@@ -24,3 +24,11 @@ studio/web/eastbound/player.js
 *.aab
 studio/output/
 stories/*/audio/voice/*/*.zip
+
+# Vibe Lab local publishing assets and state
+/assets/
+/.vibelab/
+/.gradle/
+/.kotlin/
+/build/
+/local.properties

@@ -6,7 +6,7 @@
 
 前十一页，读者在书外看袁傪走进山中，听一位旧友隔着芒草讲述自己的一生。翻开最后一页，书从眼前消失。读者站在袁傪的位置，回过头，才看见山下那只虎。
 
-[**下载 PICO 体验版 APK**](https://github.com/SunnyDayDayUp/rujuan-diorama-book/releases/download/v1.2.0/Rujuan-Sangetsuki-1.2-debug.apk) · [版本与校验文件](https://github.com/SunnyDayDayUp/rujuan-diorama-book/releases/tag/v1.2.0) · [阅读端操作说明](pico/README.md) · [桌面工作台](工作流.md)
+[阅读端操作说明](pico/README.md) · [桌面工作台](工作流.md) · [构建与校验](#从源码构建)
 
 | 第一页 · 趁月赶路 | 第十二页 · 回望残月 |
 |:---:|:---:|
@@ -15,7 +15,7 @@
 
 ## 在 PICO 上试读
 
-体验版使用 PICO Spatial SDK 6.3.4，面向支持该运行环境的 ARM64 设备，最低 Android API 35。调试包约 662 MiB，已内置书稿、模型、动画和朗读，安装后可离线阅读。
+阅读端使用 PICO Spatial SDK 6.3.4，面向支持该运行环境的 ARM64 设备，最低 Android API 35。安装包已内置书稿、模型、动画和朗读，安装后可离线阅读。
 
 1. 在书柜中央捏住《山月记》的书脊，向外拉，再松手。点封面书名进入第一幕。
 2. 允许手部追踪后，向左挥手翻到下一页，向右挥手返回。也可点箭头。双手拉开或收拢能调整书本大小。
