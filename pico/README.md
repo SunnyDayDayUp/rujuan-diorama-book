@@ -22,7 +22,7 @@
 输出位于 `app/build/outputs/apk/debug/app-debug.apk`。日常构建直接使用已生成的资源。
 
 - 如需重建封面、封底、书脊和书柜的 GLB，用绘本管线的 Blender Python 运行 `../pipeline/reader_binding.py`。立体书名使用 macOS 宋体，可通过 `RUJUAN_SONG` 指定本地字体。
-- 修改书稿的 `voice` 后，在 Mac 上用 Python 3 运行 `../pipeline/reader_voice.py`。该脚本按说话人选择本地普通话合成声，按场景动作安排停顿，生成音频和同步字幕。修改对白行数时，请同时检查 `beats` 的入句时间。正式录音和字幕需同步更新 `assets/narration/timeline.json` 和 `studio/web/reading.json` 中的起止毫秒数、说话人和原文。
+- 修改书稿的 `voice` 后，在 Mac 上用 Python 3 运行 `../pipeline/reader_voice.py`。该脚本优先读取 `../stories/sangetsuki-long/audio/voice/lizheng/v0.1/` 中的李徵和草中人录音，其余台词使用本机普通话合成声。播放时间轴按动作节拍和录音重新计算。修改对白行数时，请同时检查 `beats` 的入句时间。正式录音和字幕需同步更新 `assets/narration/timeline.json` 和 `studio/web/reading.json` 中的起止毫秒数、说话人和原文。
 - 书柜和绘本各用一个 Volumetric 窗口。Mixed Stage 承接跨窗口动画。书目在 `content/Interaction.kt` 声明，每个书位独立判断命中。
 - 在 `../studio` 运行 `npm run build`，再运行 `node_modules/.bin/electron bake/run.cjs`，可把前 11 页的编辑器场景烘焙到 `stories/sangetsuki-long/build/reader`。可追加页面 ID 单独更新，例如 `bake/run.cjs riverside night-eyes`。运行 `node_modules/.bin/electron bake/check.cjs` 渲染并检查导出的动画。PICO 使用书页本身的三维位置，保留人物和道具的运动。水面、雪色、山色用了离线材质，网页的体积雾、实时反射和粒子未逐帧移植。
 - 第 11 页开始预载书稿登记的全景。第 12 页沿读者面朝的方向对准来路，播放 32 秒，回到微缩纸景。翻回上一页或合书会提前释放全景。头部追踪或模型不可用时仍可读微缩版。第 12 页没有朗读，PICO 包未加入工作台的环境音。
