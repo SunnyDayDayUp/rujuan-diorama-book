@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一扇窗的雪 · 模拟器逐镜对照</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#0e2324;color:#ffeed2;color-scheme:dark;font:16px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
+body{margin:0 auto;max-width:1680px;padding:clamp(18px,3.6vw,64px)}
+small{font-size:12px;color:#e6b676;letter-spacing:.16em}
+h1,h2{font-family:"Songti SC","STSong",serif;font-weight:650;letter-spacing:.05em;margin:6px 0 12px}
+h1{font-size:clamp(32px,4vw,60px)}h2{font-size:clamp(20px,1.8vw,30px)}
+header,.top,.row,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.top,footer{justify-content:space-between}header{border-bottom:1px solid #365050}
+footer{margin-top:24px;color:#99b6af;font-size:13px}
+p{margin:6px 0;color:#cdded5;max-width:50em}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{background:#162f30;border:1px solid #345050;border-radius:9px;padding:9px 14px;font-size:14px}
+button:hover,a:hover{color:#fff1c2;background:#294949}
+button[aria-pressed=true]{background:#eac286;color:#202f2a;border-color:#eac286}
+button:focus-visible,a:focus-visible{outline:2px solid #eac286;outline-offset:4px}
+nav{margin:18px 0 24px;gap:8px}
+nav button{padding:8px 12px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.9vw,28px);margin:12px 0}
+figure{margin:0;min-width:0}
+.image{display:block;position:relative;overflow:hidden;aspect-ratio:1.6;background:#071618;border-radius:14px}
+img{width:100%;height:100%;display:block;object-fit:contain}
+.read img{transform:scale(1.42);transform-origin:48.7% 41%}
+.crop img{transform:scale(1.94);transform-origin:48.6% 48%}
+.close img{transform:scale(3.72);transform-origin:48.7% 46.5%}
+.whisper img{transform:scale(5.25);transform-origin:48.8% 46.5%}
+figcaption{display:flex;align-items:center;justify-content:space-between;color:#bdcfc4;font-size:13px;margin-top:10px}
+figcaption span{color:#eac286;font-size:14px}
+#strip{margin-top:15px;display:flex;gap:9px;flex-wrap:wrap}
+#strip button{color:#c6dcd5;display:flex;gap:12px;text-align:left}
+#strip button[aria-pressed=true]{color:#142b2b}
+#strip b{font-weight:400;opacity:.7}
+#shot, #status{font-variant-numeric:tabular-nums}
+#status{color:#d1a971;font-size:14px}
+#side{color:#a7c3b9;font-size:14px}
+#extras{margin:10px 0}
+details{margin-top:22px;border-top:1px solid #345050;padding:14px 0 0}
+summary{font-size:15px;color:#ecc78c;cursor:pointer;width:fit-content}
+#lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:14px}
+#lines article{padding:4px 16px;border-left:2px solid #416764}
+#lines p{font-size:15px;white-space:pre-line}
+#lines .speaker{display:inline-block;color:#b0c4bb;font-size:13px;min-width:78px}
+@media(max-width:760px){.photos{grid-template-columns:1fr} header{padding-bottom:15px} nav{flex-wrap:nowrap;overflow:auto} nav button{flex-shrink:0}.top{gap:5px}.image{aspect-ratio:1.74}}
+</style>
+<header><div><small>入卷　／　圣诞特别篇　 ·　PICO 6.3</small><h1>一扇窗的雪</h1></div>
+<div><p>七个跨页，二十七段分镜，一棵从贺卡里长出来的树。</p>
+<p id="side">点图查看原尺寸，用方向键逐镜翻阅。下方按钮可以切换同一镜里的动作。</p></div></header>
+<nav aria-label="选择跨页" id="pages"></nav>
+<main>
+<div class="top"><div><small id="shot"></small><h2 id="title"></h2></div>
+<div class="row"><button id="prev" aria-label="上一镜">←</button><span id="status"></span><button id="next" aria-label="下一镜">→</button><button id="zoom">查看房间</button></div></div>
+<div class="photos">
+<figure><a class="image" id="art" target="_blank" rel="noopener"><img alt="概念图"></a><figcaption><span>设定原画</span><a id="source" target="_blank" rel="noopener">查看原始 3D 渲染图 ↗</a></figcaption></figure>
+<figure><a class="image" id="device" target="_blank" rel="noopener"><img alt="模拟器画面"></a><figcaption><span id="label">PICO 模拟器</span><span id="size"></span></figcaption></figure>
+</div>
+<p><small>分镜提示　</small><span id="caption"></span></p>
+<div id="extras" class="row"></div>
+<div id="strip" aria-label="本跨页分镜"></div>
+<details><summary>本页正文与这一镜的静音字幕</summary><div id="lines"></div></details>
+</main>
+<footer><span>静音试读 · 截图来自多次模拟器试玩，含全景和微缩两条路线</span><a href="README.md">试玩说明 ↗</a><a href="../workshop/review.html">云上工坊分层对照 ↗</a><a href="checks.json">本次验包记录 ↗</a></footer>
+<script>
+const book=[{"title": "没有烟囱", "text": "六岁那年，有人告诉我一个秘密。\n我决定亲自查一查。", "cuts": [{"number": 40, "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png", "image": "media/35c56530a95f695b5012cc4e22bed999453cf0e3ccf2b361d86444ac52196b1c.jpg", "title": "教室 · 两张课桌", "start": 0, "end": 10, "description": "同桌凑近，右手拢在嘴边。听的人慢半拍抬头，笔尖停在树上。", "frames": [{"key": "40", "name": "耳语", "wide": false}, {"key": "paused", "name": "静音暂停", "wide": false}, {"key": "sound", "name": "切到旁白", "wide": false}, {"key": "quiet", "name": "切回静音", "wide": false}, {"key": "ready", "name": "翻开封面", "wide": false}], "lines": [{"speaker": "同学", "text": "哎，我告诉你，圣诞老人根本不存在！", "start": 200, "end": 3180}, {"speaker": "孩子", "text": "可我塞进袜子里的愿望，都实现了呀。", "start": 3200, "end": 6480}, {"speaker": "同学", "text": "那是你爸妈送的。你家连烟囱都没有！", "start": 6500, "end": 9910}]}, {"number": 41, "art": "media/8398ae944538825036750eeb86d665f1c490d97bde12128e76f9f014014808a6.png", "image": "media/7ea8c08f257129754960c629ea27e0d84e605257523e67cee355095bb5bc97a4.jpg", "title": "放学 · 没有烟囱的楼", "start": 10, "end": 17, "description": "同学走出画面，孩子抬头沿着平屋顶找烟囱。", "frames": [{"key": "41b", "name": "楼下找烟囱", "wide": false}], "lines": [{"speaker": "成人", "text": "这一句把我问住了。", "start": 11100, "end": 13850}]}, {"number": 42, "art": "media/cab4e7332dc6c9591d5a4989fd646148e2afb5547c53c101eb0de004b5476f2e.png", "image": "media/ed299a0417fae31409d875450d15773b21de9ef4c0ed6a4c0b0a8efc0d35e1b4.jpg", "title": "厨房 · 妈妈的纸雪花", "start": 17, "end": 25, "description": "妈妈撕开折纸，纸雪翻落在小手上。轻轻拍两下头。", "frames": [{"key": "42", "name": "纸雪与手心", "wide": false}], "lines": [{"speaker": "妈妈", "text": "看，下雪喽。", "start": 17650, "end": 19430}, {"speaker": "孩子", "text": "妈，这是纸的。", "start": 20100, "end": 21860}, {"speaker": "妈妈", "text": "那以后，咱们去北方看雪呀。", "start": 22000, "end": 24970}]}]}, {"title": "只有一只袜子", "text": "今年的愿望，我谁也没告诉。\n我要一样爸爸买不到，妈妈也猜不出来的东西。", "cuts": [{"number": 43, "art": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png", "image": "media/d664887a9964fa429550000fbc96100aa605a86693f245746eac1eeb4009a81a.jpg", "title": "愿望信 · 被子挡住了天", "start": 0, "end": 22, "description": "花被子鼓起来，铅笔停下。短半块橡皮向桌边滚去。", "frames": [{"key": "43", "name": "粉红橡皮", "wide": false}, {"key": "43b", "name": "愿望信", "wide": false}], "lines": [{"speaker": "成人", "text": "我们家在南方。", "start": 630, "end": 2720}, {"speaker": "成人", "text": "十二月了，阳台上还长着葱。", "start": 2720, "end": 6600}, {"speaker": "孩子", "text": "哎呀，阿婆的被子……", "start": 6750, "end": 9000}]}, {"number": 44, "art": "media/3d361502ac90f894ead25657187719adebc78082050392f6e8b2befb7b6a5890.png", "image": "media/c893e05f960bce7c5ffb14e57c8a1e5788e8944c13d73f646ed3f85abdd95b03.jpg", "title": "卧室 · 穿着呢", "start": 22, "end": 35, "description": "藏着红袜的脚晃一下，妈妈低头，远处袜口轻动。", "frames": [{"key": "44", "name": "床尾的袜子", "wide": false}], "lines": [{"speaker": "妈妈", "text": "另一只袜子呢？", "start": 22380, "end": 24400}, {"speaker": "孩子", "text": "穿着呢！", "start": 24620, "end": 26360}]}]}, {"title": "四楼的雪与邮筒", "text": "那天晚上，有人敲了敲我家的窗户。\n我家住四楼。", "cuts": [{"number": 45, "art": "media/e0bb75fcf97aedc6dc44dc006671fa2310dde7cb05b1f46eed146d9734afddb3.png", "image": "media/c91c87bcef53d5a5f5eb6e31c51e4e7b6a5564978f6d83886659195f3ef98048.jpg", "title": "窗内 · 四楼才有的雪", "start": 0, "end": 15, "description": "三声轻响，孩子探身看窗外。雪只在绿窗前落。", "frames": [{"key": "45", "name": "窗前落雪", "wide": false}], "lines": [{"speaker": "成人", "text": "快十二点的时候，有人敲窗。", "start": 2280, "end": 5730}, {"speaker": "成人", "text": "只下在我家窗前。", "start": 7630, "end": 10201}, {"speaker": "成人", "text": "旁边那床被子，一点儿也没湿。", "start": 10201, "end": 14700}]}, {"number": 46, "art": "media/dcac5284d8e158a11daec827c002c49dc24c1b3bc47a8d531ebcc9290d7cb832.png", "image": "media/082eae17000251711b4f39f53d296a454cba170c1648eee1d14a7848d0eaa5fb.jpg", "title": "窗外 · 能给我一片吗", "start": 15, "end": 29, "description": "红袖从窗边伸来。手套上那颗星先转过去，雪花才落到掌心。", "frames": [{"key": "46", "name": "接住雪花", "wide": false}, {"key": "hidden", "name": "藏进书里", "wide": false}, {"key": "shut", "name": "合上小书", "wide": false}], "lines": [{"speaker": "孩子", "text": "能给我一片吗？", "start": 15900, "end": 18130}, {"speaker": "成人", "text": "我怕第二天一早，那两页纸会粘在一起。", "start": 24500, "end": 28250}, {"speaker": "成人", "text": "没有。", "start": 28320, "end": 29500}]}, {"number": 53, "art": "media/0fbecd9a6c78875832846a7e5381f02131d3330527375fa7b6393d1f4184e676.png", "image": "media/f0d9c86df3dc7ae6ba458d015bf15f0e765cf41824d523a3578b10ae72f44210.jpg", "title": "邮筒 · 又抽了回来", "start": 29, "end": 33, "description": "妈妈把孩子抱高，卡片推进投口一半，忽然抽回。", "frames": [{"key": "53", "name": "伸手去够投口", "wide": false}], "lines": [{"speaker": "成人", "text": "没有。", "start": 28320, "end": 29500}, {"speaker": "成人", "text": "第二天，我打算去寄封信……", "start": 29710, "end": 32950}]}, {"number": 47, "art": "media/e69587d75f8b9c5fe0034121edcc3d4857c688861d625d1850926fca4bf10800.png", "image": "media/b2dceb581a5672bfa642943e9ca0923aca1861928785c8a1d0b0e1481933fde4.jpg", "title": "邮筒旁 · 还得加两行", "start": 33, "end": 39, "description": "妈妈弯腰当书桌。笔杆分两次晃动，蓝字朝着孩子。", "frames": [{"key": "47", "name": "在妈妈背上写字", "wide": false}], "lines": []}, {"number": 153, "art": "media/0fbecd9a6c78875832846a7e5381f02131d3330527375fa7b6393d1f4184e676.png", "image": "media/f0d9c86df3dc7ae6ba458d015bf15f0e765cf41824d523a3578b10ae72f44210.jpg", "title": "邮筒 · 信投进去了", "start": 39, "end": 45, "description": "补完两行，再把信投到底。这次不再抽回。", "frames": [{"key": "53b", "name": "投信", "wide": false}], "lines": [{"speaker": "成人", "text": "我一直没收到回信。", "start": 42100, "end": 44910}]}]}, {"title": "招聘信", "text": "二十年后的平安夜。\n我收到了一封信。", "cuts": [{"number": 48, "art": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png", "image": "media/e4d162b21866c42d79d656ad85b71a059b60f6e9d5b7bfea3b7a5615f24befec.jpg", "title": "新家 · 门缝底下", "start": 0, "end": 14, "description": "门缝下滑进一封厚信。成人转头，火漆轻轻抬起。", "frames": [{"key": "48", "name": "等待读者捡信", "wide": false}], "lines": [{"speaker": "成人", "text": "收到了。收到了。", "start": 580, "end": 3070}, {"speaker": "成人", "text": "二十年了。", "start": 3490, "end": 5443}, {"speaker": "成人", "text": "我早就不信圣诞老人了。", "start": 5443, "end": 9023}, {"speaker": "成人", "text": "四楼那场雪，也忘得一干二净。", "start": 9023, "end": 13580}]}, {"number": 49, "art": "media/4b7c85e0dddbeebae991db0d131b58986ac5bfaeba7ab396cd2db34fe8456c9c.png", "image": "media/7a755627d143bf2c200de63544df2977e6fb9193d3ff187014bd16878c4287ca.jpg", "title": "拆信 · 小字也念出来了", "start": 14, "end": 46, "description": "两手展开招聘信。纸面停住，拇指又往上挪了挪。", "frames": [{"key": "49", "name": "展开招聘信", "wide": false}], "lines": [{"speaker": "夜班同事", "text": "恭喜您获得圣诞老人小助手的工作！", "start": 16380, "end": 21207}, {"speaker": "夜班同事", "text": "如果您恰好有空，希望您能来帮个忙。", "start": 21207, "end": 26336}, {"speaker": "夜班同事", "text": "不需要工作经验。", "start": 26336, "end": 28750}, {"speaker": "夜班同事", "text": "今年真是忙疯了，咱们得多招点免费劳力。", "start": 29340, "end": 35957}, {"speaker": "夜班同事", "text": "哦对了，这句不用写。", "start": 35957, "end": 39440}, {"speaker": "夜班同事", "text": "圣诞老人。", "start": 39440, "end": 41530}, {"speaker": "成人", "text": "这句不用写。", "start": 42470, "end": 44880}, {"speaker": "成人", "text": "行吧。今天倒是有空。", "start": 45310, "end": 48390}]}, {"number": 50, "art": "media/edae98fdfa50882ef77685baec8e3da69d9c5040f3a9734b46726a40edad4e55.png", "image": "media/f1e15c485eb36bfebe75e6aae2797c3c320fbfe69a5e544e1ced80633f2b0ce2.jpg", "title": "确认 · 按印出发", "start": 46, "end": 55, "description": "指腹压下火漆，信纸向云路展开。", "frames": [{"key": "bridge", "name": "信纸展开", "wide": false}, {"key": "50", "name": "确认红印", "wide": false}], "lines": [{"speaker": "成人", "text": "行吧。今天倒是有空。", "start": 45310, "end": 48390}]}]}, {"title": "走进云上工坊", "text": "天上比我想的暖和。\n这么多信，得读到什么时候呀？", "cuts": [{"number": 51, "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png", "image": "media/b48eee58777c93441ae0bf940f3246e63c3826120b366a6c8f5220440059ed40.jpg", "title": "云村 · 云上的平安夜", "start": 0, "end": 12, "description": "在第五页点「走进云上工坊」。沿着光走到村口，点「进小屋」。", "frames": [{"key": "village", "name": "云村全景", "wide": true}, {"key": "51", "name": "微缩入口", "wide": false}], "lines": [{"speaker": "成人", "text": "天上比我想的暖和。", "start": 780, "end": 3820}]}, {"number": 52, "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png", "image": "media/0082a397a7ae4de5c35c06e48820b8c311ab2986073f103888488a2b893365a9.jpg", "title": "工坊 · 一封卷边的白信", "start": 12, "end": 35, "description": "小火车驶过桌边，抽起那封卷边的白信。", "frames": [{"key": "desk", "name": "工坊全景", "wide": true}, {"key": "wish", "name": "读卷边白信", "wide": true}, {"key": "52", "name": "微缩工坊", "wide": false}, {"key": "letter", "name": "拿起信纸", "wide": false}], "lines": [{"speaker": "成人", "text": "难怪要招人。", "start": 13350, "end": 16000}, {"speaker": "孩子", "text": "亲爱的圣诞老人，我想看一次真的雪。", "start": 23800, "end": 29160}]}, {"number": 54, "art": "media/30bb985e2278452c26c34dc1f1fb1e4afd7157de7b7d07e518f39305d68137af.png", "image": "media/82271a98c9fce8f05097b9a6ebd00a1017dd163a3400812603319c39fe6ec37f.jpg", "title": "工坊 · 三个浅窝", "start": 35, "end": 65, "description": "云先落进浅窝，冷风把水滴冻成三颗冰粒。最后放入白纸。", "frames": [{"key": "mix", "name": "三个浅窝", "wide": true}, {"key": "rain", "name": "结冰", "wide": true}, {"key": "crystal", "name": "纸上冰纹", "wide": true}, {"key": "glass", "name": "微缩玻璃罩", "wide": false}, {"key": "54", "name": "微缩浅窝", "wide": false}, {"key": "ice", "name": "微缩冰粒", "wide": false}], "lines": [{"speaker": "成人", "text": "一场雪，得放哪三样？", "start": 36000, "end": 39470}]}, {"number": 55, "art": "media/8d3ea487a5e8cf2ecb905a42cb491f43c7172ade9cfde7e3617d06b5a2e3c6db.png", "image": "media/504015355368aa7756c352c74e46cb5d466e6b3ba234f4c327713a2b93202b58.jpg", "title": "工坊 · 把天空展开", "start": 65, "end": 95, "description": "折好纸，挑一种花纹或在纸边划出切口。展开后天窗也跟着打开，可以再做一次。", "frames": [{"key": "cut", "name": "展开六角星", "wide": true}, {"key": "paper", "name": "选择纸样", "wide": true}, {"key": "55", "name": "微缩撕纸", "wide": false}, {"key": "open", "name": "天窗打开", "wide": false}, {"key": "fall", "name": "纸雪落下", "wide": false}], "lines": [{"speaker": "成人", "text": "这一步，我好像会。", "start": 65830, "end": 68820}, {"speaker": "成人", "text": "妈，你撕的那种……也能下。", "start": 84440, "end": 88490}]}, {"number": 66, "art": "media/cd3757343f5d15c1591965a1c30666d950ed281ea9b32d58cc7aa01c618503c7.png", "image": "media/16f718aef1f1dff054c4a68689c3f4bd1c593f3484e2eda889375816b46ccf82.jpg", "title": "灯镜 · 还差些什么呢", "start": 95, "end": 105, "description": "衣帽镜里可以自己决定穿戴顺序。白假发、帽子、胡子、眼镜、手套、衣服、裤子和靴子都能取下再穿。", "frames": [{"key": "all", "name": "八件穿齐", "wide": true}, {"key": "mirror", "name": "穿戴前", "wide": true}, {"key": "wardrobe", "name": "穿到一半", "wide": true}, {"key": "66", "name": "微缩灯镜", "wide": false}], "lines": []}, {"number": 56, "art": "media/87e0c8c68cd59b82d44300bc5e0d411d25b10063e5a9d5b892d3030fd0ba9dc3.png", "image": "media/b4075309f95d32b425b5d67ba2c9b7aecde37a525b5ba6f211b725eb4c1ae5ff.jpg", "title": "灯镜 · 手套上也有一颗星", "start": 105, "end": 110, "description": "举起缺角星手套，镜子里的自己同时翻掌。", "frames": [{"key": "hand", "name": "翻掌前", "wide": true}, {"key": "star", "name": "翻掌后", "wide": true}, {"key": "street", "name": "去四楼", "wide": true}, {"key": "56", "name": "微缩手套", "wide": false}], "lines": []}]}, {"title": "四楼窗外", "text": "风把信角吹开了。\n底下还藏着两行铅笔字。", "cuts": [{"number": 57, "art": "media/d5fd6e43da5ea024b8a211fb8fa26f1c6a651d963accbf2f81de35ba26f6fd48.png", "image": "media/91342cd3427e1e77fe78d5a2432583516a1f432863e432e8801f36523305e3d3.jpg", "title": "入夜 · 同一条街", "start": 0, "end": 10, "description": "旧街入夜。骑车人穿过门口，四楼花被子又掀起一角。", "frames": [{"key": "57", "name": "夜街", "wide": false}], "lines": [{"speaker": "孩子", "text": "一扇窗那么大就好了。", "start": 1000, "end": 4257}, {"speaker": "孩子", "text": "隔壁阿婆明天要用那床被子。", "start": 4257, "end": 8490}]}, {"number": 58, "art": "media/ea8a6bb67f95315b22c43fe131136a8977c2f5de2622841e3c00f0f6f2ac457b.png", "image": "media/62124b5be83da95b9eea65073ceea604367fedaed9ca6e11461df5c8fc866189.jpg", "title": "窗外 · 第三下窗响", "start": 10, "end": 23, "description": "手套敲三下窗。第三下才开始下雪，袖口向一侧让开。", "frames": [{"key": "58", "name": "等待敲窗", "wide": false}], "lines": []}, {"number": 59, "art": "media/7348804369fc7db094a44905be409090d9d4c4804333accb150cdfb9cf25218c.png", "image": "media/417f6b3df32abbd06e631d05b469363909310c70c46b9ea14abe7fb3d8b5caa1.jpg", "title": "窗内 · 那半块橡皮", "start": 23, "end": 40, "description": "方凳晃两次。短橡皮抽回、转向、垫牢，第三次安静下来。", "frames": [{"key": "59", "name": "垫稳方凳", "wide": false}], "lines": [{"speaker": "成人", "text": "那半块橡皮……", "start": 29570, "end": 31910}, {"speaker": "成人", "text": "是我塞的。", "start": 37350, "end": 39420}]}, {"number": 60, "art": "media/a79f72b24d944f733ddfd4cbf6f49592f2b54415120466342a11ac4ac47d3434.png", "image": "media/6d2e4351ab1913c0b9d1f52f40e31fff205f19d92ceb15e535e6f7561e22f1b9.jpg", "title": "窗外 · 探出小脑袋", "start": 40, "end": 49, "description": "推开两扇绿窗，孩子把头探出来，侧过脸找人。", "frames": [{"key": "60", "name": "让到窗边", "wide": false}], "lines": []}, {"number": 61, "art": "media/e54604941a4eeca54d761e227e7481a6336981cea4ee934f03d6c8f62548d3d7.png", "image": "media/ec7884cf8122be688ae427f6c78ee022e693664af0025ba7446ff513cd21e56f.jpg", "title": "窗内 · 同一扇窗", "start": 49, "end": 88, "description": "孩子先扑空两次。手套上长出一朵雪，两个人一起看向小手。", "frames": [{"key": "61", "name": "送出雪花", "wide": false}, {"key": "answer", "name": "点头", "wide": false}, {"key": "reply", "name": "摇头", "wide": false}, {"key": "pick", "name": "挑雪花", "wide": false}, {"key": "give", "name": "等待递雪", "wide": false}, {"key": "book", "name": "夹进书里", "wide": false}, {"key": "closed6", "name": "合上封面", "wide": false}, {"key": "peek6", "name": "翻开一条缝", "wide": false}], "lines": [{"speaker": "孩子", "text": "你是圣诞老人吗？", "start": 49600, "end": 52190}, {"speaker": "孩子", "text": "没事。我也帮你保密。", "start": 52300, "end": 55200}, {"speaker": "孩子", "text": "能给我一片吗？", "start": 58740, "end": 60700}, {"speaker": "孩子", "text": "你能下慢一点吗？我想挑一片。", "start": 62370, "end": 66970}, {"speaker": "孩子", "text": "这片像棵小树。", "start": 72260, "end": 75110}, {"speaker": "孩子", "text": "就它了。", "start": 77640, "end": 79350}], "alternatives": [{"speaker": "点头", "text": "我就知道他们骗我。"}, {"speaker": "摇头", "text": "那你一定是他派来的。"}, {"speaker": "碰掌", "text": "你的手套……好像有一点儿大。"}, {"speaker": "月牙", "text": "这片能看月亮。"}, {"speaker": "六角星", "text": "这片跟我家的星星一样。"}, {"speaker": "自己的纸样", "text": "你看，这里还毛茸茸的。"}]}]}, {"title": "今年的礼物", "text": "信封里，还有一封给圣诞老人的信。\n那几个歪歪扭扭的字，我认得。", "cuts": [{"number": 62, "art": "media/d31ad7156bf92bebdda333d53d728e416e5a53dbeac1bcaa431be54a223d461c.png", "image": "media/fdc2be91fdbaf4b519c2710800f5582dad033b06176117e92b104c1d10cecc73.jpg", "title": "新家 · 外封里还有一封", "start": 0, "end": 6, "description": "一张卡片从拆开的厚信封里滑出来。倒贴的鹿邮票露了出来。", "frames": [{"key": "62", "name": "信封里的卡片", "wide": false}], "lines": []}, {"number": 63, "art": "media/d57a2e99d9b7cc950698f935e3864b061622a2f7732255f7263a1ad91916f83b.png", "image": "media/6314c21d0388f040204392a93544fcfff7b385dfdecd5034d880ea7d8d2458dc.jpg", "title": "回信 · 蓝笔补上的两行", "start": 6, "end": 25, "description": "卡片翻正，停下来读蓝笔补上的两行。", "frames": [{"key": "63", "name": "读贺卡", "wide": false}, {"key": "dry", "name": "点字之前", "wide": false}], "lines": [{"speaker": "孩子", "text": "亲爱的圣诞老人，昨天的雪我收到了。", "start": 7730, "end": 11483}, {"speaker": "孩子", "text": "阿婆的被子是干的。", "start": 11483, "end": 13470}, {"speaker": "孩子", "text": "我不知道你喜欢什么，", "start": 13500, "end": 15700}, {"speaker": "孩子", "text": "所以我把我最喜欢的东西送给你。", "start": 15700, "end": 19000}, {"speaker": "孩子", "text": "圣诞快乐！", "start": 19000, "end": 20320}, {"speaker": "孩子", "text": "你收到了，能不能给我回一封信？", "start": 20370, "end": 24150}, {"speaker": "孩子", "text": "写‘收到了’就行。", "start": 24200, "end": 27230}]}, {"number": 64, "art": "media/590edceddb4fae0090bddc2baeca7e10db0afefd093169b38345590c6c60dedd.png", "image": "media/eab4d2e1afd5818394d714a7b6f443e943f569fb89c71bef27f432fe6992edca.jpg", "title": "新家 · 从「西」字落下的雪", "start": 25, "end": 45, "description": "从「西」字开始，一片、两片，雪落进房间。", "frames": [{"key": "64", "name": "第一片雪", "wide": false}, {"key": "snow", "name": "房间落雪", "wide": true}], "lines": [{"speaker": "孩子", "text": "写‘收到了’就行。", "start": 24200, "end": 27230}, {"speaker": "成人", "text": "收到了。", "start": 36100, "end": 38620}]}, {"number": 65, "art": "media/1fd5f0cf01a38c9c764b28d6c40683bb8e1c8380560c9c3a8c2a5d1fb285b3ea.png", "image": "media/9fd18ce3b9dbc8bd6f6317a126f656fc9afc9743fe7774f296f86957fcbfbf2a.jpg", "title": "封底 · 把歪树拉出来", "start": 0, "end": 12, "description": "按两下树干，放入粉红橡皮，再按稳。树还留着歪斜的梢尖，灯串和星星一起亮起。", "frames": [{"key": "lit", "name": "点亮星星", "wide": true}, {"key": "65", "name": "垫稳之前", "wide": true}, {"key": "putback", "name": "收回歪树", "wide": true}, {"key": "shelf", "name": "回到书柜", "wide": false}], "lines": []}]}];
+const el=id=>document.getElementById(id);
+const cuts=book.flatMap((p,index)=>p.cuts.map(c=>({...c,index})));
+let position=0,detail=0,viewMode=0;
+const pad=i=>String(i).padStart(2,"0");
+function select(box,items){
+ const group=el(box);group.replaceChildren();
+ items.forEach(([title,selected,press])=>{
+  const b=document.createElement("button");b.textContent=title;b.type="button";
+  b.setAttribute("aria-pressed",selected);b.onclick=press;group.appendChild(b);
+ })
+}
+function view(id,path,alt){
+ const box=el(id);box.href=path;const img=box.querySelector("img");img.src=path;img.alt=alt;
+}
+function transcript(c,group){
+ const root=el("lines");root.replaceChildren();
+ for(const [label,lines] of [["书页正文",[{text:group.text}]],["本镜字幕",c.lines],["其他分支的回答",c.alternatives]]){
+  if(!lines?.length)continue;
+  const a=document.createElement("article"),h=document.createElement("small");
+  h.textContent=label;a.append(h);
+  for(const line of lines){
+   const row=document.createElement("p");
+   if(line.speaker){
+    const who=document.createElement("span");who.className="speaker";who.textContent=line.speaker;row.append(who);
+   }
+   row.append(line.text);a.append(row);
+  }
+  root.append(a);
+ }
+}
+function go(i,still=0){
+ position=(i+cuts.length)%cuts.length;detail=still;
+ const c=cuts[position],group=book[c.index],frame=c.frames[detail];
+ el("title").textContent=c.title;
+ el("shot").textContent="第 "+pad(c.index+1)+" 跨页　／　"+group.title+"　·　"+(c.number===65?"封底彩蛋":c.start+"–"+c.end+" 秒");
+ el("status").textContent=pad(position+1)+" / "+cuts.length;
+ el("caption").textContent=c.description;
+ transcript(c,group);
+ view("art","../"+c.art,c.title+"概念图");el("source").href="../"+c.image;
+ view("device","stills/"+frame.key+".jpg",c.title+" · "+frame.name);
+ el("label").textContent=frame.name;
+ select("pages",book.map((p,i)=>[pad(i+1)+"　"+p.title,i===c.index,()=>go(cuts.findIndex(s=>s.index===i))]));
+ select("strip",cuts.map((s,j)=>[s.title.split(" · ").at(-1),j===position,()=>go(j),s.index]).filter(s=>s[3]===c.index));
+ select("extras",c.frames.length>1?c.frames.map((f,j)=>[f.name,j===detail,()=>go(position,j)]):[]);
+ const dialogue=["paused","sound","quiet","answer","reply","shelf","ready"].includes(frame.key);
+ el("device").className="image "+(frame.wide?"":[dialogue?"read":c.number===40?"whisper":"close","crop",""][viewMode]);
+ el("zoom").hidden=frame.wide;el("zoom").textContent=["看书页","查看房间","看特写"][viewMode];
+ el("size").textContent=frame.wide?"完整画幅":[dialogue?"书页与字幕":"截图特写","书页局部","完整画幅"][viewMode];
+ history.replaceState(null,"","#"+(position+1)+(detail?"-"+detail:""));
+}
+el("prev").onclick=()=>go(position-1);el("next").onclick=()=>go(position+1);
+el("zoom").onclick=()=>{viewMode=(viewMode+1)%3;go(position,detail)};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(position-1);if(e.key==="ArrowRight")go(position+1)});
+function restore(){
+ const [i,j]=location.hash.slice(1).split("-").map(Number);
+ const idx=Number.isInteger(i)&&cuts[i-1]?i-1:0;
+ go(idx,Number.isInteger(j)&&cuts[idx].frames[j]?j:0);
+}
+window.addEventListener("hashchange",restore);
+restore();
+</script></html>

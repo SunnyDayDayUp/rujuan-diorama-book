@@ -3,12 +3,17 @@ Run with the pipeline's Blender Python. Dimensions in cm, hinge along the left e
 """
 from math import cos, sin, tau
 from pathlib import Path
-import os
+import os, sys
 import bpy
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paper import Batch, stock, tone
 
 out = Path(__file__).resolve().parents[1] / 'pico/app/src/main/assets'
-out.mkdir(exist_ok=True)
+book_title = '山月记'
+if __name__ == '__main__' and '--' in sys.argv:
+    dest, book_title, pigment = sys.argv[sys.argv.index('--')+1:]
+    out = Path(dest)
+out.mkdir(parents=True, exist_ok=True)
 font = os.environ.get('RUJUAN_SONG', '/System/Library/Fonts/Supplemental/Songti.ttc')
 navy, gold, pale = '142c48', 'd2a467', 'ffe5ad'
 walnut, edge, smoke = '743e2e', 'ab6746', '392431'
@@ -82,15 +87,17 @@ def title(spine=False):
     face = bpy.data.fonts.load(font)
     mat = bpy.data.materials.new('Moon gold')
     mat.diffuse_color = (*tone('ffe7ad'),1)
-    for i,letter in enumerate('山月记'):
+    spacing = min(.045 if spine else .062, (.138 if spine else .20)/len(book_title))
+    for i,letter in enumerate(book_title):
         shape = bpy.data.curves.new(letter,'FONT')
         shape.font,shape.body = face,letter
         shape.align_x,shape.align_y = 'CENTER','CENTER'
-        shape.size,shape.extrude,shape.resolution_u = (.037 if spine else .062),.00036,6
+        shape.size,shape.extrude,shape.resolution_u = min(.037 if spine else .062, spacing),.00036,6
         shape.materials.append(mat)
         ob = bpy.data.objects.new(letter,shape)
         bpy.context.collection.objects.link(ob)
-        ob.location = (0,.048-.045*i,.0046) if spine else (.130,.078-.062*i,.026)
+        y = (len(book_title)/2 - .5 - i)*spacing
+        ob.location = (0,.003+y,.0046) if spine else (.130,.016+y,.026)
         bpy.context.view_layer.objects.active = ob
         ob.select_set(True)
         bpy.ops.object.convert(target="MESH")
@@ -159,7 +166,10 @@ def spine():
 
 
 if __name__=='__main__':
+    if '--' in sys.argv:
+        navy = pigment
+    else:
+        shelf()
     spine()
-    shelf()
     binding(True)
     binding(False)

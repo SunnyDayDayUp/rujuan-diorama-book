@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《一扇窗的雪》 · Blender 与生成式 3D 技术选型</title>
+<style>
+:root{--paper:#faf7ef;--ink:#163934;--red:#993e28;--line:#d3d6c9;--sub:#506460}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.77 system-ui,"PingFang SC",sans-serif}
+main,header>div,footer{width:min(1140px,92%);margin:auto}header{color:#f9f2e2;background:#103e38;padding:42px 0 36px}
+header small,footer,.eyebrow{font-size:13px;letter-spacing:.07em}header small{color:#e9cda5}
+h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.33}h1{font-size:clamp(29px,4.2vw,50px);margin:21px 0 12px}h2{font-size:clamp(24px,3vw,33px);margin:0 0 12px}h3{margin:1em 0 .3em;font-size:21px}
+header p{max-width:850px;font-size:18px;margin-bottom:20px}a{color:var(--red);text-underline-offset:4px}header a{color:#f6dfb9;text-decoration:none;border-bottom:1px solid #9f916f}nav{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:14px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}.eyebrow{display:block;color:var(--red);font-weight:650;margin-bottom:7px}p{margin:9px 0 15px}
+.metrics,.pair,.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.metrics{grid-template-columns:repeat(4,1fr);margin-top:18px}.metrics strong{font:600 32px/1.4 Georgia,serif;display:block;font-variant-numeric:tabular-nums;color:var(--red)}
+.metrics span,.sub,figcaption,footer{color:var(--sub);font-size:14px}
+figure{margin:0;min-width:0}figure img{display:block;width:100%;aspect-ratio:3/2;background:#152925;object-fit:contain}figcaption{display:flex;justify-content:space-between;gap:8px;padding-top:6px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+button,select{font:inherit;font-size:14px;border:1px solid #b7c6be;color:var(--ink);background:transparent;padding:7px 12px;border-radius:5px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}select{margin-left:auto}
+#comment{padding:12px 18px;border-left:3px solid #b96c49;background:#f3ede1}#scene{font-size:20px;font-weight:bold}.wide{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.62}th,td{text-align:left;padding:13px 10px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e5ebe2}tr:last-child td{border:0}.tools td:first-child{width:18%;font-weight:600}.tools td:nth-child(2){width:17%;color:var(--red)}.tools td:last-child{width:31%}
+code{font:90%/1.55 ui-monospace,monospace;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--red);font-weight:600;margin:20px 0 8px}li{margin-bottom:9px}ul,ol{padding-left:1.3em}
+.stats{font-variant-numeric:tabular-nums;white-space:nowrap}.stats :is(td,th):not(:first-child){text-align:right}.stats tr.hot{background:#f5ebd9}
+footer{padding:21px 0 44px}#meta{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.metrics{grid-template-columns:repeat(2,1fr)}.cards{display:block}.tools,.tools tbody,.tools td,.tools tr{display:block}.tools td:nth-child(n){width:auto;padding:4px 0;border:0}.tools tr{padding:12px 0;border-top:1px solid var(--line)}.tools thead{display:none}select{margin:0}.pair{gap:10px}.tools td:first-child{font-size:18px}}
+@media(max-width:570px){.pair{grid-template-columns:1fr}h1{font-size:30px}.metrics strong{font-size:25px}header{padding:28px 0}header p{font-size:16px}.actions{gap:6px}button{padding:6px 8px}}
+@media print{header{background:white;color:var(--ink);padding:0}header small{color:var(--sub)}nav,.actions{display:none}figure,tr,.pair{break-inside:avoid}body{font-size:11pt}.tools{font-size:10pt}section{padding:20px 0}}
+</style>
+<header><div>
+<small>入卷　／　一扇窗的雪　　·　　技术调研　　2026.12.22</small>
+<h1>从概念图到可动的立体书</h1>
+<p>先用 Blender 把每次改稿变得可验证，再试一个静态道具的生成与贴图。人物、机关、文字和需要准确接触的手部，继续沿用可编辑的分件。</p>
+<nav><a href="#look">看分镜差距</a><a href="#options">八项技术取舍</a><a href="#test">本地实测</a><a href="#pilot">小样怎么做</a><a href="全书美术.html">全书图册 ↗</a></nav>
+</div></header>
+<main>
+<section id="look">
+<span class="eyebrow">01　／　画面</span><h2>先看值得花时间改的地方</h2>
+<p>左侧是本书概念图，右侧是场景库关联的 Blender 静帧。两张图都来自本地项目。四个重点镜头有独立观察，其余镜头可用下拉框查阅。</p>
+<div class="actions" id="actions"><button data-id="p05b1">工坊</button><button data-id="p05a">云村</button><button data-id="p03b">接雪</button><button data-id="p01a">耳语</button><select aria-label="选择 27 个分镜之一" id="choose"></select></div>
+<div id="scene" aria-live="polite"></div>
+<div class="pair">
+<figure><a id="artLink" target="_blank" rel="noopener"><img id="art" alt="概念原画"></a><figcaption>概念图 <span>点图看原件 ↗</span></figcaption></figure>
+<figure><a id="renderLink" target="_blank" rel="noopener"><img id="render" alt="场景库渲染"></a><figcaption>Blender 静帧 <span>点图看原件 ↗</span></figcaption></figure>
+</div>
+<p id="comment"></p><div class="sub" id="meta"></div>
+</section>
+<section id="options"><span class="eyebrow">02　／　选择</span><h2>八项来源，按当前项目的价值排序</h2>
+<p>评估时优先看能否保留交互部件、能否重复改稿，以及能否进入现有的离线组书流程。</p>
+<table class="tools"><thead><tr><th>仓库或资料</th><th>建议</th><th>最合适的用途</th><th>投入前先核对</th></tr></thead><tbody>
+<tr><td><a href="https://raw.githubusercontent.com/EL4CTEO/blender-skills/main/README.md">EL4CTEO<br>blender-skills</a></td><td>首选，按需试用</td><td>优先用 <a href="https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-core/SKILL.md">Core</a> 调用相机、<a href="https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-asset-qa/SKILL.md">资产检查</a>与<a href="https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-export-pipelines/SKILL.md">导出复查</a>。在原机位、侧面和近景检查手部、纸张、窗框。支持后台和实时两种工作方式，也有 Codex 安装方式。</td><td>与本机 Blender 5.3.1 版本匹配。默认超过 30 万三角面会跳过重叠与脱离检查。按交互组拆检，记录跳过项。相机边界检查无法独自判断手从哪边伸来。</td></tr>
+<tr><td><a href="https://github.com/ahujasid/mcp-for-blender">ahujasid<br>MCP for Blender</a></td><td>有人开着 Blender 改稿时试用</td><td>插件连接运行中的 Blender，能查看相机、视口、多个角度与动画帧，现场微调 S03B 的手套或 S04C 的手腕。原链接已迁到这个仓库。</td><td>工作台和 Blender 是不同的会话，需重新导出并绑定。可执行 Python，先用副本。默认有基础用量统计，可通过 <code>DISABLE_TELEMETRY=true</code> 关闭。<a href="https://github.com/ahujasid/mcp-for-blender#telemetry-control">官方说明</a></td></tr>
+<tr><td><a href="https://huggingface.co/microsoft/TRELLIS.2-4B">Microsoft<br>TRELLIS.2-4B</a></td><td>先试现有模型贴图</td><td>单图能生成带物理材质的网格。更适合本书的是<a href="https://github.com/microsoft/TRELLIS.2/blob/main/example_texturing.py">给既有形状上材质</a>。可用工坊旧木盒的副本，和现有程序木纹在同一盏灯下对比。</td><td>官方仅测试 Linux，要求 NVIDIA 显存至少 24 GB。<a href="https://github.com/microsoft/TRELLIS.2#-usage">示例</a>的百万面简化目标和 4096 贴图不适合照搬。检查材质、高光、透明和 WebP 兼容性。</td></tr>
+<tr><td><a href="https://github.com/TencentARC/Pixal3D">TencentARC<br>Pixal3D</a></td><td>新道具候选</td><td>像素与空间位置对齐，适合从单物体设定图试做搪瓷杯、旧书包和铃铛等静态件。主分支基于 TRELLIS.2，另有多视图推理，论文对应 <code>paper</code> 分支。</td><td>多视图需要一致的相机参数与 <code>transforms.json</code>，一张拼版三视图不能直接当作已标定照片。<a href="https://huggingface.co/TencentARC/Pixal3D">低显存模式</a>依然采用 CUDA 环境。检查背面、杯把内孔和比例。</td></tr>
+<tr><td><a href="https://rits.shanghai.nyu.edu/ai/tencent-open-sources-hy-world-2-0-a-multi-modal-3d-world-model/">HY-World 2.0<br>上海纽约大学介绍</a></td><td>仅考虑远景预研</td><td>4 月报道后，腾讯已在 5 月发布<a href="https://huggingface.co/tencent/HY-World-2.0">全景和世界生成代码与权重</a>。可单独试 <a href="https://github.com/Tencent-Hunyuan/HY-World-2.0/tree/main/hyworld2/panogen">HY-Pano</a> 生成云村天际线。近处保留真实几何，保证转头和侧移时的遮挡。</td><td><a href="https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/main/hyworld2/worldgen/README.md">完整世界生成</a>推荐至少 4 张 GPU，单独生成全景是另一条路径。<a href="https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/main/License.txt">许可第 5(c) 条</a>涉及输出物的地域限制，排除欧盟、英国及韩国。面向这些地区的发行版本不采用该输出。</td></tr>
+<tr><td><a href="https://github.com/kevinbadi/blender-skills">kevinbadi<br>blender-skills</a></td><td>借用展示方法</td><td>借用环拍、缓慢推近与循环运镜制作道具对比片或参赛视频。<a href="https://github.com/kevinbadi/blender-skills/blob/main/threejs-export/SKILL.md">Three.js 导出</a>适合单独展示。</td><td>图生 3D 走 Meshy API，需密钥。现有工作台已有旋转预览和试装，固定运镜只用于展示片，头显内保留读者控制。</td></tr>
+<tr><td><a href="https://openskillindex.com/skills/terminalskills-skills-blender-scripting">TerminalSkills<br>blender-scripting</a></td><td>编程参考</td><td>提供 <code>bpy</code>、<code>bmesh</code>、修改器、批量处理和导出示例。新成员熟悉后台脚本时有用。</td><td>现有 <a href="spreads.py">场景脚本</a>、<a href="miniature.py">材质脚本</a>和<a href="edition/assembly.py">组书</a>已经覆盖本项目需要的大部分基础操作。</td></tr>
+<tr><td><a href="https://snyk.io/articles/top-claude-skills-3d-modeling-game-dev-shader-programming/">Snyk 技能综述</a></td><td>筛选参考</td><td>用来找程序化建模、着色器和 Three.js 相关工具，也提醒团队阅读技能和脚本后再决定接入范围。</td><td>榜单没有测试我们的毛毡材质、手部接触或头显帧率。选型以同一镜头的本地对照为准。</td></tr>
+</tbody></table>
+</section>
+<section id="test"><span class="eyebrow">03　／　项目实测</span><h2>哪些现有能力值得保留</h2>
+<div class="metrics">
+<div><strong>27 / 27</strong><span>源分镜 GLB 导入成功</span></div>
+<div><strong>438 / 438</strong><span>按分镜核对的 Edit_ 名称</span></div>
+<div><strong>65.21 MiB</strong><span>第五页全景 GLB</span></div>
+<div><strong>24 / 24</strong><span>项目现有测试通过</span></div>
+</div>
+<p>在 Apple 芯片 Mac 上，用本机 Blender 5.3.1 的后台模式逐个导入<a href="spread-assets.json">场景库中的 27 个分镜</a>，每次清空临时场景。比对 GLB 内以 <code>Edit_</code> 开头的名称集合与导入后的对象名称。各镜头分别去重再求和，跨镜头同名部件分别计数。S01A 的 <code>Whisper</code> 动作也可读。重导入只核对名称，不能证明材质、动画及触控完全等价。</p>
+<p><a href="edition/parts.py">组书脚本</a>按层级和名称识别部件。例如 S05B1 里的 <code>Edit_Train</code> 和 <code>Edit_Wagon</code> 共同移动，<code>Edit_CurledWish</code> 独立抬起。S01A 的<a href="classroom/README.md">耳语</a>已有 13 个活动节点、20 条轨道。把完整画面生成一块网格后，这些部件关系仍需重新建立。</p>
+<p><a href="edition.json">12 个排演 GLB</a>合计约 309.59 MiB。第五页全景文件含 244.59 万个三角面，按节点引用展开约 290.24 万个。文件内有多个时段和布景，这些数值只描述资产规模。每帧可见面数、显存和耗时要在运行时另测。当前<a href="../../library.json">打包清单</a>尚未包含本书。</p>
+<h3>实测发现的贴图兼容问题</h3>
+<p><a href="https://github.com/microsoft/TRELLIS.2/blob/main/example_texturing.py">TRELLIS.2 贴图示例</a>开启了 WebP 扩展。按 <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_texture_webp/README.md">glTF 规范</a>，仅依赖该扩展的纹理可以没有顶层 <code>source</code>。本项目 <a href="edition/mesh.py">Source.material</a> 直接读取这个字段。</p>
+<p>以工坊的一份材质在内存中做对照，原引用能够转移，只把引用位置改成扩展字段就触发 <code>KeyError('source')</code>。这次只验证字段查找，没有解码 WebP，也没有测试真实模型输出。试样先导出带标准 <code>source</code> 的内嵌 PNG 或 JPEG，检查法线、UV 和透明度，再组装书页。</p>
+<details><summary>展开 12 个排演文件的静态统计</summary>
+<div class="wide"><table class="stats"><thead><tr><th>排演文件</th><th>MiB</th><th>网格三角面</th><th>展开实例后</th><th>材质记录</th><th>动画通道</th></tr></thead><tbody id="sizes"></tbody></table></div>
+<p class="sub">按 GLB 的 mesh primitive 索引数除以三求和，同一网格只读一次。展开实例一列按节点对网格的引用累加，包含暂时收起的布景。材质记录数也不能直接换算成绘制次数。</p>
+</details>
+<details><summary>展开 27 个源分镜的导入记录</summary>
+<div class="wide"><table class="stats"><thead><tr><th>分镜</th><th>MiB</th><th>网格三角面</th><th>展开实例后</th><th>匹配的名称</th></tr></thead><tbody id="imported"></tbody></table></div>
+<p class="sub">源分镜与排演文件属于不同制作阶段，容量不可相加当作安装包大小。十个分镜的文件内网格三角面超过 30 万，做接触检查时建议明确选择相邻部件，并核对工具的实际检查范围。</p>
+</details>
+</section>
+<section id="pilot"><span class="eyebrow">04　／　低成本验证</span><h2>先跑一个镜头，再决定引入哪些工具</h2>
+<h3>第一步　用 S03B 测一次完整改稿</h3>
+<p>从<a href="source/46.blend">窗前接雪的场景副本</a>开始。先以现有脚本作为基准，再试 EL4CTEO 的相机、资产和导出检查。若反复手调占用时间，再加入实时桥接。记录从收到批注到工作台可复核的总耗时、回改次数和漏检项。</p>
+<ul><li>固定机位下，红袖口要压在右窗框前，孩子的手掌与雪花都可见。从斜侧面检查穿插，保持送雪人的脸在画外。</li>
+<li>检查分镜的七个可编辑名称、父子层级和手套转轴。组装 <code>post-mini</code> 副本后，在递雪前、递雪时和松手后三个位置核对画面及动作。</li>
+<li>沿用工作台的原画对照与 <a href="../../studio/test_snow_edition.py">排演检查</a>。额外工具能发现原流程漏掉的问题，或在同等质量下减少反复修改，才保留。</li></ul>
+<h3>第二步　用 S05B1 的搪瓷杯做两项独立试验</h3>
+<div class="cards">
+<div><b>已有网格的表面</b><p>保持杯形、口径、机位和灯光不变，比较<a href="textures/README.md">现有材质</a>与 TRELLIS.2 贴图。看花纹位置、杯沿反光、把手处接缝和两种光线下是否有烘死的阴影。把重新烘焙贴图的时间也算入成本。</p></div>
+<div><b>缺少模型时的形状</b><p>另用同一张干净的杯子参考图测试 Pixal3D 与 TRELLIS.2 单图生成。统一面数与贴图尺寸，转到侧面和背面查杯把、杯口、杯底。计入清理碎面、复位轴心、重建名称和导回工坊的工时。</p></div>
+</div>
+<p>建议的通过条件是，盲看原画与转台时至少不逊于当前版本，保留现有交互和命名，整页文件与运行开销可控，且含返修的总工时下降。没有可用的 CUDA 环境时，先完成第一步和本地布光对照。</p>
+<h3>最后考虑 S05A 的天际线</h3>
+<p>先试本项目能直接控制的分层远山、灯光衰减与暖窗倒影，再与许可范围内的 HY-Pano 远景比较。检查 360° 接缝、视点侧移和转头时的透视。门廊、雪橇和驯鹿继续使用可交互的模型。暂缓接入完整的 3D 高斯场景渲染器。</p>
+</section>
+</main>
+<footer>资料与项目快照取自 2026-12-22。本地核对使用原生 Blender 和项目已有的 test_snow_edition、test_book_library、test_window_snow。未安装外部插件，未上传素材，未运行生成模型或做 PICO 真机测试。页面通过相对路径读取本书原有图片，外部参考链接需联网打开。</footer>
+<script>
+const [scenes,slots]=[[{"id": "p01a", "title": "S01A　教室 · 两张课桌", "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png", "still": "media/35c56530a95f695b5012cc4e22bed999453cf0e3ccf2b361d86444ac52196b1c.jpg", "size": 16.34, "tri": 560323, "inst": 780198, "edits": 58}, {"id": "p01b", "title": "S01B　放学 · 没有烟囱的楼", "art": "media/8398ae944538825036750eeb86d665f1c490d97bde12128e76f9f014014808a6.png", "still": "media/7ea8c08f257129754960c629ea27e0d84e605257523e67cee355095bb5bc97a4.jpg", "size": 16.71, "tri": 468193, "inst": 823271, "edits": 21}, {"id": "p01c", "title": "S01C　厨房 · 妈妈的纸雪花", "art": "media/cab4e7332dc6c9591d5a4989fd646148e2afb5547c53c101eb0de004b5476f2e.png", "still": "media/ed299a0417fae31409d875450d15773b21de9ef4c0ed6a4c0b0a8efc0d35e1b4.jpg", "size": 11.4, "tri": 359960, "inst": 561513, "edits": 9}, {"id": "p02a", "title": "S02A　愿望信 · 被子挡住了天", "art": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png", "still": "media/d664887a9964fa429550000fbc96100aa605a86693f245746eac1eeb4009a81a.jpg", "size": 8.21, "tri": 195871, "inst": 345349, "edits": 9}, {"id": "p02b", "title": "S02B　卧室 · 穿着呢", "art": "media/3d361502ac90f894ead25657187719adebc78082050392f6e8b2befb7b6a5890.png", "still": "media/c893e05f960bce7c5ffb14e57c8a1e5788e8944c13d73f646ed3f85abdd95b03.jpg", "size": 13.12, "tri": 410753, "inst": 478323, "edits": 9}, {"id": "p03a", "title": "S03A　窗内 · 四楼才有的雪", "art": "media/e0bb75fcf97aedc6dc44dc006671fa2310dde7cb05b1f46eed146d9734afddb3.png", "still": "media/c91c87bcef53d5a5f5eb6e31c51e4e7b6a5564978f6d83886659195f3ef98048.jpg", "size": 8.39, "tri": 207701, "inst": 386915, "edits": 7}, {"id": "p03b", "title": "S03B　窗外 · 能给我一片吗", "art": "media/dcac5284d8e158a11daec827c002c49dc24c1b3bc47a8d531ebcc9290d7cb832.png", "still": "media/082eae17000251711b4f39f53d296a454cba170c1648eee1d14a7848d0eaa5fb.jpg", "size": 7.91, "tri": 207147, "inst": 303819, "edits": 7}, {"id": "p03c", "title": "S03C　街角 · 第二天去寄信", "art": "media/0fbecd9a6c78875832846a7e5381f02131d3330527375fa7b6393d1f4184e676.png", "still": "media/f0d9c86df3dc7ae6ba458d015bf15f0e765cf41824d523a3578b10ae72f44210.jpg", "size": 12.12, "tri": 353040, "inst": 529229, "edits": 13}, {"id": "p03c-write", "title": "S03C　邮筒旁 · 还得加两行", "art": "media/e69587d75f8b9c5fe0034121edcc3d4857c688861d625d1850926fca4bf10800.png", "still": "media/b2dceb581a5672bfa642943e9ca0923aca1861928785c8a1d0b0e1481933fde4.jpg", "size": 11.81, "tri": 341464, "inst": 520156, "edits": 13}, {"id": "p04a", "title": "S04A　新家 · 门缝底下", "art": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png", "still": "media/e4d162b21866c42d79d656ad85b71a059b60f6e9d5b7bfea3b7a5615f24befec.jpg", "size": 7.53, "tri": 191190, "inst": 300468, "edits": 9}, {"id": "p04b", "title": "S04B　拆信 · 小字也念出来了", "art": "media/4b7c85e0dddbeebae991db0d131b58986ac5bfaeba7ab396cd2db34fe8456c9c.png", "still": "media/7a755627d143bf2c200de63544df2977e6fb9193d3ff187014bd16878c4287ca.jpg", "size": 7.2, "tri": 130211, "inst": 232167, "edits": 12}, {"id": "p04c", "title": "S04C　确认 · 按印出发", "art": "media/edae98fdfa50882ef77685baec8e3da69d9c5040f3a9734b46726a40edad4e55.png", "still": "media/f1e15c485eb36bfebe75e6aae2797c3c320fbfe69a5e544e1ced80633f2b0ce2.jpg", "size": 7.74, "tri": 198578, "inst": 474754, "edits": 97}, {"id": "p05a", "title": "S05A　云村 · 云上的平安夜", "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png", "still": "media/b48eee58777c93441ae0bf940f3246e63c3826120b366a6c8f5220440059ed40.jpg", "size": 18.07, "tri": 592299, "inst": 1146119, "edits": 32}, {"id": "p05b1", "title": "S05B1　工坊 · 一封卷边的白信", "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png", "still": "media/0082a397a7ae4de5c35c06e48820b8c311ab2986073f103888488a2b893365a9.jpg", "size": 9.21, "tri": 130759, "inst": 339439, "edits": 18}, {"id": "p05b2", "title": "S05B2　工坊 · 三个浅窝", "art": "media/30bb985e2278452c26c34dc1f1fb1e4afd7157de7b7d07e518f39305d68137af.png", "still": "media/82271a98c9fce8f05097b9a6ebd00a1017dd163a3400812603319c39fe6ec37f.jpg", "size": 8.58, "tri": 129839, "inst": 341273, "edits": 17}, {"id": "p05b3", "title": "S05B3　工坊 · 把天空展开", "art": "media/8d3ea487a5e8cf2ecb905a42cb491f43c7172ade9cfde7e3617d06b5a2e3c6db.png", "still": "media/504015355368aa7756c352c74e46cb5d466e6b3ba234f4c327713a2b93202b58.jpg", "size": 10.26, "tri": 152581, "inst": 419417, "edits": 11}, {"id": "p05b4", "title": "S05B4　灯镜 · 还差些什么呢", "art": "media/cd3757343f5d15c1591965a1c30666d950ed281ea9b32d58cc7aa01c618503c7.png", "still": "media/16f718aef1f1dff054c4a68689c3f4bd1c593f3484e2eda889375816b46ccf82.jpg", "size": 11.33, "tri": 347317, "inst": 988620, "edits": 10}, {"id": "p05b5", "title": "S05B5　灯镜 · 手套上也有一颗星", "art": "media/87e0c8c68cd59b82d44300bc5e0d411d25b10063e5a9d5b892d3030fd0ba9dc3.png", "still": "media/b4075309f95d32b425b5d67ba2c9b7aecde37a525b5ba6f211b725eb4c1ae5ff.jpg", "size": 9.35, "tri": 260877, "inst": 842547, "edits": 3}, {"id": "p06a", "title": "S06A　入夜 · 同一条街", "art": "media/d5fd6e43da5ea024b8a211fb8fa26f1c6a651d963accbf2f81de35ba26f6fd48.png", "still": "media/91342cd3427e1e77fe78d5a2432583516a1f432863e432e8801f36523305e3d3.jpg", "size": 10.51, "tri": 204073, "inst": 473371, "edits": 20}, {"id": "p06b1", "title": "S06B1　窗外 · 第三下窗响", "art": "media/ea8a6bb67f95315b22c43fe131136a8977c2f5de2622841e3c00f0f6f2ac457b.png", "still": "media/62124b5be83da95b9eea65073ceea604367fedaed9ca6e11461df5c8fc866189.jpg", "size": 5.36, "tri": 60832, "inst": 165168, "edits": 7}, {"id": "p06b2", "title": "S06B2　窗内 · 那半块橡皮", "art": "media/7348804369fc7db094a44905be409090d9d4c4804333accb150cdfb9cf25218c.png", "still": "media/417f6b3df32abbd06e631d05b469363909310c70c46b9ea14abe7fb3d8b5caa1.jpg", "size": 8.53, "tri": 175417, "inst": 292835, "edits": 7}, {"id": "p06b3", "title": "S06B3　窗外 · 探出小脑袋", "art": "media/a79f72b24d944f733ddfd4cbf6f49592f2b54415120466342a11ac4ac47d3434.png", "still": "media/6d2e4351ab1913c0b9d1f52f40e31fff205f19d92ceb15e535e6f7561e22f1b9.jpg", "size": 7.77, "tri": 189428, "inst": 381735, "edits": 6}, {"id": "p06c1", "title": "S06C1　窗内 · 同一扇窗", "art": "media/e54604941a4eeca54d761e227e7481a6336981cea4ee934f03d6c8f62548d3d7.png", "still": "media/ec7884cf8122be688ae427f6c78ee022e693664af0025ba7446ff513cd21e56f.jpg", "size": 12.48, "tri": 391496, "inst": 559950, "edits": 7}, {"id": "p07a", "title": "S07A　新家 · 外封里还有一封", "art": "media/d31ad7156bf92bebdda333d53d728e416e5a53dbeac1bcaa431be54a223d461c.png", "still": "media/fdc2be91fdbaf4b519c2710800f5582dad033b06176117e92b104c1d10cecc73.jpg", "size": 4.13, "tri": 53134, "inst": 145622, "edits": 9}, {"id": "p07b", "title": "S07B　回信 · 蓝笔补上的两行", "art": "media/d57a2e99d9b7cc950698f935e3864b061622a2f7732255f7263a1ad91916f83b.png", "still": "media/6314c21d0388f040204392a93544fcfff7b385dfdecd5034d880ea7d8d2458dc.jpg", "size": 5.8, "tri": 73950, "inst": 139754, "edits": 7}, {"id": "p07c", "title": "S07C　新家 · 从「西」字落下的雪", "art": "media/590edceddb4fae0090bddc2baeca7e10db0afefd093169b38345590c6c60dedd.png", "still": "media/eab4d2e1afd5818394d714a7b6f443e943f569fb89c71bef27f432fe6992edca.jpg", "size": 6.52, "tri": 82418, "inst": 403410, "edits": 9}, {"id": "p07d", "title": "S07D　封底 · 把歪树拉出来", "art": "media/1fd5f0cf01a38c9c764b28d6c40683bb8e1c8380560c9c3a8c2a5d1fb285b3ea.png", "still": "media/9fd18ce3b9dbc8bd6f6317a126f656fc9afc9743fe7774f296f86957fcbfbf2a.jpg", "size": 21.3, "tri": 360192, "inst": 583308, "edits": 11}], [{"name": "cover", "size": 4.57, "tri": 148321, "inst": 148321, "materials": 5, "channels": 3}, {"name": "spine", "size": 1.56, "tri": 48140, "inst": 48140, "materials": 3, "channels": 0}, {"name": "roof-mini", "size": 32.24, "tri": 1123888, "inst": 1247271, "materials": 393, "channels": 49}, {"name": "sock-mini", "size": 19.35, "tri": 653472, "inst": 653472, "materials": 201, "channels": 24}, {"name": "post-mini", "size": 35.19, "tri": 1165297, "inst": 1165297, "materials": 257, "channels": 57}, {"name": "seal-mini", "size": 18.12, "tri": 647994, "inst": 647994, "materials": 211, "channels": 21}, {"name": "cloud-mini", "size": 62.27, "tri": 2334759, "inst": 2334759, "materials": 416, "channels": 93}, {"name": "cloud-pano", "size": 65.21, "tri": 2445924, "inst": 2902417, "materials": 447, "channels": 94}, {"name": "window-mini", "size": 36.9, "tri": 1138813, "inst": 1138813, "materials": 356, "channels": 70}, {"name": "reply-mini", "size": 10.98, "tri": 291632, "inst": 291632, "materials": 157, "channels": 27}, {"name": "tree-extra", "size": 21.92, "tri": 420387, "inst": 420387, "materials": 164, "channels": 23}, {"name": "back", "size": 1.26, "tri": 32100, "inst": 32100, "materials": 3, "channels": 0}]]
+const $=id=>document.getElementById(id)
+const notes={
+p05b1:'火车、车厢、轨道和信件已经分开。原画里窗外能看出多层山，桌边有灯光反射。优先调整窗外景深、桌面粗糙度和侧光，杯子适合单独做贴图对照。',
+p05a:'近处的小屋与雪橇已经给读者明确的空间参照。原画的层次来自后方逐渐变小的村落和透亮的云。只把远山和天际线放进全景图，可以保留近处的转头与侧移效果。',
+p03b:'决定手从哪边伸来的是红袖口与窗框的前后关系。左图的袖口挡住了右侧窗框，右图也要在动作过程中保持这种关系。建议先看侧面，再回到原机位核对。',
+p01a:'孩子的握笔手、同桌掩嘴的手与桌上的画要保持各自的位置。耳语要能循环，笔尖不能滑出纸面。先检查关键姿势和光线，再考虑新增几何。'
+}
+function view(id){
+ const s=scenes.find(v=>v.id===id)
+ $('choose').value=id
+ $('scene').textContent=s.title
+ $('artLink').href=$('art').src=s.art
+ $('renderLink').href=$('render').src=s.still
+ $('comment').textContent=notes[id]||'原画与场景库静帧可以点开查看。此镜已做导入和命名核对，尚未单独评价动作或材质。'
+ $('meta').textContent='源分镜 GLB　'+s.size.toFixed(2)+' MiB　·　'+s.tri.toLocaleString('zh-CN')+' 个网格三角面　·　'+s.edits+' 个可编辑名称全部匹配'
+ document.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))
+}
+function row(dest,cells,hot){
+ const tr=$(dest).insertRow()
+ if(hot)tr.className='hot'
+ cells.forEach(v=>tr.insertCell().textContent=typeof v==='number'?v.toLocaleString('zh-CN'):v)
+}
+scenes.forEach(s=>{
+ $('choose').add(new Option(s.title,s.id))
+ row('imported',[s.title,s.size.toFixed(2),s.tri,s.inst,s.edits+' / '+s.edits],false)
+})
+slots.forEach(s=>row('sizes',[s.name,s.size.toFixed(2),s.tri,s.inst,s.materials,s.channels],s.name.startsWith('cloud-')))
+$('choose').onchange=e=>view(e.target.value)
+document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>view(b.dataset.id))
+view('p05b1')
+</script>
+</html>

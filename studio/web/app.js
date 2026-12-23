@@ -49,7 +49,7 @@ async function request(action, data, label='', expected=revision){
     method:'POST',headers:{'X-Revision':expected,'X-Label':encodeURIComponent(label)},body:data instanceof File?data:JSON.stringify(data)
   });
   const res=await r.json();
-  if(r.status===409){if(action!=='visual-library')conflict=true;const err=new Error(res.error);err.conflict=true;throw err}
+  if(r.status===409){if(!['visual-library','book-library'].includes(action))conflict=true;const err=new Error(res.error);err.conflict=true;throw err}
   if(!r.ok) throw Error(res.error || '保存失败，请检查服务');
   return res;
 }
@@ -155,8 +155,9 @@ function renderReview(){
       ${field('note','本页批注','留给协作者')}
       <div class="stack">${book.approved?btn('reopen','重新编辑分页'):btn('check',checked?'✓ 已审阅本页 · 撤销':(done===total-1?'标记本页已审':'标记已审，下一页'),'',false)+btn('approve','确认全部分页 →','primary',done!==total)}</div>
       ${!book.approved?'<small class="hint">草稿自动保存。批注写入项目文件，回到对话后可让我读取。</small>':''}`:
-      `<p>${tab===3?'每页一张微缩图，含全景的页面另审一张视点图。换图会撤销该图的确认及模型关联。':tab===4?'进度只统计正式 GLB。环境样板可单独审阅和批注，不计入交付。':'资源包包含 story.json 与 GLB。旁白及声音为制作脚本，仍需录音和播放器接入。'}</p>
-      ${tab<5?btn('tab:'+(tab+1),'进入'+steps[tab]+' →','primary full',stage<=tab):`<a class="button primary" href="${base}story.zip" download="story.zip">导出 story.zip</a>`}`}
+      `<p>${tab===3?'每页一张微缩图，含全景的页面另审一张视点图。换图会撤销该图的确认及模型关联。':tab===4?'进度只统计正式 GLB。环境样板可单独审阅和批注，不计入交付。':'资源包包含 story.json 与 GLB。PICO 装帧与配音需另行准备。'}</p>
+      ${tab<5?btn('tab:'+(tab+1),'进入'+steps[tab]+' →','primary full',stage<=tab):`<a class="button primary" href="${base}story.zip" download="story.zip">导出 story.zip</a>
+      ${base!=='/api/sangetsuki-long/'?`<p>准备 PICO 版</p><small>在项目根目录运行以下命令，生成本书装帧、朗读和字幕。完成后返回书库选择打包范围。</small><pre class="prepare">python3 pipeline/prepare_book.py ${base.split('/')[2]}</pre>`:''}`}`}
     </section>
     <section><div class="between"><h2>本书美术方向</h2>${btn('tab:2','全书美术','flat')}</div>
     <p>${esc(book.style)}</p><small>${esc(book.source)}</small></section>`;
@@ -548,19 +549,25 @@ function renderAssets(){
     if(tab===5) $('#sheet').innerHTML+=`<section><h2>播放顺序</h2>${book.pages.map((q,i)=>`<p class="body">${pad(i+1)}　${esc(title(q))} · ${q.seconds} 秒${q.panorama?' · 进入全景':''}</p>`).join('')}</section>`;
 }
 function render(){
+  if(tab<=5)try{localStorage.setItem('view:'+base,JSON.stringify({base,page:page().id,tab,overview,reviewPage:book.reviewPage}))}catch{}
   sceneCleanups.splice(0).forEach(dispose=>dispose());
   $('#app').classList.remove('comparison');
   if($('#lib-edit[data-unsaved]'))setStatus('已保存');
   $('#app').classList.toggle('modelling',tab===4);
-  $('#steps').innerHTML=[1,2,3,6,7,4,5].map(i=>{
-    const label=i===6?'人物库':i===7?'场景库':steps[i-1];
-    const icon=i===6?'<circle cx="10" cy="6" r="3.4"/><path d="M3 17c0-7.6 14-7.6 14 0"/>':'<path d="M1 16 7 5l4 7 3-5 5 9Z"/><circle cx="13" cy="3" r="1.5"/>';
+  $('#steps').innerHTML=[1,2,6,7,8,3,4,5].map(i=>{
+    const label=BookAssets.labels[i]||steps[i-1];
+    const icon=i===8?'<path d="M2 6 10 2 18 6 10 10ZM2 6V14L10 18 18 14V6M10 10V18"/>':i===6?'<circle cx="10" cy="6" r="3.4"/><path d="M3 17c0-7.6 14-7.6 14 0"/>':'<path d="M1 16 7 5l4 7 3-5 5 9Z"/><circle cx="13" cy="3" r="1.5"/>';
     const prefix=i>5?`<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">${icon}</svg>`:`<span class="num">${i}</span>`;
     return btn('tab:'+i,prefix+label,tab===i?'active':'',i<=5&&i>Math.max(stage,2));
   }).join('');
   $('#app').classList.toggle('archive',tab>5);
   $('#app').classList.toggle('inspecting',tab>5&&archiveSelected!=null);
-  if(tab>5){renderArchive();return}
+  $('#app').classList.toggle('asset-desk',tab>5&&!classicArchive)
+  if(tab>5){
+    if(classicArchive)renderArchive()
+    else BookAssets.show()
+    return
+  }
   renderRail();
   if(tab===4&&library.active&&pieces().length)renderLibrary();
   else if(tab===2) renderArt();
@@ -636,7 +643,7 @@ modal.addEventListener('cancel',event=>{
 function readPage(i){
   endReading();
   const p=book.pages[i];
-  const ending=p.id==='look-back'&&p.panorama;
+  const ending=base==='/api/sangetsuki-long/'&&p.id==='look-back'&&p.panorama;
   const a=asset('look-back-pano');
   if(a.prototype&&a.motionPlan?.layout==='pine-clearing'&&window.Rujuan3D?.readValley){
     if(ending)return readEnding(i,p,a);
@@ -784,11 +791,13 @@ async function act(action){
   if(cmd==='editpage'){modal.close();at=n;render();window.scrollTo(0,0);return}
   if(cmd==='meta') return editMeta();
   if(cmd==='export') return exportText();
+  if(cmd==='classic'){
+    await fetchArchive();classicArchive=true;archiveFilter='';archiveQuery='';archiveSelected=null;render();return
+  }
   if(cmd==='tab'){
-    if(['#people','#places'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
+    if(BookAssets.fromHash())history.replaceState(null,'',location.pathname+location.search);
     if(n>5){
-      await fetchArchive();archiveFilter='';archiveQuery='';archiveSelected=null;
-      history.replaceState(null,'',location.pathname+location.search+(n===6?'#people':'#places'));
+      classicArchive=false;await BookAssets.open(n)
     }
     tab=n>5?n:Math.min(n,Math.max(stage,2));
     if(tab===2)artMode='both';
@@ -863,7 +872,6 @@ async function act(action){
     await saveDraft();
   }
   if(cmd==='approve'){
-    if(!panos())return toast('每本书至少需要一个全景。');
     const notes=book.pages.filter(p=>p.note.trim()).length;
     if(!confirm(`${summary()}\n${notes} 页有批注。确认整份分页并进入全书美术？\n这里只记录确认，不会自动生成或上传素材。`))return;
     await post('approve',book);
@@ -913,8 +921,8 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='books'){
     const selected=el.value;
-    if($('#app [data-unsaved]')){renderRail();toast('请先保存批注再切换书目');return}
-    return work(()=>setTimeout(()=>location.assign('?book='+encodeURIComponent(selected)),0));
+    if($('#app [data-unsaved]')){el.value=base.split('/')[2];toast('请先保存修改再切换书目');return}
+    return work(()=>setTimeout(()=>location.assign('?book='+encodeURIComponent(selected)+(tab>5?'#'+BookAssets.paths[tab]:'')),0));
   }
   if(el.id==='pano'){
     if(el.checked&&panos()>=2){el.checked=false;return toast('每个故事最多两个全景。')}
@@ -941,9 +949,28 @@ async function start(){
   const eastboundCheck=fetch('/eastbound/index.html').then(r=>r.ok).catch(()=>false);
   const unsentCheck=fetch('/unsent/index.html').then(r=>r.ok).catch(()=>false);
   books=await (await fetch('/books')).json();
-  const id=new URLSearchParams(location.search).get('book')||'sangetsuki-long';
+  const params=new URLSearchParams(location.search);
+  if(!params.has('book')&&!params.has('scene')&&!location.hash)return showShelf();
+  const id=params.get('book')||'sangetsuki-long';
+  if(!books.some(b=>b.id===id)){showShelf();toast('未找到这本书，请重新选择');return}
   base='/api/'+(books.find(x=>x.id===id)||books[0]).id+'/';
   accept(await request('book'));
+  $('#book-kind').textContent='工作台';
+  if(id==='window-snow'){
+    const screening=document.createElement('button');
+    screening.id='snow-screening';
+    screening.textContent='互动试读';
+    screening.title='打开圣诞特别篇的分镜与互动版本，编辑中的改动仍保留在分页稿里';
+    screening.onclick=openSnowScreening;
+    const volume=document.createElement('button');
+    volume.id='snow-volume';
+    volume.textContent='立体书排演';
+    volume.onclick=async()=>{
+      try{window.Rujuan3D.volume(await request('edition'),base)}
+      catch(err){toast(err.message)}
+    };
+    $('#preview').before(volume,screening);
+  }
   overview=location.hash==='#concepts'||(stage===3&&slots().every(k=>asset(k).image));
   tab=location.hash==='#art'?2:location.hash==='#concepts'&&stage>=3?3:stage;
   if(location.hash==='#collection'&&stage>=4&&pieces().length){tab=4;library.active=true}
@@ -953,7 +980,7 @@ async function start(){
   }
   let restore;
   try{
-  restore=sessionStorage.getItem('studio-view');
+  restore=sessionStorage.getItem('studio-view') || (!location.hash && localStorage.getItem('view:'+base));
   sessionStorage.removeItem('studio-view');
   if(restore){
     const saved=JSON.parse(restore);
@@ -971,14 +998,18 @@ async function start(){
       if(jump.has('time'))taskSeek={key:page().id+'-mini',time:Number(jump.get('time'))};
     }
   }
-  if(['#people','#places'].includes(location.hash)){
-    await fetchArchive();tab=location.hash==='#people'?6:7;
+  if(BookAssets.fromHash()){
+    tab=BookAssets.fromHash();await BookAssets.open(tab,true);
   }
   eastboundAvailable=await eastboundCheck;
   unsentAvailable=await unsentCheck;
   alternateScene=canCompare() && (!jump.has('view')||jump.get('view')===sceneVariant().key) && !taskSeek;
   render();
   startSync();
+  if(id==='window-snow'&&params.get('volume')==='1'){
+    if(params.get('whisper')==='1')window.Rujuan3D.volume(await request('edition'),base,true);
+    else $('#snow-volume').click();
+  }
 }
 window.addEventListener('DOMContentLoaded',()=>start().catch(fail));
 
@@ -1018,7 +1049,7 @@ async function syncBook(manual=false){
     conflict=false;
     accept(incoming);
     at=Math.max(0,book.pages.findIndex(p=>p.id===id));
-    if(tab>5)await fetchArchive();else tab=Math.min(tab,Math.max(stage,2));
+    if(tab>5){if(classicArchive)await fetchArchive();else await BookAssets.open(tab,true)}else tab=Math.min(tab,Math.max(stage,2));
     if(oldStage===3&&tab===3&&stage===4)tab=4;
     render();
     if(follow)window.scrollTo(0,0);
@@ -1107,7 +1138,8 @@ function taskSpace(){
   list();
 }
 
-// Shared across editions. Scene IDs, rather than page numbers, survive reordering.
+// Preserve the animated edition inspector as a secondary view of the current book.
+let classicArchive=false;
 let looks={},lookVersion,allScenes=[],castAssets={},archiveFilter='',archiveQuery='',archiveSelected=null;
 const longStory='sangetsuki-long',demoStory='sangetsuki-demo';
 const castList=[
@@ -1137,8 +1169,7 @@ function castPiece(key){
 }
 async function fetchArchive(){
   const data=await request('visual-library');
-  const src=base==='/api/'+longStory+'/'?book:books.some(b=>b.id===longStory)?
-    (await (await fetch('/api/'+longStory+'/book')).json()).book:null;
+  const src=book;
   castAssets=src?.collection||{};
   looks=data.settings;lookVersion=data.version;
   allScenes=data.scenes.map((s,index)=>{
@@ -1165,7 +1196,7 @@ function renderArchive(){
   const filters=persons?[...new Set(items.map(c=>c.group))]:[...new Set(items.flatMap(c=>c.places))];
   const matches=(c,f)=>!f||(persons?c.group===f:c.places.includes(f));
   const nav=['',...filters].map(f=>btn('lib-filter:'+esc(f),`<span>${esc(persons?f||'全部人物':placeNames[f]||f||'全部场景')}</span><small>${items.filter(c=>matches(c,f)).length}</small>`,'lib-filter '+(archiveFilter===f?'chosen':''))).join('');
-  $('#rail').innerHTML=`<div class="book"><small>入卷　/　全部书目</small><h2>${name}</h2><div class="facts">${books.length} 个版本　·　${items.length} ${persons?'组人物':'处画面'}</div></div><div class="rail-label">${persons?'人物分组':'场景地点'}</div>${nav}`;
+  $('#rail').innerHTML=`<div class="book"><small>入卷　/　${esc(book.title)}</small><h2>${name}</h2><div class="facts">本书　·　${items.length} ${persons?'组人物':'处画面'}</div></div><div class="rail-label">${persons?'人物分组':'场景地点'}</div>${nav}`;
   const selected=items.find(c=>c.index===archiveSelected);
   if(selected)return renderArchiveDetail(selected);
   $('#sheet').innerHTML=`<div class="between lib-heading"><div><h1>${esc(archiveFilter?placeNames[archiveFilter]||archiveFilter:name)}</h1><small>${persons?'选择人物查看五段动作，打开关联画面可复用造型与动作':'按地点统一调整环境，点击画面查看关联页'}</small></div><input type="search" aria-label="搜索${name}" placeholder="${persons?'搜索人物或出场页':'搜索场景、地点或版本'}" value="${esc(archiveQuery)}"></div>
@@ -1330,4 +1361,94 @@ async function archiveAction(cmd,arg){
     if(!art&&time!=null){alternateScene=false;taskSeek={key:s.page+'-mini',time}}
   }
   render();window.scrollTo(0,0);
+}
+
+// The shelf uses the same /books endpoint in Electron and the local web server.
+$('#home').onclick=()=>{
+  if(!book)return location.reload();
+  if($('#app [data-unsaved]'))return toast('请先保存批注或外观调整');
+  work(()=>setTimeout(()=>location.assign('/'),0));
+};
+async function shelfWrite(data,version='new'){
+  const r=await fetch('/books',{method:'POST',headers:{'X-Revision':version},body:JSON.stringify(data)});
+  const result=await r.json();
+  if(!r.ok)throw Error(result.error||'书库保存失败');
+  return result;
+}
+function openSnowScreening(shot='',mode='model',onFitted=null){
+    const frame=document.createElement('iframe');
+    frame.title='一扇窗的雪 · 圣诞特别篇';
+    frame.src='/window-snow/index.html'+(typeof shot==='string'&&shot?'?'+new URLSearchParams({shot,mode}):'');
+    frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#101f21;z-index:9999';
+    let fitted=false;
+    function close(event){
+      if(event.source!==frame.contentWindow)return;
+      if(mode==='fitting'&&event.data==='snow-fitting-complete'){fitted=true;return}
+      if(event.data!=='close-snow-screening')return;
+      window.removeEventListener('message',close);
+      frame.remove();
+      $('#snow-screening')?.focus();
+      if(fitted)onFitted?.();
+    }
+    window.addEventListener('message',close);
+    document.body.append(frame);
+    frame.focus();
+}
+function showShelf(){
+  document.body.classList.add('on-shelf');
+  $('.header-end').innerHTML='<button data-shared>共享素材库</button><button id="new-book" class="primary">＋ 新建书籍</button>';
+  const modes={release:'正式包与测试包',debug:'仅测试包',local:'仅工作台'};
+  const rank={release:0,debug:1,local:2};
+  books.sort((a,b)=>rank[a.target]-rank[b.target]);
+  $('#app').innerHTML=`<main class="shelf">
+    <div class="between"><h1>我的书库</h1><small>${books.length} 份书稿　／　${books.filter(b=>b.target==='release').length} 本纳入正式包</small></div>
+    <div class="volumes">${books.map(b=>`<article class="volume">
+      <a href="?book=${b.id}" class="jacket">${b.cover?`<img src="/api/${b.id}/${b.cover}" alt="">`:''}
+        <strong>${esc(b.title)}</strong><span>${esc(b.edition)}　·　${b.pages} 页</span></a>
+      <div class="volume-info">
+        <div class="between"><b>${steps[b.stage-1]}</b><small>${b.tasks} 项待办</small></div>
+        <div class="meter">${steps.map((label,i)=>`<i title="${label}" class="${i<b.stage?'done':''}"></i>`).join('')}</div>
+        <label class="between">PICO<select data-target="${b.id}" aria-label="${esc(b.title)}打包范围">${Object.entries(modes).map(([v,name])=>`<option value="${v}" ${v===b.target?'selected':''}>${name}</option>`).join('')}</select></label>
+        ${b.issue?`<small class="build-hint">${esc(b.issue)}</small>`:''}
+        <div class="shelf-assets"><a href="?book=${b.id}#people">人物库</a><a href="?book=${b.id}#places">场景库</a><a href="?book=${b.id}#props">道具库</a></div>
+        ${b.id==='window-snow'?'<div class="shelf-snow"><button id="snow-volume">立体书排演</button><button id="snow-screening">互动试读　✳</button></div>':''}
+        <a class="button primary" href="?book=${b.id}">${b.target==='release'?'继续优化':'继续制作'}　→</a>
+      </div></article>`).join('')}</div>
+    <p class="hint">选择打包范围只会更新本地清单。测试包包含正式书籍，未选中的草稿不会进入安装包。</p></main>`;
+  if ($('#snow-screening')) $('#snow-screening').onclick=openSnowScreening;
+  if ($('#snow-volume')) $('#snow-volume').onclick=async()=>{
+    try{
+      const path='/api/window-snow/';
+      const res=await fetch(path+'edition');
+      if(!res.ok)throw Error('请检查立体书排演文件');
+      window.Rujuan3D.volume(await res.json(),path);
+    }catch(err){toast(err.message)}
+  };
+  $('#new-book').onclick=()=>{
+    popup(`<form id="create-book"><h2>新建书籍</h2>
+      <label class="block">书名<input name="title" required maxlength="80" placeholder="例如，画壁" autofocus></label>
+      <label class="block">书籍标识<input name="slug" required maxlength="64" pattern="[a-z0-9][a-z0-9_\\-]{0,63}" placeholder="huabi"></label>
+      <small>作为独立书稿目录名，使用小写字母、数字、短横线或下划线。新书默认仅在工作台可见。</small>
+      <div class="actions"><button type="button" id="dismiss">取消</button><button class="primary">创建并开始分页</button></div></form>`);
+    $('#dismiss').onclick=()=>modal.close();
+    $('#create-book').onsubmit=async e=>{
+      e.preventDefault();
+      const form=new FormData(e.target);
+      const submit=e.target.querySelector('.primary');
+      submit.disabled=true;
+      try{
+        const result=await shelfWrite({action:'create',id:form.get('slug'),title:form.get('title')});
+        location.assign('?book='+result.id);
+      }catch(err){modal.querySelector('[data-error]').textContent=err.message;submit.disabled=false}
+    };
+  };
+  for(const control of document.querySelectorAll('[data-target]'))control.onchange=async()=>{
+    const entry=books.find(b=>b.id===control.dataset.target);
+    const target=control.value;
+    control.value=entry.target;
+    if(target!=='local'&&entry.issue)return toast(entry.issue);
+    if(!confirm(`将《${entry.title}》的打包范围改为「${modes[target]}」？下一次构建生效。`))return;
+    try{await shelfWrite({action:'target',id:entry.id,target},entry.version);location.reload()}
+    catch(err){toast(err.message)}
+  };
 }

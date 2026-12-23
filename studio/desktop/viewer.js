@@ -1,3 +1,5 @@
+import '../web/hand-preview.js';
+import {mountAsset} from './asset-viewer.js';
 import {reading} from '../web/reading.mjs'
 import {lightValley} from './night.mjs';
 import {preloadValley,readValley} from './reader.js';
@@ -495,4 +497,6 @@ function mount(el,opts){
 }
 import {mountPool} from "./pool.mjs";
 import river from '../riverside/variant.json';
-window.Rujuan3D={preloadValley,readValley:(el,opts)=>readValley(el,opts,release),river,mountPool,roles,actions,createCharacter,mountWater,mount,portraits};
+import {volume} from './volume.js';
+import {workshopView} from './workshop-view.js';
+window.Rujuan3D={workshopView,volume,mountAsset,preloadValley,readValley:(el,opts)=>readValley(el,opts,release),river,mountPool,roles,actions,createCharacter,mountWater,mount,portraits};

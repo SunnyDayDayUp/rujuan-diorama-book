@@ -9,6 +9,11 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+val snowBook = providers.gradleProperty("snowBook").orNull == "true"
+val workshopSample = providers.gradleProperty("cloudWorkshop").orNull == "true"
+
+require(!snowBook || !workshopSample) { "Choose one preview at a time" }
+
 android {
     namespace = "com.rujuan.reader"
     compileSdk = 35
@@ -19,12 +24,42 @@ android {
         targetSdk = 35
         versionCode = 3
         versionName = "1.2"
+        manifestPlaceholders["readerApp"] = "com.rujuan.reader.platform.SpatialApplication"
+        manifestPlaceholders["readerStyle"] = "1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters.add("arm64-v8a") }
     }
 
+    if (snowBook) {
+        sourceSets.getByName("debug").apply {
+            java.srcDirs("src/workshop/java", "src/snow/java")
+            res.srcDir("src/snow/res")
+            assets.srcDir(layout.buildDirectory.dir("snowReader"))
+        }
+        sourceSets.maybeCreate("testDebug").java.srcDirs("src/testWorkshop/java", "src/testSnow/java")
+    }
+    if (workshopSample) {
+        sourceSets.getByName("debug").apply {
+            java.srcDir("src/workshop/java")
+            res.srcDir("src/workshop/res")
+        }
+        sourceSets.maybeCreate("testDebug").java.srcDir("src/testWorkshop/java")
+    }
     buildTypes {
+        getByName("debug") {
+            if (snowBook) {
+                applicationIdSuffix = ".snow"
+                versionNameSuffix = "-snow"
+                manifestPlaceholders["readerApp"] = "com.rujuan.reader.content.SnowApplication"
+            }
+            if (workshopSample) {
+                applicationIdSuffix = ".workshop.layers"
+                versionNameSuffix = "-cloud"
+                manifestPlaceholders["readerApp"] = "com.rujuan.reader.content.WorkshopApplication"
+                manifestPlaceholders["readerStyle"] = "3"
+            }
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -73,61 +108,136 @@ configurations.all {
     }
 }
 
-// Build the playable edition directly from the manuscript. Do not ship
-// editorial notes, the asset history or the other prototype versions.
-val readerAssets = layout.buildDirectory.dir("generated/readerAssets")
-val manuscript = file("../../stories/sangetsuki-long/book.json")
-val assetsById = (JsonSlurper().parse(manuscript, "UTF-8") as Map<*, *>)["assets"] as Map<*, *>
-val hilltop = (assetsById["look-back-pano"] as Map<*, *>)["prototype"].toString()
-require(hilltop.matches(Regex("media/[a-f0-9]{64}[.]glb")))
+// Gradle-only cloud build. Copy just the selected book resources, never editorial history.
+val studioRoot = rootProject.projectDir
+val sourceAssets = file("src/main/assets")
 val prepared = file("../spatial")
-val syncBook by tasks.registering(Sync::class) {
-    inputs.file(prepared.resolve("panorama.sha256"))
-    doFirst {
-        check(hilltop == "media/" + prepared.resolve("panorama.sha256").readText().trim() + ".glb") {
-            "Panorama changed. Run python3 pipeline/prepare_spatial.py from the repository root."
+fun readMap(src: File) = JsonSlurper().parse(src, "UTF-8") as Map<*, *>
+
+fun packageLibrary(output: File, debug: Boolean) {
+    val catalog = readMap(studioRoot.resolve("library.json"))
+    require(catalog.isNotEmpty() && catalog.values.all { it == "debug" || it == "release" })
+    val editions = mutableListOf<Map<String, String>>()
+    fun put(source: File, relative: String): String {
+        check(source.isFile) { "Missing reader asset: $source" }
+        val dest = output.resolve(relative)
+        source.copyTo(dest, overwrite = true)
+        if (dest.extension == "glb" && relative.contains("/pages/")) expandVertexColors(dest)
+        return relative
+    }
+    for ((key, mode) in catalog) {
+        if (!debug && mode != "release") continue
+        val slug = key.toString()
+        require(slug.matches(Regex("[a-z0-9][a-z0-9_-]{0,63}")))
+        val folder = studioRoot.resolve("stories/$slug")
+        val book = readMap(folder.resolve("book.json"))
+        val title = book["title"] as String
+        val art = book["assets"] as Map<*, *>
+        val classic = slug == "sangetsuki-long"
+        val ready = if (classic) sourceAssets else folder.resolve("reader")
+        val config = folder.resolve("reader-config.json").takeIf { it.exists() }?.let { readMap(it) }
+        val eyes = config?.get("eyes") as? Map<*, *>
+        val prefix = "books/$slug"
+        val hint = "Run python3 pipeline/prepare_book.py $slug"
+        if (!classic) {
+            check(book["approved"] == true && book["artChoice"] != null) { "Unapproved book: $slug" }
+            check(ready.resolve("title.txt").let { it.isFile && it.readText() == title }) { hint }
         }
-    }
-    inputs.file(manuscript)
-    from(manuscript.parentFile) {
-        include("build/look-back-v0.8.glb")
-        into("sangetsuki-long")
-    }
-    from(prepared.resolve("reader")) {
-        include("*.glb")
-        into("sangetsuki-long/build/reader")
-    }
-    from(prepared.resolve("hilltop.glb")) {
-        into("sangetsuki-long")
-    }
-    into(readerAssets)
-    doLast {
-        val book = JsonSlurper().parse(manuscript, "UTF-8") as Map<*, *>
+        for (part in listOf("cover", "spine", "back")) {
+            put(ready.resolve("$part.glb"), "$prefix/$part.glb")
+        }
+        val timeline = readMap(ready.resolve("narration/timeline.json"))
+        val seen = mutableSetOf<String>()
         val pages = (book["pages"] as List<*>).map { entry ->
             val page = entry as Map<*, *>
-            val id = page["id"].toString()
-            require(id.matches(Regex("[a-z0-9-]+")))
-            val model = "sangetsuki-long/build/" + when (id) {
-                "look-back" -> "look-back-v0.8.glb"
-                else -> "reader/$id.glb"
+            val id = page["id"] as String
+            require(id.matches(Regex("[a-z0-9][a-z0-9_-]{0,63}")) && seen.add(id))
+            val seconds = (page["seconds"] as Number).toInt()
+            fun asset(kind: String): File {
+                val item = art["$id-$kind"] as? Map<*, *> ?: error("Missing $slug/$id-$kind")
+                val path = item["model"].toString()
+                check(item["approved"] == true && path.matches(Regex("media/[a-f0-9]{64}[.]glb"))) {
+                    "Missing approved model: $slug/$id-$kind"
+                }
+                return folder.resolve(path)
             }
-            check(destinationDir.resolve(model).isFile) { "Missing spread $model" }
-            val spread = mutableMapOf("id" to id, "model" to model, "text" to page["text"])
-            if (id == "look-back") {
-                val panorama = "sangetsuki-long/hilltop.glb"
-                check(destinationDir.resolve(panorama).isFile) { "Missing panorama" }
-                spread["panorama"] = panorama
+            val mini = when {
+                !classic -> asset("mini")
+                id == "look-back" -> folder.resolve("build/look-back-v0.8.glb")
+                else -> prepared.resolve("reader/$id.glb")
+            }
+            val cues = timeline[id] as? List<*> ?: error("Missing cues: $slug/$id. $hint")
+            val voice = (page["voice"] as String).lines().joinToString("") { it.substringAfter("｜") }
+            val spoken = cues.joinToString("") { (it as Map<*, *>)["text"].toString() }
+            check(spoken == voice && ((cues.lastOrNull() as? Map<*, *>)?.get("end") as? Number
+                ?: 0).toInt() <= seconds * 1000 + 300) { "Stale narration: $slug/$id. $hint" }
+            if (cues.isNotEmpty()) put(ready.resolve("narration/$id.m4a"), "$prefix/narration/$id.m4a")
+            val spread = mutableMapOf<String, Any>(
+                "id" to id, "text" to page["text"].toString(), "seconds" to seconds,
+                "model" to put(mini, "$prefix/pages/$id/mini.glb"),
+                "holdLast" to (classic && id == "night-road")
+            )
+            if ((page["panorama"] as String).isNotBlank()) {
+                val pano = if (classic && id == "look-back") {
+                    val hash = prepared.resolve("panorama.sha256").readText().trim()
+                    check((art["look-back-pano"] as Map<*, *>)["prototype"] == "media/$hash.glb") {
+                        "Run python3 pipeline/prepare_spatial.py"
+                    }
+                    prepared.resolve("hilltop.glb")
+                } else asset("pano")
+                spread["panorama"] = put(pano, "$prefix/pages/$id/panorama.glb")
+                val eye = eyes?.get(id) as? List<*> ?: if (classic) listOf(0,5.61,2.4) else listOf(0,1.6,0)
+                require(eye.size == 3 && eye.all { it is Number })
+                spread["eye"] = eye
             }
             spread
         }
-        check(pages.isNotEmpty())
-        destinationDir.resolve("sangetsuki-long/book.json")
-            .writeText(JsonOutput.toJson(mapOf("pages" to pages)))
+        require(pages.isNotEmpty() && timeline.keys == seen) { "Stale page list: $slug. $hint" }
+        output.resolve("$prefix/narration").mkdirs()
+        output.resolve("$prefix/narration/timeline.json").writeText(JsonOutput.toJson(timeline))
+        output.resolve("$prefix/book.json").writeText(JsonOutput.toJson(mapOf("pages" to pages)))
+        editions.add(mapOf("id" to slug, "title" to title))
     }
+    require(editions.isNotEmpty()) { "Empty PICO shelf" }
+    output.resolve("library.json").writeText(JsonOutput.toJson(editions))
 }
-android.sourceSets["main"].assets.srcDir(readerAssets)
-android.androidResources.noCompress += listOf("glb", "m4a")
-tasks.named("preBuild").configure { dependsOn(syncBook) }
+
+android.sourceSets["main"].assets.setSrcDirs(emptyList<String>())
+android.androidResources.noCompress += listOf("glb", "m4a", "wav")
+if (snowBook) {
+    val prepare = tasks.register<Exec>("prepareSnowReader") {
+        workingDir(studioRoot)
+        commandLine("python3", "-B", "stories/window-snow/snow-reader/prepare.py",
+            layout.buildDirectory.dir("snowReader").get().asFile.absolutePath)
+    }
+    tasks.matching { it.name == "preDebugBuild" }.configureEach { dependsOn(prepare) }
+}
+for (variant in listOf("debug", "release")) {
+    val name = variant.replaceFirstChar { it.uppercase() }
+    val generated = layout.buildDirectory.dir("generated/readerAssets/$variant")
+    val sync = tasks.register<Sync>("sync${name}Library") {
+        val snow = snowBook && variant == "debug"
+        val sample = snow || (workshopSample && variant == "debug")
+        if (sample) {
+            val assets = studioRoot.resolve("stories/window-snow/workshop/assets")
+            from(assets) { include("*.glb", "*.wav", "layout.json"); into("workshop") }
+        }
+        if (!sample || snow) from(sourceAssets) { include("cabinet.glb") }
+        into(generated)
+        // Re-evaluate the manuscript and all indirect model references even after deselection.
+        outputs.upToDateWhen { false }
+        doLast {
+            if (sample) {
+                val folder = destinationDir.resolve("workshop")
+                check(folder.resolve("layout.json").isFile) { "Build the workshop assets first" }
+                folder.listFiles().orEmpty().filter { it.extension == "glb" }.forEach(::expandVertexColors)
+            } else packageLibrary(destinationDir, variant == "debug")
+        }
+    }
+    android.sourceSets[variant].assets.srcDir(generated)
+    tasks.matching { it.name == "pre${name}Build" }.configureEach { dependsOn(sync) }
+}
+
 // PICO 6.3's Assimp loader rejects normalized byte/short COLOR attributes.
 // THREE.GLTFExporter gives each attribute its own view. Repack these views
 // in the build copy only. Positions, textures and animation data stay verbatim.
@@ -202,12 +312,5 @@ fun expandVertexColors(file: File) {
     file.outputStream().buffered().use {
         it.write(header.array())
         it.write(bin.array(), 0, bin.position())
-    }
-}
-
-tasks.named<Sync>("syncBook") {
-    doLast {
-        destinationDir.resolve("sangetsuki-long").walkTopDown()
-            .filter { it.extension == "glb" }.forEach(::expandVertexColors)
     }
 }

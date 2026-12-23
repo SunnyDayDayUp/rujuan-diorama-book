@@ -75,10 +75,11 @@ internal class Binding(parent: Entity) {
 
     init { unfold(0f) }
 
-    suspend fun load() {
-        spine.addChild(Entity.loadSuspend("asset://spine.glb"))
-        hinge.addChild(Entity.loadSuspend("asset://back.glb"))
-        front.addChild(Entity.loadSuspend("asset://cover.glb"))
+    suspend fun load(edition: Edition) {
+        val prefix = "asset://" + edition.asset("")
+        spine.addChild(Entity.loadSuspend("${prefix}spine.glb"))
+        hinge.addChild(Entity.loadSuspend("${prefix}back.glb"))
+        front.addChild(Entity.loadSuspend("${prefix}cover.glb"))
     }
 
     fun unfold(progress: Float) {

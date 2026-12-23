@@ -1,0 +1,26 @@
+{
+  "village": {
+    "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+    "image": "media/b48eee58777c93441ae0bf940f3246e63c3826120b366a6c8f5220440059ed40.jpg"
+  },
+  "desk": {
+    "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png",
+    "image": "media/0082a397a7ae4de5c35c06e48820b8c311ab2986073f103888488a2b893365a9.jpg"
+  },
+  "mix": {
+    "art": "media/30bb985e2278452c26c34dc1f1fb1e4afd7157de7b7d07e518f39305d68137af.png",
+    "image": "media/82271a98c9fce8f05097b9a6ebd00a1017dd163a3400812603319c39fe6ec37f.jpg"
+  },
+  "sky": {
+    "art": "media/8d3ea487a5e8cf2ecb905a42cb491f43c7172ade9cfde7e3617d06b5a2e3c6db.png",
+    "image": "media/504015355368aa7756c352c74e46cb5d466e6b3ba234f4c327713a2b93202b58.jpg"
+  },
+  "mirror": {
+    "art": "media/cd3757343f5d15c1591965a1c30666d950ed281ea9b32d58cc7aa01c618503c7.png",
+    "image": "media/16f718aef1f1dff054c4a68689c3f4bd1c593f3484e2eda889375816b46ccf82.jpg"
+  },
+  "star": {
+    "art": "media/87e0c8c68cd59b82d44300bc5e0d411d25b10063e5a9d5b892d3030fd0ba9dc3.png",
+    "image": "media/b4075309f95d32b425b5d67ba2c9b7aecde37a525b5ba6f211b725eb4c1ae5ff.jpg"
+  }
+}

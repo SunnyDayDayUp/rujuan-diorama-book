@@ -1,0 +1,107 @@
+{
+  "positions": [
+    {
+      "eye": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "main": 1282,
+      "left": 860,
+      "shell": 71586,
+      "flipped": 0,
+      "total": 73728,
+      "leaks": 0,
+      "bad": []
+    },
+    {
+      "eye": [
+        0.44999998807907104,
+        0.20000000298023224,
+        0.3199999928474426
+      ],
+      "main": 1007,
+      "left": 679,
+      "shell": 72042,
+      "flipped": 0,
+      "total": 73728,
+      "leaks": 0,
+      "bad": []
+    },
+    {
+      "eye": [
+        -0.4300000071525574,
+        -0.44999998807907104,
+        -0.4000000059604645
+      ],
+      "main": 1385,
+      "left": 993,
+      "shell": 71350,
+      "flipped": 0,
+      "total": 73728,
+      "leaks": 0,
+      "bad": []
+    }
+  ],
+  "checks": {
+    "shell": true,
+    "furniture": true,
+    "HOUSE 1": true,
+    "HOUSE 2": true,
+    "HOUSE 3": true,
+    "CLOUD Cloud 1": true,
+    "CLOUD Cloud 2": true,
+    "CLOUD Cloud 3": true
+  },
+  "guiSeconds": {
+    "desk": 7.177,
+    "without-desk": 7.72,
+    "rear": 11.241,
+    "shell": 11.78,
+    "furnished": 12.322,
+    "mix": 13.669,
+    "sky": 14.834,
+    "mirror": 15.366,
+    "dressed": 15.904,
+    "star": 16.92,
+    "village": 28.63,
+    "house_1": 18.767,
+    "house_2": 19.481,
+    "house_3": 20.206,
+    "cloud_1": 20.925,
+    "cloud_2": 21.675,
+    "cloud_3": 22.401,
+    "shelf": 23.109,
+    "bundle": 23.841,
+    "parcel": 24.579,
+    "pendant": 25.318,
+    "lantern": 25.934,
+    "clock": 26.672,
+    "rug": 27.385,
+    "bench": 28.098,
+    "entry": 31.717,
+    "ok": 34.976
+  },
+  "emulatorActions": [
+    "page",
+    "go",
+    "lodge",
+    "stack0",
+    "stack1",
+    "wish",
+    "clip",
+    "paper",
+    "wind",
+    "fold",
+    "cut14",
+    "pine",
+    "mirror",
+    "boots",
+    "raise",
+    "turn",
+    "leave",
+    "done"
+  ],
+  "emulatorElapsedSeconds": 86,
+  "emulatorActionsAreProgrammatic": true
+}

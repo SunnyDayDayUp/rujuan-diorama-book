@@ -49,10 +49,14 @@ private fun vertical(text: String) = text.map {
 
 @Composable
 internal fun SpokenText(narration: Narration) {
-    val cue = narration.cue
+    VerticalCaption(if (narration.muted || narration.failed) narration.cue else null)
+}
+
+@Composable
+internal fun VerticalCaption(cue: Cue?) {
     // Keep a stable attachment footprint so line changes never move the panel.
     Box(Modifier.size(218.dp, 206.dp), contentAlignment = Alignment.Center) {
-        if ((narration.muted || narration.failed) && cue != null) {
+        if (cue != null) {
             Row(
                 Modifier.clip(RoundedCornerShape(24.dp))
                     .backgroundMaterial(enable = true, style = Material.Regular)
@@ -72,7 +76,12 @@ internal fun SpokenText(narration: Narration) {
 }
 
 @Composable
-internal fun BookControls(reader: BookReader) {
+internal fun BookControls(reader: BookReader, returnToShelf: () -> Unit) {
+    val stage = reader.stageControls
+    if (stage != null) {
+        stage()
+        return
+    }
     val index = reader.index
     val size = reader.zoom
     val voice = reader.narration
@@ -87,9 +96,10 @@ internal fun BookControls(reader: BookReader) {
             reader.busy -> Text("正在翻动书页…")
             reader.adjusting -> Adjustments(reader)
             else -> {
+                reader.performance?.Controls()
                 if (index < 0) {
                     Text(if (voice.muted) "轻点书名展开 · 静音时显示竖排字幕" else "轻点书名展开 · 双手拉伸缩放")
-                } else if (index == 0) {
+                } else if (index == 0 && reader.performance == null) {
                     Text(if (reader.handsAvailable) "向左挥手翻下页 · 向右挥手回上页"
                         else "捏住书页左划翻下页 · 右划回上页", style = PicoTheme.typography.bodyMedium)
                 }
@@ -112,10 +122,11 @@ internal fun BookControls(reader: BookReader) {
                             if (voice.muted) "开启旁白" else "静音并显示竖排字幕", !voice.failed, voice::toggle)
                         if (index < 0) Text(if (voice.muted) "静音" else "旁白")
                         if (index >= 0) {
-                            Button(onClick = { voice.play(reader.pages[index]) }) { Text("重播") }
+                            Button(onClick = { reader.performance?.replay() ?: voice.play(reader.pages[index]) }) { Text("重播") }
                         }
                     }
                     if (index >= 0) Button(onClick = reader::closeCover) { Text("合书") }
+                    else Button(onClick = returnToShelf) { Text("回书柜") }
                 }
             }
         }

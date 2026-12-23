@@ -473,3 +473,35 @@ dialog.valley-reading{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;
 .valley-world [hidden]{display:none}
 
 .pool-voice{min-height:1.75em;line-height:1.75;text-align:center;color:var(--pine)}
+
+.on-shelf #app{display:block;max-width:1280px;padding:52px 5vw}
+.on-shelf header{padding:0 5vw}
+.shelf h1{letter-spacing:.08em}
+.volumes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:28px;margin:26px 0}
+.volume{overflow:hidden;border-radius:12px;background:var(--paper);box-shadow:0 5px 20px #192f3010;border:1px solid var(--border)}
+.jacket{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:202px;padding:25px 26px 20px 32px;color:#fff9de;background:linear-gradient(125deg,#315951,#182d30);text-decoration:none}
+.jacket img,.jacket:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.jacket:after{content:"";background:linear-gradient(transparent 18%,#0c2025e8);box-shadow:inset 9px 0 #0003,inset 10px 0 #d1b47b80;z-index:-1}
+.jacket strong{font:700 30px/1.4 var(--serif);letter-spacing:.12em;overflow-wrap:anywhere}
+.jacket span{font-size:13px;color:#f0dbac;letter-spacing:.1em}
+.volume-info{padding:20px 24px}
+.volume-info select{font-size:13px}
+.volume-info .button{display:block;text-align:center;margin-top:20px}
+#home{white-space:nowrap}
+#home span{color:var(--pine)}
+.prepare{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--cream);padding:10px}
+.volume,.volume-info{display:flex;flex-direction:column}
+.volume-info{flex:1}
+.volume-info label{margin-bottom:auto}
+.build-hint{margin-top:10px;overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1280px){
+  body:not(.on-shelf) header{gap:6px;padding-inline:14px}
+  body:not(.on-shelf) .header-end,nav#steps{gap:5px}
+  body:not(.on-shelf) .header-end button,nav#steps button{padding-inline:6px;white-space:nowrap}
+  body:not(.on-shelf) .brand span{display:none}
+}
+@media(min-width:761px) and (max-width:1040px){
+  nav#steps .num{display:none}
+  body:not(.on-shelf) header{height:auto;min-height:76px;flex-wrap:wrap}
+  nav#steps{height:60px}
+}

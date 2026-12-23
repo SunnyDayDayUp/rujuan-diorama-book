@@ -1,0 +1,1115 @@
+{
+  "child": {
+    "title": "六岁的我",
+    "kind": "person",
+    "group": "童年",
+    "note": "格纹睡衣，短绒脸颊。写信时皱起眉毛，看到雪花时张开手心。",
+    "refs": [
+      "s01",
+      "s02",
+      "s03",
+      "s03a",
+      "s09",
+      "s10",
+      "s11"
+    ],
+    "source": 30,
+    "targets": {
+      "s01": "Edit_Child",
+      "s02": "Edit_Child",
+      "s03": "Edit_Child",
+      "s03a": "Edit_Child",
+      "s09": "Edit_Child",
+      "s10": "Edit_Child",
+      "s11": "Edit_Child"
+    },
+    "image": "media/99fee6119f4371aa4adb4671542af02e136d5cf03cd2c46d55800f392c64eeda.jpg",
+    "art": "media/46de9cc310ce2c9a9dd6cc66e1f5a166c4b91fedd380dc7379184c574a78e473.png",
+    "model": "media/5852006f24b202ae1fc3e164b1525a0f0820b69f9d070a930f637b653d3c3665.glb"
+  },
+  "adult": {
+    "title": "二十年后的我",
+    "kind": "person",
+    "group": "工坊",
+    "note": "雾蓝短绒外套，卷边袖口。做完雪，站到灯镜前，戴上白色假发，再试试红帽子。",
+    "refs": [
+      "s07",
+      "s07b"
+    ],
+    "source": 31,
+    "targets": {
+      "s07": [
+        "Edit_Hand",
+        "Edit_Hand.001"
+      ],
+      "s07b": "Edit_Visitor"
+    },
+    "image": "media/232afa777bda41afa0b62c88fed3624d79b0131402d6fb7694b2b152375553c2.jpg",
+    "art": "media/d1b4b5e50688d36089056639adfa6e3eafe98483706cefafa32cca8540fbbfe4.png",
+    "model": "media/7ad48a4d6b579ccebcef4014a1320344013562b8eea17f7d0b517bd574807637.glb"
+  },
+  "santa": {
+    "title": "圣诞老人",
+    "kind": "person",
+    "group": "工坊",
+    "note": "红帽下面露出雪白的卷发，金框眼镜、梳成束的白胡子。手套上的金星与小时候记住的那一颗相同。",
+    "refs": [
+      "s03a",
+      "s07b"
+    ],
+    "source": 32,
+    "targets": {
+      "s03a": "Edit_Visitor",
+      "s07b": "Edit_Visitor"
+    },
+    "image": "media/9ce430645f8d4df1d1a1a35ca7085fb722a5057864f8d1e4b23370fbeb0ac0c6.jpg",
+    "art": "media/4d936125adc3556397ca68fe7d2af3d85c3d2a074a8756c707acedf9aefeadbb.png",
+    "model": "media/0aea2534ee96973ef06ecb7eee0acabee4db7f0a75a8a22430e3426c0932d210.glb"
+  },
+  "mother": {
+    "title": "妈妈",
+    "kind": "person",
+    "group": "童年",
+    "note": "红莓色外套，奶油色圆领，发髻旁别着小花。送信时托起孩子。",
+    "refs": [
+      "s03"
+    ],
+    "source": 33,
+    "targets": {
+      "s03": "Edit_Mother"
+    },
+    "image": "media/33729e64cad33d0daeed310b9c7dd5c0c94d12a882facd422fda384869600c88.jpg",
+    "art": "media/ea735d848801a370f281b79c87335a900ec1e2e08a0dcfcf1150293718ebbcb4.png",
+    "model": "media/4272fd5bc893d8d77afc911be34def825851ee2d52d3329c3985ad285eb00f7b.glb"
+  },
+  "prop-book": {
+    "title": "旧绘本",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s00",
+      "s02",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s12"
+    ],
+    "node": "Edit_Book",
+    "image": "media/25e4c94e5071be33a2cc4f64d2e3c5eaeb81ef5a1fd0180dc72443812c184db5.jpg",
+    "model": "media/25cff8db8eb3f74f812436dd8ac53442923bb0e9c87126cd7384dc082e34be0d.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      0,
+      0,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-cup": {
+    "title": "搪瓷杯",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s00",
+      "s02",
+      "s04",
+      "s09",
+      "s10",
+      "s11",
+      "s12"
+    ],
+    "node": "Edit_Cup",
+    "image": "media/16252a91d8c48ba9823e8df530dbfa7350470bfaf6b65a97bdd9eeff32f7e430.jpg",
+    "model": "media/25cff8db8eb3f74f812436dd8ac53442923bb0e9c87126cd7384dc082e34be0d.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      483,
+      0,
+      482,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-bow": {
+    "title": "红绳与纸签",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s00"
+    ],
+    "node": "Edit_Bow",
+    "image": "media/3c31c815da6b7e34f02bba1df381e719dfd973fabccdeea346f34b92338f3b76.jpg",
+    "model": "media/25cff8db8eb3f74f812436dd8ac53442923bb0e9c87126cd7384dc082e34be0d.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      965,
+      0,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-stocking": {
+    "title": "红袜子",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s00",
+      "s01",
+      "s02",
+      "s03",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s09",
+      "s10",
+      "s11"
+    ],
+    "node": "Edit_Stocking",
+    "image": "media/84d9b128389b72a5d8faad930119aa10699a80eda319d737b3846604b6f06b54.jpg",
+    "model": "media/25cff8db8eb3f74f812436dd8ac53442923bb0e9c87126cd7384dc082e34be0d.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      0,
+      362,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-ladder": {
+    "title": "梯子",
+    "kind": "prop",
+    "group": "街区",
+    "refs": [
+      "s01",
+      "s03",
+      "s08"
+    ],
+    "node": "Edit_Ladder",
+    "image": "media/fb96da9abdeb97516a82fb77107c9eaa55b55a7a5c3e975e47cf53897a75bc14.jpg",
+    "model": "media/2e8e0c6e7f16aed4dc2d2d41010083b29af2e457b21e428230454ac7c1202ee1.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      0,
+      0,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-light": {
+    "title": "街灯",
+    "kind": "prop",
+    "group": "街区",
+    "refs": [
+      "s01",
+      "s03",
+      "s08"
+    ],
+    "node": "Edit_Light",
+    "image": "media/fd86bc927d7fa4b26e1ff882491a449466c3bdc984f3662422ab5d6a4bf63a0e.jpg",
+    "model": "media/2e8e0c6e7f16aed4dc2d2d41010083b29af2e457b21e428230454ac7c1202ee1.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      483,
+      0,
+      482,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-cat": {
+    "title": "屋顶橘猫",
+    "kind": "prop",
+    "group": "街区",
+    "refs": [
+      "s01",
+      "s03",
+      "s08"
+    ],
+    "node": "Edit_Cat",
+    "image": "media/c28955a3d942474e6b561c5d3fc726038f4b7ebe8789ae3c8614375ca8d1e373.jpg",
+    "model": "media/2e8e0c6e7f16aed4dc2d2d41010083b29af2e457b21e428230454ac7c1202ee1.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      965,
+      0,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-mailbox": {
+    "title": "红邮筒",
+    "kind": "prop",
+    "group": "街区",
+    "refs": [
+      "s01",
+      "s03",
+      "s08"
+    ],
+    "node": "Edit_Mailbox",
+    "image": "media/afee24fb9db958cc0b92889b6f36eadd799f6fb8934472eaa0defb32822f0682.jpg",
+    "model": "media/2e8e0c6e7f16aed4dc2d2d41010083b29af2e457b21e428230454ac7c1202ee1.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      0,
+      362,
+      483,
+      350,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-plant": {
+    "title": "窗台盆栽",
+    "kind": "prop",
+    "group": "街区",
+    "refs": [
+      "s01",
+      "s03",
+      "s08"
+    ],
+    "node": "Edit_Plant",
+    "image": "media/9f5ab532372db4483bc664d4f5b16a9fe28e1fcbdbb606fbb41fcd42a19c9b98.jpg",
+    "model": "media/2e8e0c6e7f16aed4dc2d2d41010083b29af2e457b21e428230454ac7c1202ee1.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      483,
+      362,
+      482,
+      350,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-bike": {
+    "title": "自行车",
+    "kind": "prop",
+    "group": "街区",
+    "refs": [
+      "s01",
+      "s03",
+      "s08"
+    ],
+    "node": "Edit_Bike",
+    "image": "media/7df1988cd1c7d2e55bb38240dffde78fd9bededad03448bfe27aac184c652033.jpg",
+    "model": "media/2e8e0c6e7f16aed4dc2d2d41010083b29af2e457b21e428230454ac7c1202ee1.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      965,
+      362,
+      483,
+      350,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-house": {
+    "title": "五层楼",
+    "kind": "prop",
+    "group": "街区",
+    "refs": [
+      "s01",
+      "s03",
+      "s08"
+    ],
+    "node": "Edit_House",
+    "image": "media/54df5d45023c65e8e6bbbf89cc34b1869eed589e9e6ad6300f10fa6b22b129e7.jpg",
+    "model": "media/2e8e0c6e7f16aed4dc2d2d41010083b29af2e457b21e428230454ac7c1202ee1.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      0,
+      712,
+      483,
+      374,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-pen": {
+    "title": "铅笔",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s02"
+    ],
+    "node": "Edit_Pen",
+    "image": "media/d3a653e33f547f60320025194363f20ff038c4578a9f6a15e463287c96108c4e.jpg",
+    "model": "media/3e6f92294e4b30b66958f629a53b65b3da76a1a4fd62cc2d51bc1595314d6852.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      483,
+      362,
+      482,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-letter": {
+    "title": "信纸",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s12"
+    ],
+    "node": "Edit_Letter",
+    "image": "media/efcac11d8afbd93b5f6845c96a62d93b1dc7e2302d360c18f0b39c6460a4309d.jpg",
+    "model": "media/3e6f92294e4b30b66958f629a53b65b3da76a1a4fd62cc2d51bc1595314d6852.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      965,
+      362,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-frame": {
+    "title": "绿窗框",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s02",
+      "s09",
+      "s10",
+      "s11"
+    ],
+    "node": "Edit_Frame",
+    "image": "media/8021b69ec04f927c835b40842db17ad4143bbe0fdffeb393c241bec62a01c2fe.jpg",
+    "model": "media/3e6f92294e4b30b66958f629a53b65b3da76a1a4fd62cc2d51bc1595314d6852.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      0,
+      724,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-eraser": {
+    "title": "橡皮",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s02",
+      "s09",
+      "s10",
+      "s11"
+    ],
+    "node": "Edit_Eraser",
+    "image": "media/7ae28283f75234b929b5e607d77bfde63f3f7fe8273cfa75e851e77f732410d7.jpg",
+    "model": "media/3e6f92294e4b30b66958f629a53b65b3da76a1a4fd62cc2d51bc1595314d6852.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      483,
+      724,
+      482,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-computer": {
+    "title": "电脑",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s04",
+      "s12"
+    ],
+    "node": "Edit_Computer",
+    "image": "media/96eeff65edc5abee1b38af2475cfd79eb05d693b45a2db1fc088027b484320c0.jpg",
+    "model": "media/312cb36657fb56cc6fbb105296ac1ed91d7894fb7e23cd5258fe0d1340744860.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      0,
+      0,
+      355,
+      444,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-carton": {
+    "title": "搬家箱",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s04",
+      "s12"
+    ],
+    "node": "Edit_Carton",
+    "image": "media/65b748dc6db11e7fe7ec239c6ed3a264eab5688aeb7ae672f2b25d32ce59d286.jpg",
+    "model": "media/312cb36657fb56cc6fbb105296ac1ed91d7894fb7e23cd5258fe0d1340744860.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      483,
+      712,
+      482,
+      374,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-meal": {
+    "title": "晚餐",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s04",
+      "s12"
+    ],
+    "node": "Edit_Meal",
+    "image": "media/208617e20e25a48c1970ce9dd4130904e2ff69af2d5485d21adf7c38162962ca.jpg",
+    "model": "media/312cb36657fb56cc6fbb105296ac1ed91d7894fb7e23cd5258fe0d1340744860.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      355,
+      0,
+      355,
+      444,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-key": {
+    "title": "钥匙",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s04",
+      "s12"
+    ],
+    "node": "Edit_Key",
+    "image": "media/9072a4a7dbd6cd6ac7caf185892ab97031c81ab74959c9edd994b0f2a09bc64d.jpg",
+    "model": "media/312cb36657fb56cc6fbb105296ac1ed91d7894fb7e23cd5258fe0d1340744860.glb",
+    "art": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png",
+    "frame": [
+      965,
+      712,
+      483,
+      374,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7f15b7350638c8e6c87c884335ed1e6e99fe74b665bc28c4df917bad01a320b8.png"
+      }
+    ]
+  },
+  "prop-cloud": {
+    "title": "云朵",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s05",
+      "s06",
+      "s07",
+      "s08"
+    ],
+    "node": "Edit_Cloud",
+    "image": "media/9770736f67ba0a8eeb9a8f53a8c5c398def08795ba1459215ec1cbf7d0708c7e.jpg",
+    "model": "media/ab971f8e912f5c49514dca4654815cb6763339abaaff5f1b6044b88522d44318.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      1419,
+      0,
+      355,
+      444,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-letters": {
+    "title": "愿望信堆",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s05"
+    ],
+    "node": "Edit_Letters",
+    "image": "media/4cd627a9eb27a8324bc7be434f029096e3112d48bb0558bf2a4db827150aee8c.jpg",
+    "model": "media/ab971f8e912f5c49514dca4654815cb6763339abaaff5f1b6044b88522d44318.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      710,
+      0,
+      354,
+      444,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-train": {
+    "title": "小火车",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s05"
+    ],
+    "node": "Edit_Train",
+    "image": "media/96dd3c7de30bc9d79ac6dcd26ff403a1d410e9b6cba9035e3765ff90ada8a397.jpg",
+    "model": "media/ab971f8e912f5c49514dca4654815cb6763339abaaff5f1b6044b88522d44318.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      1064,
+      0,
+      355,
+      444,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-fire": {
+    "title": "火罩",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s06"
+    ],
+    "node": "Edit_Fire",
+    "image": "media/8b5c5b8b17a088582b372162056c428b8618dfab508aefea07c37c5b2f5932d4.jpg",
+    "model": "media/4c6fff8352f6b72fe77068ca1b620edfd5af12086432a1f8b5833a8fd1e70c1b.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      0,
+      444,
+      355,
+      443,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-plate": {
+    "title": "铜盘",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s06"
+    ],
+    "node": "Edit_Plate",
+    "image": "media/4f738798daf262abc52d4776d784da7fcc8fc9b7ed8453abac4bf7f133feb44a.jpg",
+    "model": "media/4c6fff8352f6b72fe77068ca1b620edfd5af12086432a1f8b5833a8fd1e70c1b.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      355,
+      444,
+      355,
+      443,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-wind": {
+    "title": "风瓶",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s06"
+    ],
+    "node": "Edit_Wind",
+    "image": "media/518168e1dd47a041690548f1b26e22e581b66d2fab0cca0d7941f259836a451d.jpg",
+    "model": "media/4c6fff8352f6b72fe77068ca1b620edfd5af12086432a1f8b5833a8fd1e70c1b.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      710,
+      444,
+      354,
+      443,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-paper": {
+    "title": "白纸",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s06"
+    ],
+    "node": "Edit_Paper",
+    "image": "media/596093316727e7f50c9c0f68d1f2fc519d2acfe586ef373b09a375851cbf810b.jpg",
+    "model": "media/4c6fff8352f6b72fe77068ca1b620edfd5af12086432a1f8b5833a8fd1e70c1b.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      1064,
+      444,
+      355,
+      443,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-snow": {
+    "title": "雪花",
+    "kind": "prop",
+    "group": "工坊",
+    "refs": [
+      "s07",
+      "s03a"
+    ],
+    "node": "Edit_Snow",
+    "image": "media/8a5df112f3487f56e518a88c7b6a7fd183487c9b2c15f13c4fdd709c0474accf.jpg",
+    "model": "media/34da38d7e73cef8d7f94db133e4775b98101a98493b3a4b056ecd5527233e3c3.glb",
+    "art": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png",
+    "frame": [
+      1419,
+      444,
+      355,
+      443,
+      1774,
+      887
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/8e4b0f0c52c0ebd536b19f50c9979728315154901495218455f75aae3535b14d.png"
+      }
+    ]
+  },
+  "prop-stool": {
+    "title": "方凳",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s09"
+    ],
+    "node": "Edit_Stool",
+    "image": "media/c03c7bef2efba9cfc0eccfc59cc1801e41db2ec398bd59aa5183b8cbe6b4d1de.jpg",
+    "model": "media/d381ae9667c4fc27a03166b7713be80a02acfd97154c6bd9bf8a02a927cdf98d.glb",
+    "art": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png",
+    "frame": [
+      965,
+      724,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/cf26449e6961eb18ed6492f8ad445e363d69d44a8ec88d1f82783eb6a38e59a3.png"
+      }
+    ]
+  },
+  "prop-glove": {
+    "title": "递雪的手套",
+    "kind": "prop",
+    "group": "家与信件",
+    "refs": [
+      "s10"
+    ],
+    "node": "Edit_Glove",
+    "image": "media/4b746ad5b4f1b87f3459baae3e2c2396f24d1ca4d6f1e5d018a99c7819b49f3c.jpg",
+    "model": "media/6f1d86d6fa16b95b4fb9b268925bcaf8b35923b500b6d6a20b97bacca7a4988b.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      965,
+      708,
+      483,
+      378,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-mirror": {
+    "title": "穿衣镜",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Mirror",
+    "image": "media/4b69c4a3732d98a845785ead3ecd4d042e63c01da2ec2024bf02f909de8b1ea7.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      0,
+      0,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-rack_hat": {
+    "title": "帽子",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_hat",
+    "image": "media/4cb696ee6c2e45c417fd3e9ba73fc7d43f80103123941210397e57ce8197ba41.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      483,
+      0,
+      482,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-rack_wig": {
+    "title": "白色假发",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_wig",
+    "image": "media/1db86d1200b4ea18c487e4eb7c20032ab181af7a6f6e1070a517de2854cb858d.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/37180fcb6195fd6578aebdf99c7d849c7a766cc07fdb647787893936e0ca6abe.png",
+    "note": "放在穿衣镜右侧最上层。蓬松的白色卷发盖住棕发，帽子和假发可分别取下。"
+  },
+  "prop-rack_beard": {
+    "title": "胡子",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_beard",
+    "image": "media/cd556aae353dffaeea4cffe72e8f1e91f52a939a22831041d20d749abdcce4c8.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      0,
+      362,
+      483,
+      346,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-rack_glasses": {
+    "title": "眼镜",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_glasses",
+    "image": "media/7560780e0b18f7e277f67720d94048c184f73c4160f18a5051381a2735a359d8.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      965,
+      0,
+      483,
+      362,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-rack_gloves": {
+    "title": "手套",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_gloves",
+    "image": "media/f9601158fe0fa3685acfcfce0de32f5a09c402b3d434b71c9dafdcd2ea352ec4.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      483,
+      362,
+      482,
+      346,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-rack_coat": {
+    "title": "衣服",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_coat",
+    "image": "media/a78ece8791d9d9551aae69aa6ca13077c86274c3b4099833f4ef3034e51df1d9.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      965,
+      362,
+      483,
+      346,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-rack_pants": {
+    "title": "裤子",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_pants",
+    "image": "media/30512901175c5b4f157a32baafa7cd6ee1e18436b25d66831f52b05a65521230.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      0,
+      708,
+      483,
+      378,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  },
+  "prop-rack_boots": {
+    "title": "靴子",
+    "kind": "prop",
+    "group": "圣诞装扮",
+    "refs": [
+      "s07b"
+    ],
+    "node": "Edit_Rack_boots",
+    "image": "media/65c0161acfd1388b1e92849faf580cc67d055943446462fd6eb5c2230d29420e.jpg",
+    "model": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "art": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png",
+    "frame": [
+      483,
+      708,
+      482,
+      378,
+      1448,
+      1086
+    ],
+    "variants": [
+      {
+        "title": "整组设定",
+        "image": "media/7e9d5dd0f180049a3aa9ca438700eaab4f0efa14dcabb251546801a5da83f9e3.png"
+      }
+    ]
+  }
+}

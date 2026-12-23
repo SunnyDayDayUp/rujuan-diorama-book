@@ -1,0 +1,58 @@
+{
+  "title": "纸舟",
+  "edition": "两页测试版",
+  "source": "原创短篇 · 多书流程验证",
+  "style": "青绿纸雕，暖金色水纹，折纸小船随波轻摇。",
+  "pages": [
+    {
+      "id": "launch",
+      "title": "放舟",
+      "text": "我把晚霞折成小船，放进河里。",
+      "voice": "旁白｜我把晚霞折成小船，放进河里。",
+      "seconds": 10,
+      "scene": "落日下，纸舟在芦苇间轻轻起伏。",
+      "sound": "",
+      "panorama": "",
+      "note": ""
+    },
+    {
+      "id": "home",
+      "title": "抵岸",
+      "text": "等它靠岸，外婆的窗子就亮了。",
+      "voice": "旁白｜等它靠岸，外婆的窗子就亮了。",
+      "seconds": 10,
+      "scene": "月亮升起，对岸亮起四盏灯。",
+      "sound": "",
+      "panorama": "",
+      "note": ""
+    }
+  ],
+  "checked": [
+    "launch",
+    "home"
+  ],
+  "assets": {
+    "launch-mini": {
+      "image": "media/f318434f1230f35dee3b1858ca66abe79a5c21dbcdcdfa63d7169a4cd8192462.png",
+      "model": "media/7a3117c1b6126fce608962e2b4ce14263e0d909fc072b103865b08a0d256171f.glb",
+      "approved": true
+    },
+    "home-mini": {
+      "image": "media/90e995c49b65b1dfb5f07da42b186532724d9a80f2e4b2d2980f1da8dfcf3706.png",
+      "model": "media/22a2cdecddff65522abead9320b08a458c11125d7a3aba5bfe75629cbc781ee2.glb",
+      "approved": true
+    }
+  },
+  "approved": true,
+  "samples": {
+    "ref-paper": {
+      "image": "media/f318434f1230f35dee3b1858ca66abe79a5c21dbcdcdfa63d7169a4cd8192462.png",
+      "title": "青绿纸雕"
+    }
+  },
+  "artChoice": {
+    "key": "ref-paper",
+    "image": "media/f318434f1230f35dee3b1858ca66abe79a5c21dbcdcdfa63d7169a4cd8192462.png",
+    "brief": "青绿纸雕，暖金色水纹，折纸小船随波轻摇。"
+  }
+}

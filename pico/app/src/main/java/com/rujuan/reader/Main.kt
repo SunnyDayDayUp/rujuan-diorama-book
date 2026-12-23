@@ -25,8 +25,9 @@ import com.rujuan.reader.content.*
 private const val SHELF = "Library"
 private const val READER = "Reader"
 
-fun mainApp(scope: SpatialAppScope) = with(scope) {
-    val session = ReadingSession()
+fun mainApp(scope: SpatialAppScope) = readerApp(scope, ReadingSession())
+
+internal fun readerApp(scope: SpatialAppScope, session: ReadingSession) = with(scope) {
     DefaultStage { PicoTheme { LibraryStage(session) } }
     // Both volumes use PICO's own persistent move / minimise / close bar.
     WindowContainer(SHELF, form = Form.Volumetric, properties = {
@@ -46,14 +47,16 @@ fun mainApp(scope: SpatialAppScope) = with(scope) {
         worldScale = WorldScale.Fixed
         enableMaterialBackground = false
     }) {
-        PicoTheme { Reader(session) }
+        val navigator = LocalSpatialNavigator.current
+        PicoTheme { Reader(session) { navigator.closeWindowContainer(READER, READER) } }
         DisposableEffect(Unit) { onDispose { session.bookClosed() } }
     }
 }
 
 // The Stage spans the space between two clipped Volumetric windows. Only the
 // travelling book lives here. The source and destination are in movable windows.
-internal class ReadingSession {
+internal class ReadingSession(val performance: PlaybackFactory? = null, var featured: String? = null) {
+    var immersive by mutableStateOf<(@Composable () -> Unit)?>(null)
     var window by mutableStateOf(SHELF)
         private set
     var space: Entity? = null
@@ -61,10 +64,22 @@ internal class ReadingSession {
     var selection: Edition? = null
     var start: Pose? = null
 
-    fun take(edition: Edition, copy: Entity): Boolean {
+    suspend fun take(edition: Edition, copy: Entity): Boolean {
         val stage = space ?: return false
-        val flight = traveller ?: return false
         if (window != SHELF) return false
+        val flight = Binding(stage)
+        flight.root.enabled = false
+        try {
+            flight.load(edition)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            flight.root.destroy()
+            throw cancelled
+        } catch (e: Exception) {
+            flight.root.destroy()
+            Log.e(TAG, "Failed loading ${edition.id}", e)
+            return false
+        }
+        traveller = flight
         val pose = copy.poseIn(stage)
         start = pose
         selection = edition
@@ -84,7 +99,9 @@ internal class ReadingSession {
 
     fun bookClosed() {
         if (window != READER) return
-        traveller?.root?.enabled = false
+        traveller?.root?.destroy()
+        traveller = null
+        immersive = null
         selection = null
         start = null
         window = SHELF
@@ -108,11 +125,8 @@ private fun LibraryStage(session: ReadingSession) {
         val stage = Entity()
         session.space = stage
         content.addEntity(stage)
-        val flight = Binding(stage)
-        flight.root.enabled = false
-        flight.load()
-        session.traveller = flight
     })
+    session.immersive?.invoke()
     LaunchedEffect(session.window) {
         when (session.window) {
             SHELF -> navigator.openWindowContainer(SHELF, SHELF, null)

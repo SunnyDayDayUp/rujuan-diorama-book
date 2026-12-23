@@ -29,7 +29,7 @@ function observe(root,onChange){
   scan();
   subscribe(stories,scan);
   subscribe(join(stories,'visual-library.json'),()=>changed('book'));
-  for(const name of ['index.html','style.css','app.js','art.js','viewer.bundle.js']){
+  for(const name of ['index.html','style.css','shared-assets.js','shared-assets.css','book-library.js','book-library.css','app.js','art.js','viewer.bundle.js']){
     subscribe(join(root,'web',name),()=>changed('ui'));
   }
   return ()=>{clearTimeout(timer);for(const [file,fn] of watched)unwatchFile(file,fn)};

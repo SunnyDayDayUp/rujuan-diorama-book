@@ -184,8 +184,7 @@ class Workflow(unittest.TestCase):
 
     def test_panorama_limits(self):
         self.book['pages'][1]['panorama'] = ''
-        with self.assertRaises(ValueError):
-            self.approve()
+        server.normalize(self.book, final=True)  # A miniature-only book is playable.
         for p in self.book['pages']:
             p['panorama'] = 'x'
         with self.assertRaises(ValueError):

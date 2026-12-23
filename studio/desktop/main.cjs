@@ -10,6 +10,8 @@ const origin='rujuan://studio';
 const scheme='rujuan';
 const policy="default-src 'self'; script-src 'self'; connect-src 'self' blob:; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'";
 const assets={'/':['index.html','text/html; charset=UTF-8'],'/style.css':['style.css','text/css'],
+  '/book-library.js':['book-library.js','text/javascript'],'/book-library.css':['book-library.css','text/css'],
+  '/shared-assets.js':['shared-assets.js','text/javascript'],'/shared-assets.css':['shared-assets.css','text/css'],
   '/app.js':['app.js','text/javascript'],'/art.js':['art.js','text/javascript'],
   '/viewer.bundle.js':['viewer.bundle.js','text/javascript']};
 const python=['/opt/homebrew/bin/python3','/usr/local/bin/python3','/usr/bin/python3'].find(existsSync)||'python3';
@@ -31,7 +33,7 @@ function bridge(meta,data){
         if(code)throw new Error(errors||'无法打开本地书稿');
         const all=Buffer.concat(output), end=all.indexOf(10);
         const [status,type]=JSON.parse(all.subarray(0,end).toString());
-        resolve(response(all.subarray(end+1),status,type,/^\/(night-road|four-scenes|eastbound|unsent)\/index[.]html$/.test(meta.path)));
+        resolve(response(all.subarray(end+1),status,type,/^\/(night-road|four-scenes|eastbound|unsent|window-snow)\/index[.]html$/.test(meta.path)));
       }catch(e){reject(e)}
     });
     child.stdin.write(JSON.stringify(meta)+'\n');
@@ -46,7 +48,7 @@ async function route(req) {
     const file=assets[url.pathname];
     if(file && req.method==='GET')return response(await readFile(path.join(root,'web',file[0])),200,file[1]);
     // Route only the embedded players to the Python asset allowlists.
-    const player=req.method==='GET'&&/^\/(night-road|four-scenes|eastbound|unsent)\//.test(url.pathname);
+    const player=req.method==='GET'&&/^\/(night-road|four-scenes|eastbound|unsent|window-snow)\//.test(url.pathname);
     if(!player&&url.pathname!=='/books'&&!url.pathname.startsWith('/api/'))return new Response(null,{status:404});
     const body=req.method==='POST'?Buffer.from(await req.arrayBuffer()):Buffer.alloc(0);
     const meta={path:url.pathname,method:req.method,size:body.length,label:req.headers.get('x-label')||'',revision:req.headers.get('x-revision')||''};
@@ -59,7 +61,14 @@ async function route(req) {
     return response(JSON.stringify({error:'本地工作台读取失败，请检查 Python 与项目路径。'}),500,'application/json');
   }
 }
-app.setName('入卷');
+const showWhisper=process.argv.includes('--snow-whisper');
+const showVolume=showWhisper||process.argv.includes('--snow-volume');
+const showAssets=process.argv.includes('--snow-assets');
+const snowPreview=process.argv.includes('--window-snow');
+app.setName(snowPreview?'入卷 · 一扇窗的雪':'入卷');
+if(showVolume)app.setPath('userData',path.join(app.getPath('appData'),showWhisper?'Rujuan-Snow-Whisper':'Rujuan-Snow-Volume'));
+else if(showAssets)app.setPath('userData',path.join(app.getPath('appData'),'Rujuan-Book-Assets'));
+else if(snowPreview)app.setPath('userData',path.join(app.getPath('appData'),'Rujuan-Window-Snow'));
 protocol.registerSchemesAsPrivileged([{scheme,privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);
 if(!app.requestSingleInstanceLock())app.quit();
 else {
@@ -72,6 +81,9 @@ else {
     Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'入卷',submenu:[{role:'about'},{role:'quit'}]},{role:'editMenu'},{role:'viewMenu'},{role:'windowMenu'}]));
     win=new BrowserWindow({width:1430,height:940,minWidth:940,minHeight:680,backgroundColor:'#f6f5ef',
       title:'入卷 · 绘本工作台',webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true}});
+    // The custom scheme is forwarded through Fetch, which requires byte-safe header values.
+    const agent=win.webContents.getUserAgent();
+    if(/[^\x20-\x7e]/.test(agent))win.webContents.setUserAgent(agent.replace(/[^\x20-\x7e]+/g,'Rujuan'));
     win.webContents.on('will-navigate',(e,target)=>{
       const u=new URL(target);
       if(u.protocol!=='rujuan:'||u.host!=='studio'||u.pathname!=='/')e.preventDefault();
@@ -85,6 +97,6 @@ else {
       if(!win.isDestroyed())win.webContents.send('studio-change',kind);
     });
     win.on('closed',()=>{stop();app.quit()});
-    win.loadURL(origin+'/');
+    win.loadURL(origin+(showWhisper?'/?book=window-snow&volume=1&whisper=1#places/p01a':showVolume?'/?book=window-snow&volume=1':showAssets?'/?book=window-snow#people':snowPreview?'/window-snow/index.html':'/'));
   });
 }

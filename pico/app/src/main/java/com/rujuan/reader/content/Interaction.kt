@@ -3,7 +3,9 @@ package com.rujuan.reader.content
 import kotlin.math.abs
 
 internal data class Edition(val id: String, val title: String)
-internal val library = listOf(Edition("sangetsuki-long", "山月记"))
+internal fun Edition.asset(name: String) = "books/$id/$name"
+internal fun shelfX(index: Int, count: Int): Float =
+    (index - (count - 1) * .5f) * minOf(.098f, .60f / maxOf(1, count - 1))
 
 internal object BookSize {
     const val MIN = .75f
@@ -33,6 +35,7 @@ internal class BookStroke(
         maxVertical = maxOf(maxVertical, abs(y - y0))
     }
 
+    fun isTap(timeMs: Long) = open && maxOf(extent, maxVertical) <= .02f && timeMs - startMs < 650
     fun release(timeMs: Long): Action {
         if (!open && onTitle && maxOf(extent, maxVertical) <= .016f && timeMs - startMs < 550)
             return Action.OPEN

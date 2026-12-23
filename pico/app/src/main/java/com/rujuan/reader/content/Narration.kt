@@ -40,6 +40,40 @@ internal class Narration(private val assets: AssetManager, private val scope: Co
         player?.setVolume(gain, gain)
     }
 
+    // A timed interactive edition plays one phrase at a time. The page owns
+    // the caption lifetime, even when speech finishes slightly earlier.
+    fun phrase(line: Cue?, path: String?, offset: Int = 0) {
+        stop()
+        cue = line
+        if (line == null || path == null) return
+        val audio = MediaPlayer()
+        player = audio
+        try {
+            assets.openFd(path).use { audio.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            audio.setOnErrorListener { item, _, _ ->
+                if (player === item) { failed = true; ready = false }
+                true
+            }
+            audio.setOnCompletionListener { if (player === it) ended = true }
+            audio.setOnPreparedListener {
+                if (player !== it) return@setOnPreparedListener
+                ready = true
+                volume()
+                if (offset >= it.duration) ended = true
+                else {
+                    if (offset > 90) it.seekTo(offset)
+                    if (resumed) it.start()
+                }
+            }
+            audio.prepareAsync()
+        } catch (e: Exception) {
+            Log.w(TAG, "Phrase unavailable: $path", e)
+            stop()
+            failed = true
+            cue = line
+        }
+    }
+
     fun play(page: Page) {
         stop()
         if (page.cues.isEmpty()) return
@@ -49,7 +83,7 @@ internal class Narration(private val assets: AssetManager, private val scope: Co
             audio.setAudioAttributes(AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-            assets.openFd("narration/${page.id}.m4a").use {
+            assets.openFd(page.audio).use {
                 audio.setDataSource(it.fileDescriptor, it.startOffset, it.length)
             }
             audio.setOnCompletionListener {

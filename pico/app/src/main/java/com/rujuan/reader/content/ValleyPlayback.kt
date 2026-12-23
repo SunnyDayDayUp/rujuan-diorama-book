@@ -18,11 +18,16 @@ internal class ValleyPlayback(private val scope: CoroutineScope) {
     private var valley: Entity? = null
     private var miniature: Entity? = null
 
-    fun preload(path: String) {
-        if (pending != null) return
+    private var target: Panorama? = null
+
+    fun preload(scene: Panorama) {
+        if (target == scene && pending != null) return
+        if (playback?.isActive == true) return
+        release()
+        target = scene
         pending = scope.launch {
             try {
-                val model = Entity.loadSuspend(path)
+                val model = Entity.loadSuspend(scene.path)
                 if (!isActive) {
                     model.destroy()
                     return@launch
@@ -38,8 +43,8 @@ internal class ValleyPlayback(private val scope: CoroutineScope) {
         }
     }
 
-    fun present(path: String, page: Entity) {
-        preload(path)
+    fun present(scene: Panorama, page: Entity) {
+        preload(scene)
         miniature = page
         playback = scope.launch {
             try {
@@ -59,8 +64,7 @@ internal class ValleyPlayback(private val scope: CoroutineScope) {
                 val forward = head.rotation.rotateVector(Vector3(0f, 0f, -1f))
                 val yaw = Math.toDegrees(atan2(-forward.x, -forward.z).toDouble()).toFloat()
                 val rotation = EulerAngles(0f, yaw, 0f).toQuat()
-                // Authored eye in look-back-pano-v0.4, looking down the -Z axis.
-                val eye = Vector3(0f, 5.61f, 2.4f)
+                val eye = scene.eye
                 model.transform.setQuaternion(rotation)
                     .setPosition(head.position - rotation.rotateVector(eye))
                 check(parent.addChild(model))
@@ -68,7 +72,7 @@ internal class ValleyPlayback(private val scope: CoroutineScope) {
                 model.playScene()
                 page.enabled = false
                 Log.i(TAG, "Hilltop playing")
-                delay(32_000)
+                delay(scene.durationMs)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -80,7 +84,8 @@ internal class ValleyPlayback(private val scope: CoroutineScope) {
         }
     }
 
-    fun leave(keepPending: Boolean = false) {
+    fun leave(keep: Panorama? = null) {
+        val keepPending = keep != null && target == keep && miniature == null
         playback?.cancel()
         playback = null
         if (!keepPending) release()
@@ -89,6 +94,7 @@ internal class ValleyPlayback(private val scope: CoroutineScope) {
     private fun release() {
         pending?.cancel()
         pending = null
+        target = null
         miniature?.enabled = true
         miniature = null
         valley?.destroy()

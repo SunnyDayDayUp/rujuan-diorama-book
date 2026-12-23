@@ -11,6 +11,7 @@ import com.pico.spatial.core.ecs.AccessibilityComponent
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
+import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.content.setAccessibilityActions
@@ -26,6 +27,24 @@ private data class Grip(val id: Long, val copy: Entity, val start: Vector3, val 
 @Composable
 internal fun Bookshelf(session: ReadingSession) {
     val context = LocalContext.current
+    val library = remember(context) {
+        val raw = context.assets.open("library.json").bufferedReader().use { it.readText() }
+        val entries = org.json.JSONArray(raw)
+        List(entries.length()) { i ->
+            val item = entries.getJSONObject(i)
+            Edition(item.getString("id"), item.getString("title"))
+        }
+    }
+    var batch by remember { mutableIntStateOf(0) }
+    val shelves = library.chunked(5)
+    key(batch) {
+        ShelfRow(session, shelves[batch], batch, shelves.size) { batch = (batch + 1) % shelves.size }
+    }
+}
+
+@Composable
+private fun ShelfRow(session: ReadingSession, library: List<Edition>, batch: Int, count: Int, more: () -> Unit) {
+    val context = LocalContext.current
     val root = remember { Entity() }
     val copies = remember { mutableMapOf<Entity, Edition>() }
     var space by remember { mutableStateOf<SpatialCoordinateSpaceConverter?>(null) }
@@ -35,7 +54,7 @@ internal fun Bookshelf(session: ReadingSession) {
 
     fun pick(copy: Entity, rest: Vector3): Boolean {
         val edition = copies[copy] ?: return false
-        if (picking != null || session.traveller == null) {
+        if (picking != null || session.space == null) {
             copy.transform.position = rest
             return false
         }
@@ -101,6 +120,9 @@ internal fun Bookshelf(session: ReadingSession) {
         attachments = {
             AttachmentPanel(id = "pick") {
                 Glass {
+                    if (count > 1 && !gripping && picking == null) {
+                        Button(onClick = more) { Text("换一排　${batch + 1} / $count") }
+                    }
                     Text(when {
                         picking != null -> "《${picking?.title}》"
                         gripping -> "松手，书会飘到面前"
@@ -126,10 +148,10 @@ internal fun Bookshelf(session: ReadingSession) {
             library.forEachIndexed { index, edition ->
                 val binding = Binding(root)
                 val copy = binding.root
-                val x = (index - (library.size - 1) * .5f) * .098f
+                val x = shelfX(index, library.size)
                 copy.transform.setPosition(Vector3(x, .056f, -.008f))
                     .setEulerAngles(EulerAngles(0f, 90f, 0f))
-                binding.load()
+                binding.load(edition)
                 copy.components.set(AccessibilityComponent(label = edition.title).apply {
                     isAccessibilityElement = true
                 })
@@ -139,7 +161,12 @@ internal fun Bookshelf(session: ReadingSession) {
                     onClick(label = "取书") { pick(copy, copy.transform.position) }
                 }
             }
-            Log.i(TAG, "Library ready")
+            Log.i(TAG, "Library ready ${library.map { it.id }}")
+            copies.entries.firstOrNull { it.value.id == session.featured }?.let { (copy, _) ->
+                session.featured = null
+                kotlinx.coroutines.delay(1550)
+                if (!gripping && picking == null) pick(copy, copy.transform.position)
+            }
         }
     )
 }

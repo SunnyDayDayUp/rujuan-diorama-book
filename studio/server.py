@@ -1,6 +1,10 @@
 """Local editorial desk for diorama books. Python 3.9+, no external dependencies."""
 import argparse
 import visual_library
+import shared_assets
+import book_library
+import camera_views
+import camera_render
 import errno
 import hashlib
 import json
@@ -62,7 +66,7 @@ def normalize(data, final=False):
     count = sum(bool(p['panorama'].strip()) for p in book['pages'])
     require(count <= 2, '每个故事最多两个全景')
     if final:
-        require(count and book['title'].strip(), '确认前请填写书名和至少一个全景')
+        require(book['title'].strip(), '确认前请填写书名')
     return book
 
 
@@ -232,6 +236,12 @@ def update(book, action, data):
         if choice != book.get('artChoice'):
             for a in book['assets'].values():
                 a['approved'] = False
+                # The first selection of the original felt study keeps its matching
+                # assembly pending. A new direction invalidates it like every upload.
+                if (not book.get('artChoice') and key == 'ref-felt' and brief == book['style']
+                        and a.get('model') and a.get('editionCandidate') == a['model']):
+                    continue
+                a.pop('editionCandidate', None)
                 a.pop('model', None)
                 for prop in ('prototype','prototypeVersion','prototypeHistory','prototypePreview','direction','study'):
                     a.pop(prop,None)
@@ -278,6 +288,22 @@ def upload(folder, book, key, kind, raw):
     else:
         require(stage(book) >= 3 and key in slots(book), '请先确认分页和美术方向')
         a = book['assets'].setdefault(key, {})
+    if kind != 'image':
+        require(kind == 'model' and stage(book) >= 4, '请先确认所有概念图')
+    path = store_media(folder,kind,raw)
+    if kind == 'image' and path != a.get('image'):
+        a.update(approved=False)
+        a.pop('model', None)
+        a.pop('note', None)
+        for prop in ('prototype','prototypeVersion','prototypeHistory','prototypePreview','direction','study'):
+            a.pop(prop,None)
+    a[kind] = path
+    if sample:
+        book.setdefault('samples', {})[key] = {'image': path, 'title': key}
+
+
+def store_media(folder,kind,raw):
+    require(kind in ('image','model') and not (folder/'media').is_symlink(), '无效的文件类型或目录')
     if kind == 'image':
         if raw.startswith(b'\x89PNG\r\n\x1a\n'):
             ext = 'png'
@@ -288,7 +314,6 @@ def upload(folder, book, key, kind, raw):
         else:
             raise ValueError('请使用 PNG、JPEG 或 WebP')
     else:
-        require(kind == 'model' and stage(book) >= 4, '请先确认所有概念图')
         require(len(raw) >= 20 and struct.unpack('<4sII', raw[:12]) == (b'glTF', 2, len(raw)), '请使用 GLB 2.0')
         size, typ = struct.unpack('<I4s', raw[12:20])
         require(typ == b'JSON' and size <= len(raw)-20, 'GLB 缺少 JSON 块')
@@ -298,16 +323,10 @@ def upload(folder, book, key, kind, raw):
         ext = 'glb'
     path = 'media/' + hashlib.sha256(raw).hexdigest() + '.' + ext
     (folder / 'media').mkdir(exist_ok=True)
-    (folder / path).write_bytes(raw)
-    if kind == 'image' and path != a.get('image'):
-        a.update(approved=False)
-        a.pop('model', None)
-        a.pop('note', None)
-        for prop in ('prototype','prototypeVersion','prototypeHistory','prototypePreview','direction','study'):
-            a.pop(prop,None)
-    a[kind] = path
-    if sample:
-        book.setdefault('samples', {})[key] = {'image': path, 'title': key}
+    require(not (folder/path).is_symlink(), '无效文件')
+    if not (folder/path).is_file():
+        (folder/path).write_bytes(raw)
+    return path
 
 
 def package(folder, book, output):
@@ -342,6 +361,103 @@ def write(folder, book):
     tmp.replace(path)
 
 
+def create(slug, title):
+    if not IDENT.fullmatch(slug) or not title.strip():
+        raise ValueError('请填写书名，目录名用小写字母、数字、下划线或短横线，首位为字母或数字。')
+    book = dict(title=title.strip(), edition='初稿', source='', style='', checked=[],
+                pages=[dict(id='opening', title='开篇', seconds=30, text='', voice='',
+                            scene='', sound='', panorama='', note='')], approved=False, assets={})
+    normalize(book)
+    folder = STORIES / slug
+    folder.mkdir(exist_ok=False)
+    write(folder, book)
+    return folder
+
+
+def selection():
+    path = STORIES.parent / 'library.json'
+    return json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
+
+
+def delivery_issue(folder, book):
+    if folder.name == 'sangetsuki-long':
+        return ''  # The original edition has its own pre-baked pipeline.
+    if stage(book) != 5:
+        return '完成分页、美术和正式模型后即可准备 PICO 资源。'
+    for key in slots(book):
+        path = book['assets'][key]['model']
+        if not MEDIA.fullmatch(path) or not path.endswith('.glb') or not (folder/path).is_file():
+            return '请检查模型 ' + key
+    reader = folder/'reader'
+    hint = '请运行 python3 pipeline/prepare_book.py ' + folder.name
+    try:
+        if (reader/'title.txt').read_text() != book['title']:
+            return hint
+        if any(not (reader/name).is_file() for name in ('cover.glb','spine.glb','back.glb')):
+            return hint
+        audio = reader/'narration'
+        timeline = json.loads((audio/'timeline.json').read_text())
+        if set(timeline) != {p['id'] for p in book['pages']}:
+            return hint
+        for p in book['pages']:
+            cues = timeline[p['id']]
+            script = ''.join(line.split('｜', 1)[-1] for line in p['voice'].splitlines() if line.strip())
+            if script != ''.join(c['text'] for c in cues):
+                return hint
+            if cues and not (audio/(p['id']+'.m4a')).is_file():
+                return hint
+    except (OSError, KeyError, TypeError, ValueError):
+        return hint
+    return ''
+
+
+def catalog():
+    modes = selection()
+    for f in sorted(STORIES.glob('*/book.json')):
+        slug = f.parent.name
+        if not IDENT.fullmatch(slug) or f.parent.is_symlink():
+            continue
+        book = json.loads(f.read_text(encoding='utf-8'))
+        assets = book['assets']
+        first = assets.get(book['pages'][0]['id'] + '-mini', {})
+        image = first.get('prototypePreview') or first.get('image') or ''
+        yield dict(id=slug, title=book['title'], edition=book.get('edition',''),
+                   pages=len(book['pages']), stage=stage(book),
+                   cover=image if MEDIA.fullmatch(image) else '', issue=delivery_issue(f.parent, book),
+                   tasks=sum(t['state'] != 'done' for t in book.get('todos', [])),
+                   target=modes.get(slug, 'local'), version=digest(modes))
+
+
+def edit_catalog(data, version):
+    slug = data['id']
+    require(IDENT.fullmatch(slug), '书籍标识只能使用小写字母、数字、短横线和下划线，首位须为字母或数字')
+    if data['action'] == 'create':
+        try:
+            create(slug, data['title'])
+        except FileExistsError:
+            raise ValueError('此书籍标识已存在，请换一个。')
+        return dict(id=slug)
+    require(data['action'] == 'target', '未知书库操作')
+    target = data['target']
+    require(target in ('local','debug','release'), '未知打包范围')
+    folder = STORIES / slug
+    require(not folder.is_symlink() and (folder/'book.json').is_file(), '找不到书稿')
+    modes = selection()
+    require(version == digest(modes), '书库已更新，请刷新后重试。')
+    if target == 'local':
+        modes.pop(slug, None)
+    else:
+        issue = delivery_issue(folder, json.loads((folder/'book.json').read_text()))
+        require(not issue, issue)
+        modes[slug] = target
+    require('release' in modes.values(), '正式包须保留至少一本书。')
+    path = STORIES.parent / 'library.json'
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(modes, indent=2)+'\n', encoding='utf-8')
+    tmp.replace(path)
+    return dict(id=slug)
+
+
 class Handler(BaseHTTPRequestHandler):
     def send(self, payload, typ='application/json', code=200, *, embedded=False):
         if typ == 'application/json':
@@ -365,12 +481,45 @@ class Handler(BaseHTTPRequestHandler):
         require(host in (f'127.0.0.1:{port}', f'localhost:{port}'), '请从本机访问')
         path = urlsplit(self.path).path
         post = self.command == 'POST'
+        if path == '/api/_shared' or path.startswith('/api/_shared/'):
+            if not post:
+                if path == '/api/_shared':
+                    return self.send(shared_assets.catalog(STORIES))
+                return self.send(*shared_assets.file(STORIES, path.split('/')[3:]))
+            require(self.headers.get('Origin', 'http://' + host) == 'http://' + host
+                    and self.headers.get('X-Revision') == 'new', '来源错误')
+            require(path in ('/api/_shared/take', '/api/_shared/import'), '未知素材操作')
+            size = int(self.headers['Content-Length'])
+            importing = path.endswith('/import')
+            require(0 < size <= (shared_assets.MAX_FILE if importing else 4096), '文件为空或过大')
+            raw = self.rfile.read(size)
+            require(len(raw) == size, '文件接收不完整')
+            with LOCK:
+                if importing:
+                    return self.send(shared_assets.store(STORIES, self.headers['X-Label'], raw))
+                request = json.loads(raw)
+                return self.send(shared_assets.take(STORIES, request['book'], request['id']))
         if not post:
             web = {'/viewer.bundle.js':('viewer.bundle.js','text/javascript'), '/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/art.js': ('art.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css')}
+            web['/book-library.js'] = ('book-library.js','text/javascript; charset=utf-8')
+            web['/book-library.css'] = ('book-library.css','text/css')
+            web['/shared-assets.js'] = ('shared-assets.js','text/javascript; charset=utf-8')
+            web['/shared-assets.css'] = ('shared-assets.css','text/css')
             if path in web:
                 name, typ = web[path]
                 return self.send((WEB / name).read_bytes(), typ)
             # Independent read-only players, with explicit asset allowlists.
+            if path.startswith('/window-snow/'):
+                name = path[len('/window-snow/'):]
+                files = {'index.html':'text/html; charset=utf-8', 'player.js':'text/javascript', 'reader.css':'text/css'}
+                story = STORIES / 'window-snow'
+                if name in files:
+                    return self.send((WEB / 'window-snow' / name).read_bytes(), files[name], embedded=name == 'index.html')
+                if name == 'screening.json':
+                    return self.send(book_library.screening(story))
+                if re.fullmatch(r'voice/[0-9]{2}[a-dA-D]?[.]wav', name) and (story / name).is_file():
+                    return self.send((story / name).read_bytes(), 'audio/wav')
+                return self.send({}, code=404)
             if path.startswith('/eastbound/'):
                 name = path[len('/eastbound/'):]
                 types = {'index.html':'text/html; charset=utf-8', 'player.js':'text/javascript',
@@ -402,36 +551,84 @@ class Handler(BaseHTTPRequestHandler):
                 with (WEB / 'four-scenes' / name).open('rb') as fp:
                     return self.send(fp, types[name], embedded=name == 'index.html')
             if path == '/books':
-                books = []
-                for f in sorted(STORIES.glob('*/book.json')):
-                    if not IDENT.fullmatch(f.parent.name):
-                        continue
-                    meta = json.loads(f.read_text(encoding='utf-8'))
-                    books.append(dict(id=f.parent.name, title=meta['title'],
-                                      edition=meta.get('edition',''), pages=len(meta['pages'])))
-                return self.send(books)
+                return self.send(list(catalog()))
+        if post and path == '/books':
+            require(self.headers.get('Origin', 'http://' + host) == 'http://' + host
+                    and self.headers.get('X-Revision'), '来源错误')
+            size = int(self.headers['Content-Length'])
+            require(0 < size <= 4096, '请求大小异常')
+            with LOCK:
+                return self.send(edit_catalog(json.loads(self.rfile.read(size)), self.headers['X-Revision']))
         parts = path.strip('/').split('/')
         if len(parts) < 3 or parts[0] != 'api' or not IDENT.fullmatch(parts[1]):
             return self.send({}, code=404)
         folder = STORIES / parts[1]
         action = parts[2]
+        require(not folder.is_symlink() and (folder/'book.json').is_file(), '书目不存在')
+        if not post and action == 'camera-renders' and len(parts) == 5:
+            with camera_render.movie(folder, parts[3], parts[4]).open('rb') as fp:
+                return self.send(fp, 'image/webp')
+        if not post and action=='workshop' and parts[1]=='window-snow' and len(parts)==5:
+            layer, name=parts[3:]
+            if layer not in ('assets','kit') or not re.fullmatch(r'[a-z0-9_-]+[.]glb|references[.]json',name):
+                return self.send({},code=404)
+            entry=folder/'workshop'/layer/name
+            if any(p.is_symlink() for p in (entry,entry.parent,entry.parent.parent)) or not entry.is_file():
+                return self.send({},code=404)
+            if name=='references.json':
+                return self.send(json.loads(entry.read_text()))
+            with entry.open('rb') as fp:
+                return self.send(fp,'model/gltf-binary')
+        if not post and action=='edition' and len(parts)==3 and parts[1]=='window-snow':
+            return self.send(json.loads((folder/'edition.json').read_text()))
+        if not post and action=='source' and len(parts)==4 and re.fullmatch(r'[0-9]{2}[.]blend',parts[3]):
+            source=folder/'source'/parts[3]
+            require(not source.is_symlink() and not source.parent.is_symlink(),'源文件路径错误')
+            with source.open('rb') as fp:
+                return self.send(fp,'application/octet-stream')
         if not post and MEDIA.fullmatch('/'.join(parts[2:])):
             with (folder / parts[2] / parts[3]).open('rb') as fp:
                 return self.send(fp, {'jpg':'image/jpeg','png':'image/png','webp':'image/webp','glb':'model/gltf-binary'}[parts[3].split('.')[-1]])
         if post:
             require(self.headers.get('Origin', 'http://' + host) == 'http://' + host and self.headers.get('X-Revision'), '来源错误')
             length = int(self.headers['Content-Length'])
-            require(0 < length <= (128 if action == 'upload' else 2)*1024*1024, '数据为空或文件过大')
+            require(0 < length <= (128 if action in ('upload','library-file') else 2)*1024*1024, '数据为空或文件过大')
             raw = self.rfile.read(length)
         with LOCK:
+            if action == 'camera-renders' and len(parts)==4:
+                update = None
+                if post:
+                    require(length <= 2048, '机位数据过大')
+                    update = json.loads(raw)
+                    require(isinstance(update, dict), '机位数据错误')
+                return self.send(camera_render.jobs(folder, parts[3], digest, update,
+                                                    self.headers.get('X-Revision')))
+            if action == 'camera-views' and len(parts)==4:
+                if post:
+                    require(length <= 2048, '机位数据过大')
+                    update = json.loads(raw)
+                    require(isinstance(update, dict), '机位数据错误')
+                data = camera_views.views(folder, parts[3], digest, update if post else None,
+                                          self.headers.get('X-Revision'))
+                if data is None:
+                    return self.send({'error':'机位已在其他窗口更改，请重新读取。'}, code=409)
+                return self.send(data)
+            if action == 'library-file' and post and len(parts)==4:
+                return self.send(dict(path=store_media(folder,parts[3],raw)))
+            if action == 'book-library':
+                book=json.loads((folder/'book.json').read_text(encoding='utf-8'))
+                data=book_library.catalog(folder,book,digest,json.loads(raw) if post else None,self.headers.get('X-Revision'))
+                if data is None:
+                    return self.send({'error':'本书素材已在其他窗口更新，请刷新后重试。'},code=409)
+                return self.send(data)
             if action == 'visual-library':
                 if post:
-                    settings = visual_library.save(STORIES,json.loads(raw),self.headers['X-Revision'],digest)
+                    settings = visual_library.save(folder,json.loads(raw),self.headers['X-Revision'],digest)
                     if settings is None:
                         return self.send({'error':'其他窗口已更新外观，请关闭编辑并刷新'},code=409)
                 else:
-                    settings = visual_library.read(STORIES)
-                return self.send(dict(settings=settings,version=digest(settings),scenes=visual_library.catalog(STORIES,IDENT)))
+                    settings = visual_library.read(folder)
+                return self.send(dict(settings=settings,version=digest(settings),scenes=visual_library.catalog(STORIES,IDENT,folder.name)))
             book = json.loads((folder / 'book.json').read_text(encoding='utf-8'))
             if post:
                 if self.headers['X-Revision'] != digest(book):
@@ -454,7 +651,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(output, 'application/zip')
             else:
                 require(action == 'book', '路径错误')
-            settings = visual_library.read(STORIES)
+            settings = visual_library.read(folder)
             response = dict(book=book, revision=digest(book), stage=stage(book), settings=settings, visualVersion=digest(settings))
         self.send(response)
 

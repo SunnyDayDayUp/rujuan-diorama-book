@@ -37,7 +37,7 @@ internal fun HandPageTurns(reader: BookReader, lifecycle: Lifecycle, session: Re
         if (!active || reader.busy) return@LaunchedEffect
         allowed = ContextCompat.checkSelfPermission(context, HAND_PERMISSION) ==
             PackageManager.PERMISSION_GRANTED
-        if (!allowed && reader.index < 0 && !settings.getBoolean("askedForHands", false)) {
+        if (!allowed && session.performance == null && reader.index < 0 && !settings.getBoolean("askedForHands", false)) {
             settings.edit().putBoolean("askedForHands", true).apply()
             request.launch(HAND_PERMISSION)
         }

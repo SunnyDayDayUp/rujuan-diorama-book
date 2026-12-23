@@ -1,0 +1,1984 @@
+{
+  "items": {
+    "p01a": {
+      "kind": "scene",
+      "code": "S01A",
+      "title": "教室 · 两张课桌",
+      "group": "第 1 跨页",
+      "source": 40,
+      "note": "窗边第一排。手拢到嘴边，说了两句。孩子眨眼，停笔，慢半拍抬起头。",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "image": "media/35c56530a95f695b5012cc4e22bed999453cf0e3ccf2b361d86444ac52196b1c.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "eye": [
+        -0.064,
+        3.442,
+        9.472
+      ],
+      "look": [
+        0.109,
+        1.179,
+        -0.354
+      ],
+      "lens": 56,
+      "spreadAsset": true,
+      "whisper": true
+    },
+    "p01b": {
+      "kind": "scene",
+      "code": "S01B",
+      "title": "放学 · 没有烟囱的楼",
+      "group": "第 1 跨页",
+      "source": 41,
+      "note": "孩子站在右侧路灯旁，仰看楼顶。左边修车铺的矮檐上蹲着橘猫，脚下只铺一层砖。",
+      "sample": "ref-snowart01b",
+      "art": "media/8398ae944538825036750eeb86d665f1c490d97bde12128e76f9f014014808a6.png",
+      "image": "media/7ea8c08f257129754960c629ea27e0d84e605257523e67cee355095bb5bc97a4.jpg",
+      "model": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+      "eye": [
+        -0.137,
+        2.617,
+        18.591
+      ],
+      "look": [
+        -0.137,
+        2.061,
+        0
+      ],
+      "lens": 64,
+      "spreadAsset": true
+    },
+    "p01c": {
+      "kind": "scene",
+      "code": "S01C",
+      "title": "厨房 · 妈妈的纸雪花",
+      "group": "第 1 跨页",
+      "source": 42,
+      "note": "妈妈拍拍我的头。掌心托起一朵薄纸花，六支松针边缘利落。",
+      "sample": "ref-snowart01c",
+      "art": "media/cab4e7332dc6c9591d5a4989fd646148e2afb5547c53c101eb0de004b5476f2e.png",
+      "image": "media/ed299a0417fae31409d875450d15773b21de9ef4c0ed6a4c0b0a8efc0d35e1b4.jpg",
+      "model": "media/236b142a4c022306d5bfec71734ed043fdb7f940e5c69cd745e3a11c70e108b7.glb",
+      "eye": [
+        0.197,
+        2.216,
+        8.211
+      ],
+      "look": [
+        0,
+        1.347,
+        -0.367
+      ],
+      "lens": 44,
+      "spreadAsset": true
+    },
+    "p02a": {
+      "kind": "scene",
+      "code": "S02A",
+      "title": "愿望信 · 被子挡住了天",
+      "group": "第 2 跨页",
+      "source": 43,
+      "note": "窗外挂了花被，桌上留下两半橡皮和碎屑。愿望的内容暂不露出。",
+      "sample": "ref-snowart02a",
+      "art": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png",
+      "image": "media/d664887a9964fa429550000fbc96100aa605a86693f245746eac1eeb4009a81a.jpg",
+      "model": "media/0ee9e5558ea7cd726c0f621ad9d9ad0c0b897a05ded37c6187bbe98ea840a562.glb",
+      "eye": [
+        -0.147,
+        2.131,
+        7.749
+      ],
+      "look": [
+        -0.296,
+        1.216,
+        -0.244
+      ],
+      "lens": 43,
+      "spreadAsset": true
+    },
+    "p02b": {
+      "kind": "scene",
+      "code": "S02B",
+      "title": "卧室 · 穿着呢",
+      "group": "第 2 跨页",
+      "source": 44,
+      "note": "床边掀起拼布被。透过门口可看见绿窗边红袜里的纸角。",
+      "sample": "ref-snowart02b",
+      "art": "media/3d361502ac90f894ead25657187719adebc78082050392f6e8b2befb7b6a5890.png",
+      "image": "media/c893e05f960bce7c5ffb14e57c8a1e5788e8944c13d73f646ed3f85abdd95b03.jpg",
+      "model": "media/007dbfcb28be9dbc569c968f1ef9e1daf72d246a847bcf50d103ac3f7ba5b6be.glb",
+      "eye": [
+        0.066,
+        2.176,
+        9.112
+      ],
+      "look": [
+        -0.501,
+        1.382,
+        -0.136
+      ],
+      "lens": 44,
+      "spreadAsset": true
+    },
+    "p03a": {
+      "kind": "scene",
+      "code": "S03A",
+      "title": "窗内 · 四楼才有的雪",
+      "group": "第 3 跨页",
+      "source": 45,
+      "note": "从肩后平视对楼的空栏杆，雪只落在眼前这一扇窗。邻居家的花被在画外。",
+      "sample": "ref-snowart03a",
+      "art": "media/e0bb75fcf97aedc6dc44dc006671fa2310dde7cb05b1f46eed146d9734afddb3.png",
+      "image": "media/c91c87bcef53d5a5f5eb6e31c51e4e7b6a5564978f6d83886659195f3ef98048.jpg",
+      "model": "media/7ef2555a0a4c39aec9aba10b3cdb5076bfa04599d146f53bc9a697720ef3f347.glb",
+      "eye": [
+        -0.385,
+        1.731,
+        7.802
+      ],
+      "look": [
+        -0.052,
+        1.521,
+        0.051
+      ],
+      "lens": 46,
+      "spreadAsset": true
+    },
+    "p03b": {
+      "kind": "scene",
+      "code": "S03B",
+      "title": "窗外 · 能给我一片吗",
+      "group": "第 3 跨页",
+      "source": 46,
+      "note": "从窗外朝里看，红袖口越过右侧窗框，孩子摊开手接住雪花。",
+      "sample": "ref-snowart03b",
+      "art": "media/dcac5284d8e158a11daec827c002c49dc24c1b3bc47a8d531ebcc9290d7cb832.png",
+      "image": "media/082eae17000251711b4f39f53d296a454cba170c1648eee1d14a7848d0eaa5fb.jpg",
+      "model": "media/e81514d1510b1d2e29524be6aef6784da2e02b9d7751eb84f2eb37fb5b85eb3c.glb",
+      "eye": [
+        0.059,
+        1.838,
+        7.289
+      ],
+      "look": [
+        -0.124,
+        1.444,
+        0.762
+      ],
+      "lens": 38,
+      "spreadAsset": true
+    },
+    "p03c": {
+      "kind": "scene",
+      "code": "S03C",
+      "title": "街角 · 第二天去寄信",
+      "group": "第 3 跨页",
+      "source": 53,
+      "note": "妈妈把我抱高，卡片背面朝外，伸到邮筒口。",
+      "sample": "ref-snowart03c",
+      "art": "media/0fbecd9a6c78875832846a7e5381f02131d3330527375fa7b6393d1f4184e676.png",
+      "image": "media/f0d9c86df3dc7ae6ba458d015bf15f0e765cf41824d523a3578b10ae72f44210.jpg",
+      "model": "media/f0963e2e28598edb6184d0b9452f6ab28e263b55f16f09b618ea51292328215b.glb",
+      "eye": [
+        1.52,
+        1.478,
+        4.933
+      ],
+      "look": [
+        2.967,
+        1.063,
+        1.481
+      ],
+      "lens": 63,
+      "spreadAsset": true
+    },
+    "p03c-write": {
+      "kind": "scene",
+      "code": "S03C",
+      "title": "邮筒旁 · 还得加两行",
+      "group": "第 3 跨页",
+      "source": 47,
+      "note": "妈妈弯下腰，孩子把卡片垫在她的背上，用蓝笔补上两行。对照图保留补写动作的上一版草图。",
+      "art": "media/e69587d75f8b9c5fe0034121edcc3d4857c688861d625d1850926fca4bf10800.png",
+      "image": "media/b2dceb581a5672bfa642943e9ca0923aca1861928785c8a1d0b0e1481933fde4.jpg",
+      "model": "media/86c9862259df3130bdc9261ba6abca75f7df96cfced13776d3d9dcc19d1a3908.glb",
+      "eye": [
+        -0.076,
+        2.837,
+        7.923
+      ],
+      "look": [
+        0.178,
+        2.097,
+        0.164
+      ],
+      "lens": 44,
+      "spreadAsset": true
+    },
+    "p04a": {
+      "kind": "scene",
+      "code": "S04A",
+      "title": "新家 · 门缝底下",
+      "group": "第 4 跨页",
+      "source": 48,
+      "note": "贴地看钢门底部，门把手高出画面。红火漆信封从门缝下滑过一线暖光。",
+      "sample": "ref-snowart04a",
+      "art": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png",
+      "image": "media/e4d162b21866c42d79d656ad85b71a059b60f6e9d5b7bfea3b7a5615f24befec.jpg",
+      "model": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+      "eye": [
+        -0.123,
+        1.759,
+        7.725
+      ],
+      "look": [
+        0.181,
+        1.159,
+        -0.016
+      ],
+      "lens": 40,
+      "spreadAsset": true
+    },
+    "p04b": {
+      "kind": "scene",
+      "code": "S04B",
+      "title": "拆信 · 小字也念出来了",
+      "group": "第 4 跨页",
+      "source": 49,
+      "note": "信纸摊开，确认印留在信封下方。啼笑皆非的备注也印上去了。",
+      "sample": "ref-snowart04b",
+      "art": "media/4b7c85e0dddbeebae991db0d131b58986ac5bfaeba7ab396cd2db34fe8456c9c.png",
+      "image": "media/7a755627d143bf2c200de63544df2977e6fb9193d3ff187014bd16878c4287ca.jpg",
+      "model": "media/4f5992af18ebca6f2780aac016ca87e0d678291d52ce7c08b20aad9359c1461c.glb",
+      "eye": [
+        -0.174,
+        2.955,
+        8.268
+      ],
+      "look": [
+        0.043,
+        1.252,
+        0.654
+      ],
+      "lens": 42,
+      "spreadAsset": true
+    },
+    "p04c": {
+      "kind": "scene",
+      "code": "S04C",
+      "title": "确认 · 按印出发",
+      "group": "第 4 跨页",
+      "source": 50,
+      "note": "右手食指按下确认印，手腕自然放平。两道金光从纸上卷起，接到云端的雪橇滑轨。",
+      "sample": "ref-snowart04c",
+      "art": "media/edae98fdfa50882ef77685baec8e3da69d9c5040f3a9734b46726a40edad4e55.png",
+      "image": "media/f1e15c485eb36bfebe75e6aae2797c3c320fbfe69a5e544e1ced80633f2b0ce2.jpg",
+      "model": "media/4e89aa35ec7e875f108ae5fbd6a97b074f4e541cff1ebc5429f21bd172bf6739.glb",
+      "eye": [
+        0.311,
+        3.3,
+        7.583
+      ],
+      "look": [
+        0.138,
+        1.04,
+        0.309
+      ],
+      "lens": 43,
+      "spreadAsset": true
+    },
+    "p05a": {
+      "kind": "scene",
+      "code": "S05A",
+      "title": "云村 · 云上的平安夜",
+      "group": "第 5 跨页",
+      "source": 51,
+      "note": "驯鹿、雪橇和忙碌的送礼人。右侧小屋的门留着一条缝，门廊挂着铃铛。",
+      "sample": "ref-snowart05a",
+      "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "image": "media/b48eee58777c93441ae0bf940f3246e63c3826120b366a6c8f5220440059ed40.jpg",
+      "model": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+      "eye": [
+        0,
+        3.39,
+        15
+      ],
+      "look": [
+        0,
+        2.48,
+        0
+      ],
+      "lens": 46,
+      "spreadAsset": true
+    },
+    "p05b1": {
+      "kind": "scene",
+      "code": "S05B1",
+      "title": "工坊 · 一封卷边的白信",
+      "group": "第 5 跨页",
+      "source": 52,
+      "note": "五堆愿望信，铜夹和卷边薄纸。小火车的车轮落在两条轨道上，车厢载着红手套。",
+      "sample": "ref-snowart05b1",
+      "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png",
+      "image": "media/0082a397a7ae4de5c35c06e48820b8c311ab2986073f103888488a2b893365a9.jpg",
+      "model": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+      "eye": [
+        0.577,
+        2.849,
+        9.056
+      ],
+      "look": [
+        0,
+        0.983,
+        0.3
+      ],
+      "lens": 44,
+      "spreadAsset": true
+    },
+    "p05b2": {
+      "kind": "scene",
+      "code": "S05B2",
+      "title": "工坊 · 三个浅窝",
+      "group": "第 5 跨页",
+      "source": 54,
+      "note": "云、冷风、火和白纸摆在铜盘后面。",
+      "sample": "ref-snowart05b2",
+      "art": "media/30bb985e2278452c26c34dc1f1fb1e4afd7157de7b7d07e518f39305d68137af.png",
+      "image": "media/82271a98c9fce8f05097b9a6ebd00a1017dd163a3400812603319c39fe6ec37f.jpg",
+      "model": "media/f1ca0066ac6a148108addb06c8b03e1c588b91c04c1d805dcd79558f29e9d3dd.glb",
+      "eye": [
+        -0.244,
+        2.936,
+        7.531
+      ],
+      "look": [
+        0.032,
+        0.927,
+        0
+      ],
+      "lens": 39,
+      "spreadAsset": true
+    },
+    "p05b3": {
+      "kind": "scene",
+      "code": "S05B3",
+      "title": "工坊 · 把天空展开",
+      "group": "第 5 跨页",
+      "source": 55,
+      "note": "从蓝袖口之间看见纸心和屋顶的六边形天窗。",
+      "sample": "ref-snowart05b3",
+      "art": "media/8d3ea487a5e8cf2ecb905a42cb491f43c7172ade9cfde7e3617d06b5a2e3c6db.png",
+      "image": "media/504015355368aa7756c352c74e46cb5d466e6b3ba234f4c327713a2b93202b58.jpg",
+      "model": "media/87ad926d219b8b3e2772dca1d7abffec5f2e5762ca37bd4d83de75506ff67a77.glb",
+      "eye": [
+        0,
+        1.012,
+        7.038
+      ],
+      "look": [
+        0,
+        1.878,
+        0.12
+      ],
+      "lens": 40,
+      "spreadAsset": true
+    },
+    "p05b4": {
+      "kind": "scene",
+      "code": "S05B4",
+      "title": "灯镜 · 还差些什么呢",
+      "group": "第 5 跨页",
+      "source": 66,
+      "note": "镜子里的自己穿着日常装。左、右架合计八件，包含白色假发。",
+      "sample": "ref-snowart05b4",
+      "art": "media/cd3757343f5d15c1591965a1c30666d950ed281ea9b32d58cc7aa01c618503c7.png",
+      "image": "media/16f718aef1f1dff054c4a68689c3f4bd1c593f3484e2eda889375816b46ccf82.jpg",
+      "model": "media/d9565a65f56ffaefb14e4664bedd46d4df1c957c1b63aa12af8333358770ab95.glb",
+      "eye": [
+        0,
+        3.858,
+        12.87
+      ],
+      "look": [
+        0,
+        2.687,
+        -0.554
+      ],
+      "lens": 43,
+      "spreadAsset": true
+    },
+    "p05b5": {
+      "kind": "scene",
+      "code": "S05B5",
+      "title": "灯镜 · 手套上也有一颗星",
+      "group": "第 5 跨页",
+      "source": 56,
+      "note": "镜里的人穿齐八件衣物。翻过手掌，看缺角的星星从手背转到镜子里。",
+      "sample": "ref-snowart05b5",
+      "art": "media/87e0c8c68cd59b82d44300bc5e0d411d25b10063e5a9d5b892d3030fd0ba9dc3.png",
+      "image": "media/b4075309f95d32b425b5d67ba2c9b7aecde37a525b5ba6f211b725eb4c1ae5ff.jpg",
+      "model": "media/cd0c963b6c5b0667d7f6a2d810388362cb0b77e9f516c2e282ed2db36163b13f.glb",
+      "eye": [
+        -0.883,
+        3.847,
+        5.613
+      ],
+      "look": [
+        -0.397,
+        3.578,
+        -1.668
+      ],
+      "lens": 46,
+      "spreadAsset": true
+    },
+    "p06a": {
+      "kind": "scene",
+      "code": "S06A",
+      "title": "入夜 · 同一条街",
+      "group": "第 6 跨页",
+      "source": 57,
+      "note": "沿用放学时的机位。橘猫蜷在修车铺的矮檐上，骑车人从门前经过，四楼绿窗亮着。",
+      "sample": "ref-snowart06a",
+      "art": "media/d5fd6e43da5ea024b8a211fb8fa26f1c6a651d963accbf2f81de35ba26f6fd48.png",
+      "image": "media/91342cd3427e1e77fe78d5a2432583516a1f432863e432e8801f36523305e3d3.jpg",
+      "model": "media/547b5482468cd18071900180b497d0b8bea8983cb2e98222d2ed70b63b015439.glb",
+      "eye": [
+        -0.137,
+        2.617,
+        18.591
+      ],
+      "look": [
+        -0.137,
+        2.061,
+        0
+      ],
+      "lens": 64,
+      "spreadAsset": true
+    },
+    "p06b1": {
+      "kind": "scene",
+      "code": "S06B1",
+      "title": "窗外 · 第三下窗响",
+      "group": "第 6 跨页",
+      "source": 58,
+      "note": "绣着缺角星的红手套敲在起雾的玻璃上，留下三枚小印。",
+      "sample": "ref-snowart06b1",
+      "art": "media/ea8a6bb67f95315b22c43fe131136a8977c2f5de2622841e3c00f0f6f2ac457b.png",
+      "image": "media/62124b5be83da95b9eea65073ceea604367fedaed9ca6e11461df5c8fc866189.jpg",
+      "model": "media/35c5f0a616e6b8f62ca086ae49a689a90937b55f9c67dee46c1c7315653be493.glb",
+      "eye": [
+        0.655,
+        1.631,
+        6.371
+      ],
+      "look": [
+        -0.592,
+        1.451,
+        0.962
+      ],
+      "lens": 40,
+      "spreadAsset": true
+    },
+    "p06b2": {
+      "kind": "scene",
+      "code": "S06B2",
+      "title": "窗内 · 那半块橡皮",
+      "group": "第 6 跨页",
+      "source": 59,
+      "note": "带蓝线的半块橡皮垫在短腿下。",
+      "sample": "ref-snowart06b2",
+      "art": "media/7348804369fc7db094a44905be409090d9d4c4804333accb150cdfb9cf25218c.png",
+      "image": "media/417f6b3df32abbd06e631d05b469363909310c70c46b9ea14abe7fb3d8b5caa1.jpg",
+      "model": "media/bd853e78c1e1e3ab40896245b27b6fede2b319c4b438f3d0d8763eba407a05ea.glb",
+      "eye": [
+        -0.097,
+        1.396,
+        7.162
+      ],
+      "look": [
+        0,
+        1.238,
+        0.368
+      ],
+      "lens": 46,
+      "spreadAsset": true
+    },
+    "p06b3": {
+      "kind": "scene",
+      "code": "S06B3",
+      "title": "窗外 · 探出小脑袋",
+      "group": "第 6 跨页",
+      "source": 60,
+      "note": "孩子两手扶着台沿往外看。",
+      "sample": "ref-snowart06b3",
+      "art": "media/a79f72b24d944f733ddfd4cbf6f49592f2b54415120466342a11ac4ac47d3434.png",
+      "image": "media/6d2e4351ab1913c0b9d1f52f40e31fff205f19d92ceb15e535e6f7561e22f1b9.jpg",
+      "model": "media/5782c53b8532db86851c906da2f32df02adcbf58e8e88c7652dfb2507ffc950d.glb",
+      "eye": [
+        2.864,
+        2.143,
+        7.623
+      ],
+      "look": [
+        -1.597,
+        1.297,
+        0.926
+      ],
+      "lens": 37,
+      "spreadAsset": true
+    },
+    "p06c1": {
+      "kind": "scene",
+      "code": "S06C1",
+      "title": "窗内 · 同一扇窗",
+      "group": "第 6 跨页",
+      "source": 61,
+      "note": "两个年纪的我第一次出现在同一幅画里。",
+      "sample": "ref-snowart06c1",
+      "art": "media/e54604941a4eeca54d761e227e7481a6336981cea4ee934f03d6c8f62548d3d7.png",
+      "image": "media/ec7884cf8122be688ae427f6c78ee022e693664af0025ba7446ff513cd21e56f.jpg",
+      "model": "media/8ccd7124c4f224e8c81c892804b809b2eaf8b7054eeee8ef1a3a898e4e4bbd11.glb",
+      "eye": [
+        0.074,
+        3.556,
+        10.854
+      ],
+      "look": [
+        0,
+        2.986,
+        1.145
+      ],
+      "lens": 51,
+      "spreadAsset": true
+    },
+    "p07a": {
+      "kind": "scene",
+      "code": "S07A",
+      "title": "新家 · 外封里还有一封",
+      "group": "第 7 跨页",
+      "source": 62,
+      "note": "落在旧绘本上的贺卡背面印着倒贴的鹿邮票和 12.25 邮戳。",
+      "sample": "ref-snowart07a",
+      "art": "media/d31ad7156bf92bebdda333d53d728e416e5a53dbeac1bcaa431be54a223d461c.png",
+      "image": "media/fdc2be91fdbaf4b519c2710800f5582dad033b06176117e92b104c1d10cecc73.jpg",
+      "model": "media/bca8ba5432a4c3b8f7f8d04ec1803919355779dd8937bfeb5a34ddf84c579206.glb",
+      "eye": [
+        0.472,
+        3.861,
+        6.142
+      ],
+      "look": [
+        0.184,
+        0.429,
+        0.514
+      ],
+      "lens": 45,
+      "spreadAsset": true
+    },
+    "p07b": {
+      "kind": "scene",
+      "code": "S07B",
+      "title": "回信 · 蓝笔补上的两行",
+      "group": "第 7 跨页",
+      "source": 63,
+      "note": "下方是第一张课桌上的小树，右枝长了一截。回信要求到这里才看清。",
+      "sample": "ref-snowart07b",
+      "art": "media/d57a2e99d9b7cc950698f935e3864b061622a2f7732255f7263a1ad91916f83b.png",
+      "image": "media/6314c21d0388f040204392a93544fcfff7b385dfdecd5034d880ea7d8d2458dc.jpg",
+      "model": "media/6f204ca1f6708f34ead05b7e9556eba74dcec323db3e83fd0795256f1cf5cfce.glb",
+      "eye": [
+        0,
+        2.969,
+        7.881
+      ],
+      "look": [
+        0,
+        1.785,
+        0.537
+      ],
+      "lens": 40,
+      "spreadAsset": true
+    },
+    "p07c": {
+      "kind": "scene",
+      "code": "S07C",
+      "title": "新家 · 从「西」字落下的雪",
+      "group": "第 7 跨页",
+      "source": 64,
+      "note": "纸卡留在一旁，雪从字旁飘到屋里。",
+      "sample": "ref-snowart07c",
+      "art": "media/590edceddb4fae0090bddc2baeca7e10db0afefd093169b38345590c6c60dedd.png",
+      "image": "media/eab4d2e1afd5818394d714a7b6f443e943f569fb89c71bef27f432fe6992edca.jpg",
+      "model": "media/a0bb2699d08528e1ce69da8c5c009b0ff6ad5e6786ca4b3307f2251b888742ed.glb",
+      "eye": [
+        0,
+        2.969,
+        9.382
+      ],
+      "look": [
+        0,
+        1.785,
+        0.537
+      ],
+      "lens": 41,
+      "spreadAsset": true
+    },
+    "p07d": {
+      "kind": "scene",
+      "code": "S07D",
+      "title": "封底 · 把歪树拉出来",
+      "group": "第 7 跨页",
+      "source": 65,
+      "note": "二十年后的我伸手碰到写实冷杉。半块橡皮垫在树脚下，贺卡还飘在半空。",
+      "sample": "ref-snowart07d",
+      "art": "media/1fd5f0cf01a38c9c764b28d6c40683bb8e1c8380560c9c3a8c2a5d1fb285b3ea.png",
+      "image": "media/9fd18ce3b9dbc8bd6f6317a126f656fc9afc9743fe7774f296f86957fcbfbf2a.jpg",
+      "model": "media/01de96e44cf2079b29eab22b6a00644c6aaf0d6a44a52f91cdc23c15cdc03ae9.glb",
+      "eye": [
+        0.071,
+        2.731,
+        10.143
+      ],
+      "look": [
+        0.011,
+        1.752,
+        0.518
+      ],
+      "lens": 42,
+      "spreadAsset": true
+    },
+    "deskmate": {
+      "kind": "person",
+      "title": "同桌",
+      "group": "童年",
+      "note": "两层深色短绒贴着耳际和后颈，姜黄麻花毛衣。坐在左桌，右手挡在嘴边，把悄悄话说给我听。",
+      "refs": [
+        "p01a",
+        "p01b"
+      ],
+      "targets": {
+        "p01a": "Edit_Deskmate",
+        "p01b": "Edit_Deskmate"
+      },
+      "source": 34,
+      "image": "media/653dc78075871fd99dcffe5056708ee093f16b8502228194af34ec096565cc45.jpg",
+      "model": "media/96a24465b19748b31c998ff6a91a3ab8fcbd3586e110601e361cce041abbccc7.glb",
+      "variants": [
+        {
+          "title": "三视图",
+          "image": "media/1623267fa92f3437bd3e577099a37bd355aea3fe403ae678e3179659fd74683e.jpg"
+        }
+      ],
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        138,
+        92,
+        661,
+        656,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "reindeer": {
+      "kind": "person",
+      "title": "驯鹿",
+      "group": "云上工坊",
+      "note": "浅色口鼻、红色鼻带、分杈鹿角和黄铜铃。站在雪橇前方。",
+      "refs": [
+        "p05a"
+      ],
+      "targets": {
+        "p05a": "Edit_Reindeer"
+      },
+      "source": 35,
+      "image": "media/7c5dd0908b944402fda33d41811459718127d1d7a876fbefae3e2b4da700f428.jpg",
+      "model": "media/1ee0a4bde0d2696ca23437f130de2bbc39f24a414c92543763f5516e50bf8781.glb",
+      "variants": [
+        {
+          "title": "三视图",
+          "image": "media/0df204efaab5f7a258f7b4f2150351da2ffc1a32398606edfe31f3fecdc2eafd.jpg"
+        }
+      ],
+      "sample": "ref-snowart05a",
+      "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "frame": [
+        0,
+        399,
+        292,
+        564,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "courier": {
+      "kind": "person",
+      "title": "云上送礼人",
+      "group": "云上工坊",
+      "note": "白色卷发从帽檐延伸到后颈。一个坐在橇上，一个在旁边递包裹。",
+      "refs": [
+        "p05a"
+      ],
+      "targets": {
+        "p05a": "Edit_Courier"
+      },
+      "source": 36,
+      "image": "media/6cda08f1ae4d7da76e5ec71878dd05bab13e4943e91dfb58efff0e74e243ae42.jpg",
+      "model": "media/8bda48227011b0fdb5e8d416aa7f5ead9ddf78a3b4403a6adb4eaa15348cc23d.glb",
+      "variants": [
+        {
+          "title": "三视图",
+          "image": "media/5d4906b66b1e03aec0bc637409333c159abcb9fec9f93ab652b2266ea6e9b0a1.jpg"
+        }
+      ],
+      "sample": "ref-snowart05a",
+      "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "frame": [
+        399,
+        502,
+        308,
+        399,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "cyclist": {
+      "kind": "person",
+      "title": "夜骑人",
+      "group": "街区",
+      "note": "蓝帽、黄围脖，骑着亮灯的自行车。连车带人低于单元门。",
+      "refs": [
+        "p06a"
+      ],
+      "targets": {
+        "p06a": "Edit_Cyclist"
+      },
+      "source": 37,
+      "image": "media/83ea8a2493cbb6c6c66b484ce71eebd9d4cf328e36d8461944958089023e5728.jpg",
+      "model": "media/be2ea50d19a9e702085ea02fafcaafc8aeeee4dfeaf839bcd61b4d794916a2a6.glb",
+      "variants": [
+        {
+          "title": "三视图",
+          "image": "media/9f6a991a66985fcfa1a79480d77f98ea7856bc115e5022746c6e4a9e9c0f8d2e.jpg"
+        }
+      ],
+      "sample": "ref-snowart06a",
+      "art": "media/d5fd6e43da5ea024b8a211fb8fa26f1c6a651d963accbf2f81de35ba26f6fd48.png",
+      "frame": [
+        891,
+        696,
+        322,
+        256,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-desk": {
+      "kind": "prop",
+      "title": "木课桌",
+      "group": "教室",
+      "refs": [
+        "p01a"
+      ],
+      "node": "Edit_Desk",
+      "source": 40,
+      "image": "media/c75c7b13eb688cf5420e28a304302e35468f41047d5b23953f78348d5f85bb0b.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        0,
+        686,
+        676,
+        338,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-chair": {
+      "kind": "prop",
+      "title": "木靠背椅",
+      "group": "教室",
+      "refs": [
+        "p01a"
+      ],
+      "node": "Edit_Chair",
+      "source": 40,
+      "image": "media/dedd0e565049ae739d3dd4e3ff6798696b8906223075ce77eb0e7a6538703238.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        0,
+        379,
+        353,
+        348,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-blackboard": {
+      "kind": "prop",
+      "title": "黑板与粉笔",
+      "group": "教室",
+      "refs": [
+        "p01a"
+      ],
+      "node": "Edit_Blackboard",
+      "source": 40,
+      "image": "media/09ea787a3e02f8774d28a9521b6b487744d227bfb2d6d98a449a8b5dbd7cd776.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        0,
+        0,
+        814,
+        461,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-pencilcase": {
+      "kind": "prop",
+      "title": "蓝布拉链笔袋",
+      "group": "教室",
+      "refs": [
+        "p01a"
+      ],
+      "node": "Edit_PencilCase",
+      "source": 40,
+      "image": "media/0d27a9226f13fb2ad447d416605998d1a3375a941c78d5f3ef2e990cd27bb702.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        0,
+        625,
+        369,
+        256,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-crayons": {
+      "kind": "prop",
+      "title": "红铁盒蜡笔",
+      "group": "教室",
+      "refs": [
+        "p01a"
+      ],
+      "node": "Edit_Crayons",
+      "source": 40,
+      "image": "media/5c5c9044b9d8cc38046c1a2336592979a92609a4039f642709c85a034d49efe2.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        1198,
+        635,
+        338,
+        266,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-exercise": {
+      "kind": "prop",
+      "title": "画着歪树的纸",
+      "group": "教室",
+      "refs": [
+        "p01a"
+      ],
+      "node": "Edit_Exercise",
+      "source": 40,
+      "image": "media/9939f41178d069a5c5888ccdd64d04936bc35a3318d52cc72a1d2d47cf876ceb.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        737,
+        625,
+        615,
+        379,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-scarf": {
+      "kind": "prop",
+      "title": "红围巾",
+      "group": "教室",
+      "refs": [
+        "p01a",
+        "p01b",
+        "p03c",
+        "p03c-write"
+      ],
+      "node": "Edit_Scarf",
+      "source": 40,
+      "image": "media/b995fbbf86bfc2ea60608ea4ccdfa48723eb971b04c57f84c558fdd5c10c7bb8.jpg",
+      "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+      "sample": "ref-snowart01a",
+      "art": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "frame": [
+        753,
+        399,
+        645,
+        256,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-repairshop": {
+      "kind": "prop",
+      "title": "修车铺",
+      "group": "放学路上",
+      "refs": [
+        "p01b",
+        "p06a"
+      ],
+      "node": "Edit_RepairShop",
+      "source": 41,
+      "image": "media/a41ea9e49e9dc85ba6da48585bb7ad47e0795e179a0ea7a94684066fc246a38f.jpg",
+      "model": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+      "sample": "ref-snowart01b",
+      "art": "media/8398ae944538825036750eeb86d665f1c490d97bde12128e76f9f014014808a6.png",
+      "frame": [
+        92,
+        461,
+        400,
+        389,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-treeline": {
+      "kind": "prop",
+      "title": "街边树冠",
+      "group": "放学路上",
+      "refs": [
+        "p01b",
+        "p03c",
+        "p03c-write",
+        "p06a"
+      ],
+      "node": "Edit_TreeLine",
+      "source": 41,
+      "image": "media/567e1b9a1158de6bfe1bad3bfa7a4aa04503ff19ca6cb649b8a31837ba95443c.jpg",
+      "model": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+      "sample": "ref-snowart01b",
+      "art": "media/8398ae944538825036750eeb86d665f1c490d97bde12128e76f9f014014808a6.png",
+      "frame": [
+        0,
+        0,
+        445,
+        502,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-satchel": {
+      "kind": "prop",
+      "title": "斜挎书包",
+      "group": "放学路上",
+      "refs": [
+        "p01b",
+        "p03c",
+        "p03c-write"
+      ],
+      "node": "Edit_Satchel",
+      "source": 41,
+      "image": "media/87b398d3fcf94dd039648dc151f835bd05ef10a82ce5790faf355da962f3cf45.jpg",
+      "model": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+      "sample": "ref-snowart01b",
+      "art": "media/8398ae944538825036750eeb86d665f1c490d97bde12128e76f9f014014808a6.png",
+      "frame": [
+        952,
+        696,
+        246,
+        215,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-roadster": {
+      "kind": "prop",
+      "title": "带灯的自行车",
+      "group": "放学路上",
+      "refs": [
+        "p06a"
+      ],
+      "node": "Edit_Roadster",
+      "source": 57,
+      "image": "media/6b4c3f7e1a6f519a4395d19d14ad9536b36c0a1d6f9ae2c6a9a3105eafb6c5a8.jpg",
+      "model": "media/547b5482468cd18071900180b497d0b8bea8983cb2e98222d2ed70b63b015439.glb",
+      "sample": "ref-snowart06a",
+      "art": "media/d5fd6e43da5ea024b8a211fb8fa26f1c6a651d963accbf2f81de35ba26f6fd48.png",
+      "frame": [
+        860,
+        696,
+        369,
+        256,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-bluepen": {
+      "kind": "prop",
+      "title": "蓝圆珠笔",
+      "group": "放学路上",
+      "refs": [
+        "p03c-write"
+      ],
+      "node": "Edit_BluePen",
+      "source": 47,
+      "image": "media/ad64efd39bd9d4e32dfd6b008de08b97eca839a66e0777ee5c3357cb52a37bfd.jpg",
+      "model": "media/86c9862259df3130bdc9261ba6abca75f7df96cfced13776d3d9dcc19d1a3908.glb",
+      "art": "media/e69587d75f8b9c5fe0034121edcc3d4857c688861d625d1850926fca4bf10800.png",
+      "frame": [
+        200,
+        399,
+        614,
+        338,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-cutout": {
+      "kind": "prop",
+      "title": "六支松针纸雪花",
+      "group": "童年的家",
+      "refs": [
+        "p01c",
+        "p01b",
+        "p06a"
+      ],
+      "node": "Edit_Cutout",
+      "source": 42,
+      "image": "media/fc1c9cb90eeed0c4f67f7b800c38ee030cae52d49c0062b2ad7585837750978b.jpg",
+      "model": "media/236b142a4c022306d5bfec71734ed043fdb7f940e5c69cd745e3a11c70e108b7.glb",
+      "sample": "ref-snowart01c",
+      "art": "media/cab4e7332dc6c9591d5a4989fd646148e2afb5547c53c101eb0de004b5476f2e.png",
+      "frame": [
+        538,
+        553,
+        245,
+        225,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-onions": {
+      "kind": "prop",
+      "title": "葱与长盘",
+      "group": "童年的家",
+      "refs": [
+        "p01c",
+        "p03a",
+        "p06c1"
+      ],
+      "node": "Edit_Onions",
+      "source": 42,
+      "image": "media/1137e4ea3687476c79b0893d6ebc5b8ed7114e17bc343cd0f1ea30f7fac17f2a.jpg",
+      "model": "media/236b142a4c022306d5bfec71734ed043fdb7f940e5c69cd745e3a11c70e108b7.glb",
+      "sample": "ref-snowart01c",
+      "art": "media/cab4e7332dc6c9591d5a4989fd646148e2afb5547c53c101eb0de004b5476f2e.png",
+      "frame": [
+        922,
+        748,
+        553,
+        276,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-floralquilt": {
+      "kind": "prop",
+      "title": "窗外的红花被",
+      "group": "童年的家",
+      "refs": [
+        "p02a",
+        "p01b",
+        "p01c",
+        "p03a",
+        "p06a"
+      ],
+      "node": "Edit_FloralQuilt",
+      "source": 43,
+      "image": "media/e0c38f1459ef3e95f37f52f8dee96aa404c5b4ccd26cdf6dbbc1b1b15970da12.jpg",
+      "model": "media/0ee9e5558ea7cd726c0f621ad9d9ad0c0b897a05ded37c6187bbe98ea840a562.glb",
+      "sample": "ref-snowart02a",
+      "art": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png",
+      "frame": [
+        0,
+        82,
+        829,
+        543,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-sink": {
+      "kind": "prop",
+      "title": "厨房水槽",
+      "group": "童年的家",
+      "refs": [
+        "p02a",
+        "p01c",
+        "p03b",
+        "p06b1",
+        "p06b2",
+        "p06b3"
+      ],
+      "node": "Edit_Sink",
+      "source": 43,
+      "image": "media/b4e9a1535b1c9b3626f9e69f65def46625945475769999a65b7af0aaf8f6010f.jpg",
+      "model": "media/0ee9e5558ea7cd726c0f621ad9d9ad0c0b897a05ded37c6187bbe98ea840a562.glb",
+      "sample": "ref-snowart02a",
+      "art": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png",
+      "frame": [
+        1152,
+        10,
+        384,
+        635,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-wish": {
+      "kind": "prop",
+      "title": "未写完的愿望信",
+      "group": "童年的家",
+      "refs": [
+        "p02a"
+      ],
+      "node": "Edit_Wish",
+      "source": 43,
+      "image": "media/6c6c032fa5664c772aadd24f9b2326a460439c91d92bfdfcf93e54a1ad3a9b2a.jpg",
+      "model": "media/0ee9e5558ea7cd726c0f621ad9d9ad0c0b897a05ded37c6187bbe98ea840a562.glb",
+      "sample": "ref-snowart02a",
+      "art": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png",
+      "frame": [
+        568,
+        717,
+        738,
+        246,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-patchwork": {
+      "kind": "prop",
+      "title": "拼布被",
+      "group": "童年的家",
+      "refs": [
+        "p02b"
+      ],
+      "node": "Edit_Patchwork",
+      "source": 44,
+      "image": "media/b477bca2e345d684233d40198967b11d0fa0f2f01806c1e409b09e948b7fb1c9.jpg",
+      "model": "media/007dbfcb28be9dbc569c968f1ef9e1daf72d246a847bcf50d103ac3f7ba5b6be.glb",
+      "sample": "ref-snowart02b",
+      "art": "media/3d361502ac90f894ead25657187719adebc78082050392f6e8b2befb7b6a5890.png",
+      "frame": [
+        630,
+        676,
+        906,
+        348,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-lamp": {
+      "kind": "prop",
+      "title": "床头灯",
+      "group": "童年的家",
+      "refs": [
+        "p02b"
+      ],
+      "node": "Edit_Lamp",
+      "source": 44,
+      "image": "media/5be860d8fa9d972897039316532af1e1d34504baf58931faa6cddc94c4c6cf4e.jpg",
+      "model": "media/007dbfcb28be9dbc569c968f1ef9e1daf72d246a847bcf50d103ac3f7ba5b6be.glb",
+      "sample": "ref-snowart02b",
+      "art": "media/3d361502ac90f894ead25657187719adebc78082050392f6e8b2befb7b6a5890.png",
+      "frame": [
+        0,
+        389,
+        399,
+        430,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-sockwish": {
+      "kind": "prop",
+      "title": "脚上的红袜",
+      "group": "童年的家",
+      "refs": [
+        "p02b"
+      ],
+      "node": "Edit_SockWish",
+      "source": 44,
+      "image": "media/d29413f3abf9d9d271f29df3cf37adf8a0173fe58ea27f088a0de5eff87e7b90.jpg",
+      "model": "media/007dbfcb28be9dbc569c968f1ef9e1daf72d246a847bcf50d103ac3f7ba5b6be.glb",
+      "sample": "ref-snowart02b",
+      "art": "media/3d361502ac90f894ead25657187719adebc78082050392f6e8b2befb7b6a5890.png",
+      "frame": [
+        768,
+        389,
+        292,
+        328,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-flurry": {
+      "kind": "prop",
+      "title": "一窗小雪",
+      "group": "童年的家",
+      "refs": [
+        "p03a",
+        "p06c1",
+        "p07c",
+        "p07d"
+      ],
+      "node": "Edit_Flurry",
+      "source": 45,
+      "image": "media/9b60c8228714b4c7e770bb606e4a88e8a9f0dfaaaf5775c4507f8d78d5dac639.jpg",
+      "model": "media/7ef2555a0a4c39aec9aba10b3cdb5076bfa04599d146f53bc9a697720ef3f347.glb",
+      "sample": "ref-snowart03a",
+      "art": "media/e0bb75fcf97aedc6dc44dc006671fa2310dde7cb05b1f46eed146d9734afddb3.png",
+      "frame": [
+        538,
+        92,
+        460,
+        522,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-mist": {
+      "kind": "prop",
+      "title": "起雾的玻璃与指印",
+      "group": "童年的家",
+      "refs": [
+        "p06b1",
+        "p06b2"
+      ],
+      "node": "Edit_Mist",
+      "source": 58,
+      "image": "media/324583b346a1436fb799646af95c4cb23f4aba7723c48d6385341a410a467195.jpg",
+      "model": "media/35c5f0a616e6b8f62ca086ae49a689a90937b55f9c67dee46c1c7315653be493.glb",
+      "sample": "ref-snowart06b1",
+      "art": "media/ea8a6bb67f95315b22c43fe131136a8977c2f5de2622841e3c00f0f6f2ac457b.png",
+      "frame": [
+        430,
+        143,
+        722,
+        482,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-lodge": {
+      "kind": "prop",
+      "title": "亮灯的小木屋",
+      "group": "云上工坊",
+      "refs": [
+        "p05a"
+      ],
+      "node": "Edit_Lodge",
+      "source": 51,
+      "image": "media/f3daa2e1e043118c864f76f7d95d8dbe300f5a4986716f409045bd0ff3706f8b.jpg",
+      "model": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+      "sample": "ref-snowart05a",
+      "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "frame": [
+        922,
+        154,
+        614,
+        686,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-bell": {
+      "kind": "prop",
+      "title": "门廊小铃",
+      "group": "云上工坊",
+      "refs": [
+        "p05a"
+      ],
+      "node": "Edit_Bell",
+      "source": 51,
+      "image": "media/6690cb63be0318c23c47680b54778a3a1664423cb780444f13b3f327ec38cc29.jpg",
+      "model": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+      "sample": "ref-snowart05a",
+      "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "frame": [
+        1152,
+        379,
+        307,
+        328,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-sleigh": {
+      "kind": "prop",
+      "title": "金边雪橇",
+      "group": "云上工坊",
+      "refs": [
+        "p05a"
+      ],
+      "node": "Edit_Sleigh",
+      "source": 51,
+      "image": "media/65c28885a4e794cfd14f90c203bc4b64cb4eb58a4f63deb5547bb2ec8d84078a.jpg",
+      "model": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+      "sample": "ref-snowart05a",
+      "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "frame": [
+        154,
+        543,
+        506,
+        389,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-parcel": {
+      "kind": "prop",
+      "title": "扎丝带的包裹",
+      "group": "云上工坊",
+      "refs": [
+        "p05a"
+      ],
+      "node": "Edit_Parcel",
+      "source": 51,
+      "image": "media/4eb6eebd33b762a76b2e36dbe833573ea05eb88c4a054148dc6e54d9742da7b8.jpg",
+      "model": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+      "sample": "ref-snowart05a",
+      "art": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "frame": [
+        568,
+        594,
+        277,
+        287,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-wagon": {
+      "kind": "prop",
+      "title": "装红手套的车厢",
+      "group": "云上工坊",
+      "refs": [
+        "p05b1",
+        "p05b2",
+        "p05b3"
+      ],
+      "node": "Edit_Wagon",
+      "source": 52,
+      "image": "media/15a1a8c8ee97ba72698fa5e321e79fa61d5a5a6380897d28d62300d7a8c83468.jpg",
+      "model": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+      "sample": "ref-snowart05b1",
+      "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png",
+      "frame": [
+        983,
+        328,
+        353,
+        327,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-track": {
+      "kind": "prop",
+      "title": "桌边双轨",
+      "group": "云上工坊",
+      "refs": [
+        "p05b1"
+      ],
+      "node": "Edit_Track",
+      "source": 52,
+      "image": "media/fb9c4a36bc6153fac1add122e7224fa20a34226074125524adbebd31e919578a.jpg",
+      "model": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+      "sample": "ref-snowart05b1",
+      "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png",
+      "frame": [
+        783,
+        481,
+        738,
+        185,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-clip": {
+      "kind": "prop",
+      "title": "夹信的铜夹",
+      "group": "云上工坊",
+      "refs": [
+        "p05b1",
+        "p05b2"
+      ],
+      "node": "Edit_Clip",
+      "source": 52,
+      "image": "media/780ad12cd545fd28732fcb823f607065e3c1c4e9da31b0f6265964b9c89003c1.jpg",
+      "model": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+      "sample": "ref-snowart05b1",
+      "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png",
+      "frame": [
+        952,
+        614,
+        323,
+        226,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-curledwish": {
+      "kind": "prop",
+      "title": "卷边薄纸",
+      "group": "云上工坊",
+      "refs": [
+        "p05b1",
+        "p05b2"
+      ],
+      "node": "Edit_CurledWish",
+      "source": 52,
+      "image": "media/f6770bdcef0214e561371f8f23d5f142288853fdf4a547e226adc37d228b5b51.jpg",
+      "model": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+      "sample": "ref-snowart05b1",
+      "art": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png",
+      "frame": [
+        307,
+        502,
+        814,
+        481,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-steeldoor": {
+      "kind": "prop",
+      "title": "入户钢门",
+      "group": "二十年后的家",
+      "refs": [
+        "p04a",
+        "p04b",
+        "p04c",
+        "p07c"
+      ],
+      "node": "Edit_SteelDoor",
+      "source": 48,
+      "image": "media/6a7eb80703c22699c54cfc008d20e38026550f2e2689f15cc4e9126b3ec90745.jpg",
+      "model": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+      "sample": "ref-snowart04a",
+      "art": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png",
+      "frame": [
+        0,
+        0,
+        584,
+        860,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-sofa": {
+      "kind": "prop",
+      "title": "灰布沙发",
+      "group": "二十年后的家",
+      "refs": [
+        "p04a",
+        "p04b",
+        "p04c",
+        "p07a",
+        "p07b",
+        "p07c",
+        "p07d"
+      ],
+      "node": "Edit_Sofa",
+      "source": 48,
+      "image": "media/f5cc79f639078704ce7053cdbed913a5a010372a72a11b8dfc06456f335315b6.jpg",
+      "model": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+      "sample": "ref-snowart04a",
+      "art": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png",
+      "frame": [
+        461,
+        215,
+        476,
+        430,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-globelamp": {
+      "kind": "prop",
+      "title": "圆球落地灯",
+      "group": "二十年后的家",
+      "refs": [
+        "p04a",
+        "p04b",
+        "p04c",
+        "p07a",
+        "p07b",
+        "p07c",
+        "p07d"
+      ],
+      "node": "Edit_GlobeLamp",
+      "source": 48,
+      "image": "media/72892910f4974e507d4a1cb571cfff47f690d0bf7f25c1b38682b9a2bee0b80a.jpg",
+      "model": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+      "sample": "ref-snowart04a",
+      "art": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png",
+      "frame": [
+        768,
+        20,
+        292,
+        472,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-invitation": {
+      "kind": "prop",
+      "title": "红火漆招聘信封",
+      "group": "二十年后的家",
+      "refs": [
+        "p04a"
+      ],
+      "node": "Edit_Invitation",
+      "source": 48,
+      "image": "media/fe79e4bfc407f8f1166bd1599d034ef0a6fd2d83bdeace6002f82c94408b9d08.jpg",
+      "model": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+      "sample": "ref-snowart04a",
+      "art": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png",
+      "frame": [
+        169,
+        676,
+        614,
+        276,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-contract": {
+      "kind": "prop",
+      "title": "两折招聘信",
+      "group": "二十年后的家",
+      "refs": [
+        "p04b"
+      ],
+      "node": "Edit_Contract",
+      "source": 49,
+      "image": "media/16ad37e5027bab70bb93086b499afcdf67a92c48a32af2db92896b828587de6a.jpg",
+      "model": "media/4f5992af18ebca6f2780aac016ca87e0d678291d52ce7c08b20aad9359c1461c.glb",
+      "sample": "ref-snowart04b",
+      "art": "media/4b7c85e0dddbeebae991db0d131b58986ac5bfaeba7ab396cd2db34fe8456c9c.png",
+      "frame": [
+        430,
+        51,
+        768,
+        594,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-seal": {
+      "kind": "prop",
+      "title": "确认印",
+      "group": "二十年后的家",
+      "refs": [
+        "p04b",
+        "p04c"
+      ],
+      "node": "Edit_Seal",
+      "source": 49,
+      "image": "media/aa7dbf4ae981071859edca12514f8a31e988b9e997c331d5fadcfce3678a62ff.jpg",
+      "model": "media/4f5992af18ebca6f2780aac016ca87e0d678291d52ce7c08b20aad9359c1461c.glb",
+      "sample": "ref-snowart04b",
+      "art": "media/4b7c85e0dddbeebae991db0d131b58986ac5bfaeba7ab396cd2db34fe8456c9c.png",
+      "frame": [
+        568,
+        686,
+        384,
+        246,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-goldenpath": {
+      "kind": "prop",
+      "title": "通往云层的金光",
+      "group": "二十年后的家",
+      "refs": [
+        "p04c"
+      ],
+      "node": "Edit_GoldenPath",
+      "source": 50,
+      "image": "media/31d51d46828c5c150c5f53b053459e6596c433680901f5d82f6c303baa1af6d9.jpg",
+      "model": "media/4e89aa35ec7e875f108ae5fbd6a97b074f4e541cff1ebc5429f21bd172bf6739.glb",
+      "sample": "ref-snowart04c",
+      "art": "media/edae98fdfa50882ef77685baec8e3da69d9c5040f3a9734b46726a40edad4e55.png",
+      "frame": [
+        492,
+        0,
+        829,
+        860,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-openmail": {
+      "kind": "prop",
+      "title": "拆开的厚信封",
+      "group": "二十年后的家",
+      "refs": [
+        "p07a",
+        "p04b",
+        "p04c"
+      ],
+      "node": "Edit_OpenMail",
+      "source": 62,
+      "image": "media/066cabca0ca70848520eb42bb4fe3ae2f3800b189967622e632c0d526ae0d7cf.jpg",
+      "model": "media/bca8ba5432a4c3b8f7f8d04ec1803919355779dd8937bfeb5a34ddf84c579206.glb",
+      "sample": "ref-snowart07a",
+      "art": "media/d31ad7156bf92bebdda333d53d728e416e5a53dbeac1bcaa431be54a223d461c.png",
+      "frame": [
+        92,
+        410,
+        952,
+        542,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-postmark": {
+      "kind": "prop",
+      "title": "倒贴的鹿邮票与邮戳",
+      "group": "二十年后的家",
+      "refs": [
+        "p07a"
+      ],
+      "node": "Edit_Postmark",
+      "source": 62,
+      "image": "media/37751273e29d4ed0ae8ef0e9c90f6f070fe83be91935c8cb1091d5aec3badd7f.jpg",
+      "model": "media/bca8ba5432a4c3b8f7f8d04ec1803919355779dd8937bfeb5a34ddf84c579206.glb",
+      "sample": "ref-snowart07a",
+      "art": "media/d31ad7156bf92bebdda333d53d728e416e5a53dbeac1bcaa431be54a223d461c.png",
+      "frame": [
+        676,
+        195,
+        353,
+        276,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    },
+    "prop-card": {
+      "kind": "prop",
+      "title": "最喜欢的东西 · 贺卡",
+      "group": "二十年后的家",
+      "refs": [
+        "p07b",
+        "p07a",
+        "p07c"
+      ],
+      "node": "Edit_Card",
+      "source": 63,
+      "image": "media/8bc0813f0fa02a447310fcaf3740bf9c642dc08c45baee54595b3327e8ab7bd5.jpg",
+      "model": "media/6f204ca1f6708f34ead05b7e9556eba74dcec323db3e83fd0795256f1cf5cfce.glb",
+      "sample": "ref-snowart07b",
+      "art": "media/d57a2e99d9b7cc950698f935e3864b061622a2f7732255f7263a1ad91916f83b.png",
+      "frame": [
+        384,
+        31,
+        753,
+        860,
+        1536,
+        1024
+      ],
+      "spreadAsset": true
+    }
+  },
+  "links": {
+    "child": {
+      "p01a": "Edit_Child",
+      "p01b": "Edit_Child",
+      "p01c": "Edit_Child",
+      "p02a": "Edit_Child",
+      "p02b": "Edit_Child",
+      "p03a": "Edit_Child",
+      "p03b": "Edit_Child",
+      "p03c": "Edit_Child",
+      "p03c-write": "Edit_Child",
+      "p06b2": "Edit_Child",
+      "p06b3": "Edit_Child",
+      "p06c1": "Edit_Child"
+    },
+    "adult": {
+      "p04a": "Edit_Adult",
+      "p07d": "Edit_Adult",
+      "p04b": [
+        "Edit_Hand",
+        "Edit_Hand.001"
+      ],
+      "p04c": [
+        "Edit_Hand"
+      ],
+      "p05b3": [
+        "Edit_Hand",
+        "Edit_Hand.001"
+      ],
+      "p05b4": "Edit_Visitor"
+    },
+    "santa": {
+      "p06c1": "Edit_Visitor",
+      "p05b5": "Edit_Visitor"
+    },
+    "mother": {
+      "p01c": "Edit_Mother",
+      "p02b": "Edit_Mother",
+      "p03c": "Edit_Mother",
+      "p03c-write": "Edit_Mother"
+    },
+    "prop-book": {
+      "p02b": "Edit_Book",
+      "p04a": "Edit_Book",
+      "p04b": "Edit_Book",
+      "p04c": "Edit_Book",
+      "p05b1": "Edit_Book",
+      "p07a": "Edit_Book",
+      "p07b": "Edit_Book",
+      "p07c": "Edit_Book",
+      "p07d": "Edit_Book"
+    },
+    "prop-cup": {
+      "p01c": "Edit_Cup",
+      "p02a": "Edit_Cup",
+      "p02b": "Edit_Cup",
+      "p03a": "Edit_Cup",
+      "p03b": "Edit_Cup",
+      "p05b1": "Edit_Cup",
+      "p06b1": "Edit_Cup",
+      "p06b2": "Edit_Cup",
+      "p06b3": "Edit_Cup",
+      "p06c1": "Edit_Cup"
+    },
+    "prop-stocking": {
+      "p01c": "Edit_Stocking",
+      "p02a": "Edit_Stocking",
+      "p02b": "Edit_Stocking",
+      "p03a": "Edit_Stocking",
+      "p03b": "Edit_Stocking",
+      "p06a": "Edit_Stocking",
+      "p06b1": "Edit_Stocking",
+      "p06b3": "Edit_Stocking"
+    },
+    "prop-ladder": {
+      "p01b": "Edit_Ladder",
+      "p06a": "Edit_Ladder"
+    },
+    "prop-light": {
+      "p01b": "Edit_Light",
+      "p03c": "Edit_Light",
+      "p03c-write": "Edit_Light",
+      "p06a": "Edit_Light"
+    },
+    "prop-cat": {
+      "p01b": "Edit_Cat",
+      "p06a": "Edit_Cat"
+    },
+    "prop-mailbox": {
+      "p01b": "Edit_Mailbox",
+      "p06a": "Edit_Mailbox"
+    },
+    "prop-plant": {
+      "p01b": "Edit_Plant",
+      "p03c": "Edit_Plant",
+      "p03c-write": "Edit_Plant",
+      "p06a": "Edit_Plant"
+    },
+    "prop-bike": {
+      "p01b": "Edit_Bike",
+      "p03c": "Edit_Bike",
+      "p03c-write": "Edit_Bike",
+      "p06a": "Edit_Bike"
+    },
+    "prop-house": {
+      "p01b": "Edit_House",
+      "p03c": "Edit_House",
+      "p03c-write": "Edit_House",
+      "p06a": "Edit_House"
+    },
+    "prop-pen": {
+      "p01a": "Edit_Pen",
+      "p02a": "Edit_Pen"
+    },
+    "prop-letter": {
+      "p03c": "Edit_Letter",
+      "p03c-write": "Edit_Letter",
+      "p07d": "Edit_Letter"
+    },
+    "prop-frame": {
+      "p01c": "Edit_Frame",
+      "p02a": "Edit_Frame",
+      "p02b": "Edit_Frame",
+      "p03a": "Edit_Frame",
+      "p03b": "Edit_Frame",
+      "p06b1": "Edit_Frame",
+      "p06b2": "Edit_Frame",
+      "p06b3": "Edit_Frame",
+      "p06c1": "Edit_Frame"
+    },
+    "prop-eraser": {
+      "p02a": "Edit_Eraser",
+      "p06b1": "Edit_Eraser",
+      "p06b2": "Edit_Eraser",
+      "p06b3": "Edit_Eraser"
+    },
+    "prop-carton": {
+      "p04a": "Edit_Carton",
+      "p04b": "Edit_Carton",
+      "p04c": "Edit_Carton",
+      "p07a": "Edit_Carton",
+      "p07b": "Edit_Carton",
+      "p07c": "Edit_Carton",
+      "p07d": "Edit_Carton"
+    },
+    "prop-meal": {
+      "p04a": "Edit_Meal",
+      "p04b": "Edit_Meal",
+      "p04c": "Edit_Meal",
+      "p07a": "Edit_Meal",
+      "p07b": "Edit_Meal",
+      "p07c": "Edit_Meal",
+      "p07d": "Edit_Meal"
+    },
+    "prop-key": {
+      "p04a": "Edit_Key",
+      "p04b": "Edit_Key",
+      "p04c": "Edit_Key",
+      "p07a": "Edit_Key",
+      "p07b": "Edit_Key",
+      "p07c": "Edit_Key",
+      "p07d": "Edit_Key"
+    },
+    "prop-cloud": {
+      "p04c": "Edit_Cloud",
+      "p05b2": "Edit_Cloud"
+    },
+    "prop-letters": {
+      "p05b1": "Edit_Letters",
+      "p05b2": "Edit_Letters",
+      "p05b3": "Edit_Letters"
+    },
+    "prop-train": {
+      "p05b1": "Edit_Train",
+      "p05b2": "Edit_Train",
+      "p05b3": "Edit_Train"
+    },
+    "prop-fire": {
+      "p05b2": "Edit_Fire"
+    },
+    "prop-plate": {
+      "p05b2": "Edit_Plate"
+    },
+    "prop-wind": {
+      "p05b2": "Edit_Wind"
+    },
+    "prop-paper": {
+      "p05b2": "Edit_Paper"
+    },
+    "prop-snow": {
+      "p03b": "Edit_Snow",
+      "p05b3": "Edit_Snow",
+      "p06c1": "Edit_Snow"
+    },
+    "prop-stool": {
+      "p06b2": "Edit_Stool"
+    },
+    "prop-glove": {
+      "p03b": "Edit_Glove",
+      "p05b1": "Edit_Glove",
+      "p05b2": "Edit_Glove",
+      "p05b3": "Edit_Glove",
+      "p06b1": "Edit_Glove"
+    },
+    "prop-mirror": {
+      "p05b4": "Edit_Mirror",
+      "p05b5": "Edit_Mirror"
+    },
+    "prop-rack_hat": {
+      "p05b4": "Edit_Rack_hat"
+    },
+    "prop-rack_wig": {
+      "p05b4": "Edit_Rack_wig"
+    },
+    "prop-rack_beard": {
+      "p05b4": "Edit_Rack_beard"
+    },
+    "prop-rack_glasses": {
+      "p05b4": "Edit_Rack_glasses"
+    },
+    "prop-rack_gloves": {
+      "p05b4": "Edit_Rack_gloves"
+    },
+    "prop-rack_coat": {
+      "p05b4": "Edit_Rack_coat"
+    },
+    "prop-rack_pants": {
+      "p05b4": "Edit_Rack_pants"
+    },
+    "prop-rack_boots": {
+      "p05b4": "Edit_Rack_boots"
+    }
+  }
+}

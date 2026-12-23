@@ -33,3 +33,10 @@ stories/*/audio/voice/*/*.zip
 /local.properties
 .vibelab/
 /.idea/
+studio/web/window-snow/player.js
+
+# Rebuild local macOS rehearsal voices with pipeline/prepare_local_voices.py
+/stories/window-snow/voice/*.wav
+/stories/window-snow/snow-reader/voice/*.wav
+/stories/window-snow/workshop/assets/v[0-5].wav
+/stories/paper-boat/reader/narration/*.m4a

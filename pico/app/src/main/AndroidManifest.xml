@@ -5,7 +5,7 @@
     <uses-permission android:name="com.picovr.permission.HAND_TRACKING" />
 
     <application
-        android:name=".platform.SpatialApplication"
+        android:name="${readerApp}"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_spatial_launcher"
@@ -41,7 +41,7 @@
              -->
             <meta-data
                 android:name="pico.spatial.stage.style"
-                android:value="1" />
+                android:value="${readerStyle}" />
 
             <!-- The immersion of a Progressive Stage at launch, only works when stage style is Progressive, range [0, 100], default value is 50 -->
             <meta-data

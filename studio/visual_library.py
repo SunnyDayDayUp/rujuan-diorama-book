@@ -10,6 +10,8 @@ else:
 
 def read(root):
     path = root / 'visual-library.json'
+    if not path.exists() and root.name in ('sangetsuki-long','sangetsuki-demo') and (root/'book.json').exists():
+        path=root.parent/'visual-library.json'
     return json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
 
 def save(root, data, expected, digest):
@@ -51,10 +53,11 @@ def save(root, data, expected, digest):
         (root / tmp.name).replace(root/'visual-library.json')
         return current
 
-def catalog(root, ident):
+def catalog(root, ident, only=None):
     result=[]
     for path in sorted(root.glob('*/book.json'),reverse=True):
-        if not ident.fullmatch(path.parent.name):continue
+        if only is not None and path.parent.name!=only:continue
+        if not ident.fullmatch(path.parent.name) or path.parent.is_symlink():continue
         b=json.loads(path.read_text(encoding='utf8'))
         for index,p in enumerate(b['pages'],1):
             for kind in ('mini','pano') if p['panorama'].strip() else ('mini',):

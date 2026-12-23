@@ -4,6 +4,23 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class InteractionTest {
+    @Test fun samePageNamesAreIsolatedByEdition() {
+        val first = Edition("a", "甲")
+        val second = Edition("b", "乙")
+        for (file in listOf("book.json", "spine.glb", "cover.glb", "narration/opening.m4a")) {
+            assertEquals("books/a/$file", first.asset(file))
+            assertNotEquals(first.asset(file), second.asset(file))
+        }
+    }
+
+    @Test fun bookSpinesAndGrabTargetsAreCentredAndSeparated() {
+        for (size in 1..5) {
+            val positions = (0 until size).map { shelfX(it, size) }
+            assertEquals(0f, positions.sum(), .0001f)
+            assertTrue(positions.zipWithNext().all { (x, y) -> y - x > .095f })
+        }
+    }
+
     private fun stroke(open: Boolean = true, title: Boolean = false) =
         BookStroke(1L, 0L, open, title, 0f, 0f)
 

@@ -1,6 +1,23 @@
 # 入卷 · Diorama Book
 
-**PICO 空间立体绘本 · 第一册《山月记》**
+**PICO 空间立体绘本 · 多书制作工作台与阅读器**
+
+双击 [打开绘本工作台.command](打开绘本工作台.command)，从书库新建书稿或继续某本书的制作。工作台、测试包与正式包的书目可以不同。详见[新书制作与打包](工作流.md#创建下一本书)。
+
+书库右上角的[共享素材库](shared-assets/README.md)可选用材质、贴图和左右手模。进入书稿后点「素材库」，选中素材，再点「存入此书」即可保存独立副本。
+
+| 书稿 | 工作台 | 测试包 | 正式包 |
+| --- | --- | --- | --- |
+| [《一扇窗的雪》圣诞特别篇](stories/window-snow/README.md) | [人物、场景、道具](打开圣诞篇人物库.command) · [全书美术](stories/window-snow/全书美术.html) · [互动试读](打开一扇窗的雪.command) · 七跨页十三场，另含接雪和试装 | 不包含 | 不包含 |
+| 《山月记》十二页长版 | 可优化 | ✓ | ✓ |
+| [《纸舟》两页原创样书](stories/paper-boat/book.json) | 可制作 | ✓ | 默认不包含 |
+| 《山月记》结尾样章 | 可对照 | 不包含 | 不包含 |
+
+默认打包范围由 [library.json](library.json) 决定。圣诞篇有[独立的 PICO 试读包构建步骤](stories/window-snow/snow-reader/README.md#制作与重建)，使用 `-PsnowBook=true`，打开后默认静音，可切换排演配音。[逐镜对照页](stories/window-snow/snow-reader/review.html)可下载到本地打开。
+
+在书柜拿取一本书，点封面阅读。切换书籍时，点「合书」再点「回书柜」。每排最多五本，更多书籍通过「换一排」选择。
+
+## 第一册《山月记》
 
 > 再走一百步，有座小丘。到了丘上，回头看我一眼。
 
@@ -17,7 +34,7 @@
 
 阅读端使用 PICO Spatial SDK 6.3.4，面向支持该运行环境的 ARM64 设备，最低 Android API 35。安装包已内置书稿、模型、动画和朗读，安装后可离线阅读。
 
-1. 在书柜中央捏住《山月记》的书脊，向外拉，再松手。点封面书名进入第一幕。
+1. 在书柜捏住《山月记》的书脊，向外拉，再松手。点封面书名进入第一幕。
 2. 允许手部追踪后，向左挥手翻到下一页，向右挥手返回。也可点箭头。双手拉开或收拢能调整书本大小。
 3. 打开声音听分角色朗读，静音时看竖排字幕。第十一页听到「到了丘上，回头看我一眼」后，翻到末页。
 4. **进入山林后，请回头往山下看。** 虎在空地徘徊一圈，仰首两次，驻足后隐入芒草。32 秒后回到纸上的空山。末页没有旁白或对白，头部追踪不可用时保留微缩书页。
@@ -26,19 +43,30 @@
 
 ## 从源码构建
 
-仓库含可编辑的 Blender 工程和预先导出的 GLB，工作树约 3.4 GiB。普通构建直接读取随仓库提供的资源，无需重新建模或调用生成服务。
+仓库含可编辑的 Blender 工程和预先导出的 GLB，此分支工作树约 6.85 GiB。普通构建无需重新建模或调用生成服务。
 
 ```sh
-git clone --depth 1 https://github.com/SunnyDayDayUp/rujuan-diorama-book.git
+git clone --depth 1 --branch codex/multi-book https://github.com/SunnyDayDayUp/rujuan-diorama-book.git
 cd rujuan-diorama-book
 ```
+
+### 重建本地排演配音
+
+《纸舟》和《一扇窗的雪》的系统合成试音保留在本机。首次构建测试包或试读之前，在装有中文系统语音、Python 3.11 及以上版本和 NumPy 的 macOS 上运行下方命令。脚本使用本机的 `say` 和 `afconvert`，只补缺失的录音。仅构建《山月记》正式包可跳过此步。
+
+```sh
+python3 -B pipeline/prepare_local_voices.py
+```
+
+只准备默认测试包可加 `--book paper-boat`，只准备圣诞篇可加 `--book window-snow`。
 
 ### PICO 阅读端
 
 准备 JDK 21、Android SDK 35 和 Python 3，设置 `JAVA_HOME` 和 `ANDROID_HOME`。以下命令从仓库根目录执行。
 
 ```sh
-./gradlew :app:testDebugUnitTest assembleRelease
+./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+python3 pipeline/verify_reader.py pico/app/build/outputs/apk/debug/app-debug.apk
 python3 pipeline/verify_reader.py pico/app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
@@ -54,9 +82,13 @@ npm ci
 npm start
 ```
 
+书库中的每张书卡都有「人物库」「场景库」「道具库」。书内编辑记录保存在各自的 `stories/<书稿标识>/book-assets.json`。跨书复用的材质、纹理和手模在[共享素材库](shared-assets/README.md)。
+
 工作台使用 Electron 和 Three.js，支持编辑分页、切换美术稿、预览人物动作和在三维场景中添加批注。`npm start` 会先构建预览器。
 
-更新书页或全景模型后，先在根目录执行 `python3 pipeline/prepare_spatial.py`，提交更新后的 `pico/spatial/`。Gradle 直接使用预处理后的姿态和林地模型。
+工作台截图和界面回归默认在本地副本中[无窗口运行](studio/qa/README.md)。圣诞篇可在 `studio/` 目录执行 `npm run test:headless -- --all --gallery`，检查模型、拖动、试穿与分镜。这个命令不会启动 Electron。
+
+更新《山月记》长版的书页或全景模型后，先在根目录执行 `python3 pipeline/prepare_spatial.py`，提交更新后的 `pico/spatial/`。Gradle 直接使用预处理后的姿态和林地模型。
 
 ## 项目导航
 
