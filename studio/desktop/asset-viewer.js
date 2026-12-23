@@ -1,11 +1,16 @@
 import * as T from 'three'
 import {whisperMotion,focusPass,windowLight} from './whisper.js'
+import {feltIdle} from './felt-idle.mjs'
 import {cameraDesk} from './camera-desk.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
-import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js'
+import {TransformControls} from 'three/examples/jsm/controls/TransformControls.js'
+import {aimRay,cameraFov,deltaFor,dragChanges,dropPoint,exportModel,hitVisible,
+  neutral,parseAsset,pickPart,placements,readPose} from './scene-tools.mjs'
 import {dressMaterials} from '../web/window-snow/felt.js'
+import {watchFelt} from './needle-felt.mjs'
 import {applyStyles,findPart,transform,originalName} from '../web/model-styles.js'
+import {moveSkin} from './skin-edits.mjs'
+import {applySceneLinks,partNames,scenePeople} from './scene-links.mjs'
 
 const editable=/^(Edit_|Wear_|Base_|Hand_|Classmate$|Listening$|Harness$|Fitted short hair|Cropped curls|Cable jumper|Raglan|Little one$|Mother$|Mother hand|Snowmaker$|Checked pyjamas|Set in sleeve|Fold over collar|Waxed moustache|Pinched ear|Amber petals|Cranberry wool coat|Knitted neckband|Wool foundation|Soft fringe|Crown locks|Chignon|Flannel$|Patted rose|Lacquered bead|Hand rolled brow|Pinched nose|Boot|Foot|Raised mitten|Palm|Scarlet crown|Wool pompom)/
 const RAD=Math.PI/180
@@ -15,6 +20,7 @@ function dispose(model){
   const assets=new Set()
   model.traverse(o=>{
     if(o.geometry)assets.add(o.geometry)
+    if(o.skeleton)assets.add(o.skeleton)
     for(const m of [o.material].flat()){
       if(!m)continue
       assets.add(m)
@@ -49,16 +55,25 @@ export function mountAsset(host,url,entry,styles,onChange){
   const canvas=host.querySelector('canvas')
   const message=host.querySelector('.model-message')
   const parts=new Map(),materials=new Map(),origins=new Map()
+  const skins=[],offsets=new Map()
+  const single=entry.published&&entry.kind!=='scene'
+  const layout=entry.published&&entry.kind==='scene'
+  const people=layout&&entry.insertable?scenePeople(entry.insertable):null
+  let sceneMaterials=entry.sceneMaterials
+  const valuesByPart=new Map()
+  const gesture=dragChanges(onChange)
+  let handles,instances,mode='',moving=null,initializing=true,cancelDrag
+  const inherited=new WeakMap(),partKeys=new WeakMap()
   const controller=new AbortController()
   let focus,director,surface=host,locked=false,resize
   const draw=()=>{
-    if(obsolete)return
+    if(obsolete||initializing)return
     if(focus&&lens&&camera.position.distanceTo(controls.target)<23)focus.render(scene,camera,controls.target)
     else renderer.render(scene,camera)
   }
   const box=new T.Box3(), center=new V()
-  let distance=1,wristFrame=0,motion,lens
-  function fit(direction='front'){
+  let distance=1,wristFrame=0,motion,lens,idle,finish
+  function fit(direction='front',materialSlot){
     if(locked){locked=false;resize()}
     box.setFromObject(model,true).getCenter(center)
     const size=box.getSize(new V())
@@ -84,7 +99,7 @@ export function mountAsset(host,url,entry,styles,onChange){
       controls.target.fromArray(look)
       controls.minDistance=.48;controls.maxDistance=85
       camera.near=.045;camera.far=120
-      camera.fov=2*Math.atan(18/lens/Math.min(1.6,camera.aspect))/RAD
+      camera.fov=cameraFov(lens,camera.aspect)
     }else if(direction==='hair'){
       // Orbit the haircut at ear level, keeping the full silhouette in frame.
       const foundation=parts.get('Wool foundation')||parts.get('Wool foundation - Mother')||parts.get('Fitted short hair')||parts.get('Edit_WhiteCurls')
@@ -93,6 +108,22 @@ export function mountAsset(host,url,entry,styles,onChange){
       camera.fov=24
       const radius=Math.max(head.y*1.45,head.x*1.29/camera.aspect)/(2*Math.tan(camera.fov*RAD/2))
       camera.position.copy(controls.target).addScaledVector(new V(.52,.05,-1).normalize(),radius)
+    }else if(direction==='fibres'&&materials.has(materialSlot)){
+      const region=new T.Box3()
+      model.traverseVisible(o=>{
+        if(o.isMesh&&o.material.name===materialSlot)region.union(new T.Box3().setFromObject(o,true))
+      })
+      if(region.isEmpty())return fit('fibres')
+      region.getCenter(controls.target)
+      const extent=region.getSize(new V())
+      const radius=Math.max(extent.y,extent.x/camera.aspect,size.y*.15)*1.95+extent.z*.55
+      camera.fov=32
+      camera.position.copy(controls.target).addScaledVector(new V(.55,.12,1).normalize(),radius)
+    }else if(direction==='fibres'){
+      controls.target.copy(center)
+      controls.target.y+=size.y*.265
+      camera.fov=31
+      camera.position.copy(controls.target).addScaledVector(new V(.82,.18,1).normalize(),size.y*1.18)
     }else if(direction==='detail'){
       // Aim just below the eyes, so the collar and the edge of the fringe remain visible.
       controls.target.copy(center);controls.target.y+=size.y*.16
@@ -101,7 +132,12 @@ export function mountAsset(host,url,entry,styles,onChange){
     }else if(direction==='shot'&&entry.eye&&entry.look){
       camera.position.fromArray(entry.eye)
       controls.target.fromArray(entry.look)
-      camera.fov=2*Math.atan(18/entry.lens/camera.aspect)/RAD
+      if(layout){
+        lens=entry.lens||36
+        controls.minDistance=.47;controls.maxDistance=120
+        camera.near=.015;camera.far=Math.max(camera.far,250)
+        camera.fov=cameraFov(lens,camera.aspect)
+      }else camera.fov=2*Math.atan(18/entry.lens/camera.aspect)/RAD
     }else{
       camera.fov=36
       camera.position.copy(center).addScaledVector(new V(...(dir||[.42,.19,1])).normalize(),distance)
@@ -111,58 +147,175 @@ export function mountAsset(host,url,entry,styles,onChange){
     controls.update()
     draw()
   }
-  function changePart(key,values){
+  function changePart(key,values=neutral()){
     const ob=parts.get(key)
     if(!ob)return
-    transform(ob,origins.get(key),values)
-    motion?.edit(ob,origins.get(key))
+    valuesByPart.set(key,values.slice())
+    if(ob.isSkinnedMesh){
+      moveSkin(ob,origins.get(key).geometry,values)
+      offsets.set(key,values)
+      finish?.decorate()
+    }else{
+      transform(ob,origins.get(key),values)
+      if(ob.isBone)for(const mesh of skins)mesh.boundingSphere=mesh.boundingBox=null
+      motion?.edit(ob,origins.get(key))
+    }
     draw()
   }
   function color(key,value){
-    for(const m of materials.get(key)||[])m.color.set(value)
+    for(const m of materials.get(key)||[]){
+      if(value==null)m.color.copy(inherited.get(m))
+      else m.color.set(value)
+    }
     draw()
+  }
+  function syncHandles(){
+    if(!handles)return
+    const target=parts.get(chosen)
+    let visible=!!target?.parent
+    for(let p=target;p;p=p.parent)if(!p.visible)visible=false
+    const active=mode&&!drag&&!director&&chosen!=='@root'&&visible&&!target.isSkinnedMesh
+    if(handles.dragging&&(!active||target!==handles.object))handles.pointerUp(null)
+    if(!active){
+      handles.detach()
+      handles.enabled=false
+    }else{
+      handles.enabled=true
+      handles.setMode(mode)
+      handles.attach(target)
+    }
+    draw()
+  }
+  function selectPart(key){
+    if(!parts.has(key))return false
+    if(chosen!==key){
+      chosen=key
+      syncHandles()
+    }
+    return true
+  }
+  function gizmo(next){
+    if(!layout)return
+    mode=['translate','rotate','scale'].includes(next)?next:''
+    if(mode)setDrag(false)
+    else syncHandles()
+  }
+  function setDrag(value){
+    drag=!!value
+    if(drag)mode=''
+    controls.enabled=!drag&&!handles?.dragging
+    canvas.style.cursor=drag?'move':'grab'
+    syncHandles()
+  }
+  function handleEvents(){
+    // Register the gizmo before OrbitControls so a hit on an axis immediately
+    // suspends orbit for this pointer. Its helpers are outside the exported model.
+    handles=new TransformControls(camera,canvas)
+    handles.enabled=false
+    handles.setSize(.88)
+    scene.add(handles.getHelper())
+    handles.addEventListener('change',draw)
+    handles.addEventListener('dragging-changed',event=>{
+      if(controls)controls.enabled=!event.value&&!drag
+      moving=event.value?chosen:null
+      if(!moving)gesture.end()
+    })
+    handles.addEventListener('objectChange',()=>{
+      if(!moving)return
+      const base=origins.get(moving),object=parts.get(moving)
+      if(!object)return
+      const before=valuesByPart.get(moving)||neutral()
+      const values=deltaFor(object,base,handles.mode,handles.axis,before)
+      // Enforce the editor's single scale channel even when an axis handle
+      // changes only one component. Rebuild from rest, never accumulate deltas.
+      changePart(moving,values)
+      if(values.some((v,i)=>v!==before[i]))gesture.move(moving,values)
+    })
   }
   function dragEvents(){
     const ray=new T.Raycaster(), hit=new V(), offset=new V(), plane=new T.Plane()
-    let held=null
+    const opts={signal:controller.signal}
+    let held=null,click=null
+    cancelDrag=key=>{
+      if(held?.key!==key)return
+      const id=held.id
+      held=null
+      if(canvas.hasPointerCapture?.(id))canvas.releasePointerCapture(id)
+      gesture.end()
+    }
     function point(e){
-      const r=canvas.getBoundingClientRect()
-      ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
+      aimRay(ray,camera,canvas.getBoundingClientRect(),e.clientX,e.clientY)
+    }
+    function pick(e){
+      point(e)
+      return pickPart(hitVisible(ray,model),model,partKeys,layout)
+    }
+    function choose(key){
+      if(key&&selectPart(key))onChange(key,null)
     }
     canvas.addEventListener('pointerdown',e=>{
-      if(!drag||e.button!==0)return
-      point(e)
-      let ob=ray.intersectObject(model,true).find(h=>{
-        for(let o=h.object;o;o=o.parent)if(!o.visible)return false
-        return true
-      })?.object
-      if(!ob)return
-      while(ob&&ob!==model&&!parts.has(originalName(ob)))ob=ob.parent
-      chosen=ob===model||!ob?'@root':originalName(ob)
-      held=parts.get(chosen)
-      const origin=held.getWorldPosition(new V())
+      click=null
+      if(e.button!==0||director||moving||held)return
+      if(!drag){
+        if(layout&&e.isPrimary!==false)click={x:e.clientX,y:e.clientY,id:e.pointerId}
+        return
+      }
+      const key=pick(e)
+      if(!key)return
+      choose(key)
+      const object=parts.get(key)
+      const origin=object.getWorldPosition(new V())
+      if(object.isSkinnedMesh&&offsets.has(key))object.localToWorld(origin.fromArray(offsets.get(key)))
       plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new V()),origin)
-      ray.ray.intersectPlane(plane,hit)
+      if(!ray.ray.intersectPlane(plane,hit))return
       offset.copy(origin).sub(hit)
+      held={object,key,id:e.pointerId}
       canvas.setPointerCapture(e.pointerId)
-      onChange(chosen,null)
-    })
+    },opts)
     canvas.addEventListener('pointermove',e=>{
-      if(!held)return
+      if(click&&Math.hypot(click.x-e.clientX,click.y-e.clientY)>4)click=null
+      if(!held||held.id!==e.pointerId)return
       point(e)
       if(!ray.ray.intersectPlane(plane,hit))return
-      held.position.copy(held.parent.worldToLocal(hit.add(offset)))
-      const delta=held.position.clone().sub(origins.get(chosen).position)
-      motion?.edit(held,origins.get(chosen),'position')
-      onChange(chosen,delta.toArray().map(x=>+x.toFixed(4)))
-      draw()
-    })
-    for(const event of ['pointercancel','pointerup','lostpointercapture'])canvas.addEventListener(event,()=>held=null)
+      const {object,key}=held
+      const delta=object.isSkinnedMesh?object.worldToLocal(hit.add(offset)):
+        object.parent.worldToLocal(hit.add(offset)).sub(origins.get(key).position)
+      const xyz=delta.toArray().map(x=>+x.toFixed(4))
+      const previous=valuesByPart.get(key)||neutral()
+      if(xyz.every((v,i)=>v===previous[i]))return
+      const values=[...xyz,...previous.slice(3)]
+      if(object.isSkinnedMesh)changePart(key,values)
+      else{
+        valuesByPart.set(key,values)
+        object.position.copy(origins.get(key).position).add(delta.fromArray(xyz))
+        object.updateMatrixWorld(true)
+        motion?.edit(object,origins.get(key),'position')
+        draw()
+      }
+      if(layout)gesture.move(key,values)
+      else onChange(key,xyz)
+    },opts)
+    for(const event of ['pointercancel','pointerup','lostpointercapture'])canvas.addEventListener(event,e=>{
+      if(click?.id===e.pointerId){
+        if(e.type==='pointerup'&&!director&&Math.hypot(click.x-e.clientX,click.y-e.clientY)<=4)choose(pick(e))
+        click=null
+      }
+      if(held?.id===e.pointerId){
+        held=null
+        gesture.end()
+      }
+      if(moving&&event!=='pointerup')handles.pointerUp(null)
+    },opts)
   }
   async function start(){
-    const response=await fetch(url,{signal:controller.signal})
-    if(!response.ok)throw Error('找不到三维文件')
-    const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'')
+    async function load(address){
+      const response=await fetch(address,{signal:controller.signal})
+      if(!response.ok)throw Error('找不到三维文件')
+      const parsed=await parseAsset(await response.arrayBuffer())
+      if(obsolete){dispose(parsed.scene);controller.signal.throwIfAborted()}
+      return parsed
+    }
+    const gltf=await load(url)
     source=gltf.scene
     const whisper=entry.id==='p01a'&&!entry.replaced&&gltf.animations.find(c=>c.name==='Whisper')
     if(obsolete){dispose(source);return}
@@ -180,8 +333,13 @@ export function mountAsset(host,url,entry,styles,onChange){
     scene=new T.Scene()
     if(isolate)scene.attach(model)
     else scene.add(model)
+    let links
+    if(entry.kind==='scene'){
+      if(entry.published)links=applySceneLinks(model,styles,people)
+      else applyStyles(model,styles)
+    }
     if(whisper)motion=whisperMotion(model,whisper,draw)
-    if(entry.kind==='scene')applyStyles(model,styles)
+    if(motion)links?.rest.forEach((base,o)=>motion.edit(o,base))
     // Only the interactive dressing room contains two sets of clothes.
     const wardrobe=findPart(model,'Wear_coat')&&findPart(model,'Base_coat')
     if(wardrobe)model.traverse(o=>{
@@ -189,9 +347,14 @@ export function mountAsset(host,url,entry,styles,onChange){
       if(key.startsWith('Base_'))o.visible=!!entry.everyday
       if(key.startsWith('Wear_'))o.visible=!entry.everyday
     })
+    const partName=single?partNames():originalName
     model.traverseVisible(o=>{
-      const key=originalName(o)
-      if(o!==model&&editable.test(key))parts.set(key,o)
+      const key=partName(o)
+      if(o.isSkinnedMesh)skins.push(o)
+      if(o!==model&&key&&(editable.test(key)||single&&(o.isBone||o.isMesh))){
+        parts.set(key,o)
+        partKeys.set(o,key)
+      }
       const m=o.material
       if(m?.color&&m.name){
         if(m.transmission){
@@ -208,7 +371,7 @@ export function mountAsset(host,url,entry,styles,onChange){
     const felt=url.includes('/window-snow/')&&!entry.replaced&&entry.code!=='S13'&&entry.id!=='p07d'
     if(felt){
       dressMaterials(model)
-      if(entry.spreadAsset||entry.node){
+      if(entry.spreadAsset||entry.node||single){
         let reflections
         for(const set of materials.values())for(const m of set){
           const waxed=m.map&&['73452c','754e3c'].includes(m.name)
@@ -220,11 +383,28 @@ export function mountAsset(host,url,entry,styles,onChange){
         }
       }
       // Pale wool needs contrast at the silhouette, including the loose hairs.
-      if(entry.kind==='prop'&&/^Edit_(Cutout|Flurry|Mist|Exercise|Card|Wish|Contract|CurledWish|Snow|Cloud|Paper|Rack_beard|Rack_wig|Letter|Letters|Mirror|Rack_glasses)$/.test(entry.node))
+      if(entry.kind==='prop'&&/^Edit_(Cutout|Flurry|Mist|Exercise|Card|Wish|Contract|CurledWish|Snow|Cloud|Paper|Rack_beard|Rack_wig|Letter|Letters|Mirror|Rack_glasses)$/.test(entry.node||entry.sceneNode))
         canvas.style.background='radial-gradient(ellipse at 52% 45%,#416375,#1e3642)'
     }
     parts.set('@root',model)
     for(const [key,o] of parts)origins.set(key,o.clone(false))
+    if(layout){
+      instances=placements({model,parts,partKeys,origins,assets:entry.insertable,signal:controller.signal,
+        load:async address=>(await load(address)).scene,
+        decorate(object){
+          if(felt) dressMaterials(object)
+          object.traverse(o=>{
+            if(o.isMesh&&felt&&!o.material.transparent)o.receiveShadow=o.castShadow=true
+          })
+        }})
+      if(Array.isArray(entry.instances)){
+        for(const instance of entry.instances){
+          await instances.insert(instance)
+          people?.insert(instance.id,parts.get(instance.id),instance)
+        }
+      }
+      if(obsolete)return
+    }
     renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
     renderer.toneMapping=T.ACESFilmicToneMapping
@@ -242,7 +422,7 @@ export function mountAsset(host,url,entry,styles,onChange){
       const figure=entry.kind==='person'
       const bounds=new T.Box3().setFromObject(model,true)
       bounds.getCenter(key.target.position)
-      const extent=figure?3.8:Math.max(.01,bounds.getSize(new V()).length()*.58)
+      const extent=figure&&!single?3.8:Math.max(.01,bounds.getSize(new V()).length()*.58)
       key.castShadow=true
       key.shadow.mapSize.set(1536,1536)
       Object.assign(key.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent,near:extent*.01,far:extent*5})
@@ -342,12 +522,13 @@ export function mountAsset(host,url,entry,styles,onChange){
     }
     scene.add(ambient,key,rim)
     camera=new T.PerspectiveCamera(36,1,.001,500)
+    if(layout)handleEvents()
     controls=new OrbitControls(camera,canvas)
     controls.addEventListener('change',draw)
     resize=()=>{
       if(!surface.clientHeight||!surface.clientWidth||obsolete)return
       let width=surface.clientWidth,height=surface.clientHeight
-      if(motion){
+      if(motion||layout){
         const gate=locked&&surface===host
         host.classList.toggle('framed-shot',gate)
         if(gate){
@@ -365,7 +546,7 @@ export function mountAsset(host,url,entry,styles,onChange){
       }
       renderer.setSize(width,height,false)
       camera.aspect=width/height
-      if(lens)camera.fov=2*Math.atan(18/lens/Math.min(1.6,camera.aspect))/RAD
+      if(lens)camera.fov=cameraFov(lens,camera.aspect)
       camera.updateProjectionMatrix()
       draw()
     }
@@ -373,11 +554,21 @@ export function mountAsset(host,url,entry,styles,onChange){
     observer=new ResizeObserver(resize)
     observer.observe(host)
     dragEvents()
+    for(const set of materials.values())for(const m of set)inherited.set(m,m.color.clone())
     const initialColors=[...materials].map(([name,set])=>[name,'#'+set.values().next().value.color.getHexString()])
     for(const [key,val] of Object.entries(entry.colors||{}))color(key,val)
     for(const [key,val] of Object.entries(entry.transforms||{}))changePart(key,val)
-    const flat=/^Edit_(Exercise|Wish|CurledWish|Seal|Invitation|Postmark|Crayons|Track)$/.test(entry.node)
+    function setPartVisible(key,visible){
+      if(entry.published&&entry.kind==='scene'&&key.startsWith('Edit_')&&parts.has(key)){
+        parts.get(key).visible=visible
+        syncHandles()
+      }
+    }
+    for(const key of entry.hiddenParts||[])setPartVisible(key,false)
+    const flat=/^Edit_(Exercise|Wish|CurledWish|Seal|Invitation|Postmark|Crayons|Track)$/.test(entry.node||entry.sceneNode)
+    initializing=false
     fit(entry.eye?'shot':flat?'top':entry.kind==='prop'?'angle':entry.id==='reindeer'&&entry.spreadAsset&&!entry.replaced?'portrait':'front')
+    if(layout&&entry.camera)applyPose(entry.camera)
     // The two wrists have the same local up axis. The reflected parent
     // already reverses handedness. The editable arm pivots stay untouched.
     const wrists=entry.id==='p05b5'&&!entry.replaced?
@@ -406,22 +597,30 @@ export function mountAsset(host,url,entry,styles,onChange){
       resize()
     }
     function applyPose(pose){
+      if(!pose){fit('shot');return}
+      if(layout&&surface===host&&!locked){locked=true;resize()}
       lens=pose.lens
       camera.position.fromArray(pose.eye)
       controls.target.fromArray(pose.look)
-      camera.fov=2*Math.atan(18/lens/Math.min(1.6,camera.aspect))/RAD
+      if(layout){
+        controls.minDistance=.47;controls.maxDistance=120
+        camera.near=.015;camera.far=Math.max(camera.far,250)
+      }
+      camera.fov=cameraFov(lens,camera.aspect)
       camera.updateProjectionMatrix()
       if(!controls.update())draw()
     }
-    const direct=motion?((base,done)=>{
+    const readCamera=()=>readPose(camera,controls.target,lens)
+    const direct=(motion||layout)?((base,done)=>{
       if(director||obsolete)return
       const previous={lens,locked,position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov,
-        near:camera.near,far:camera.far,min:controls.minDistance,max:controls.maxDistance,drag,frame:motion.frame}
-      motion.play(false)
+        near:camera.near,far:camera.far,min:controls.minDistance,max:controls.maxDistance,drag,mode,frame:motion?.frame}
+      motion?.play(false)
       drag=false;controls.enabled=true;canvas.style.cursor='grab'
-      if(!lens)fit('shot')
+      mode='';syncHandles()
+      if(!lens)lens=readCamera().lens
       director=cameraDesk({base,entry,canvas,renderer,scene,camera,controls,model,fit,motion,moveCanvas,
-        read:()=>({eye:camera.position.toArray(),look:controls.target.toArray(),lens}),apply:applyPose,
+        read:readCamera,apply:applyPose,
         finish(applied){
           director=null
           if(obsolete)return
@@ -433,21 +632,65 @@ export function mountAsset(host,url,entry,styles,onChange){
             Object.assign(camera,{fov:previous.fov,near:previous.near,far:previous.far})
             controls.minDistance=previous.min;controls.maxDistance=previous.max
             controls.update()
-            motion.seek(previous.frame/12)
+            motion?.seek(previous.frame/12)
           }
-          drag=previous.drag;controls.enabled=!drag;canvas.style.cursor=drag?'move':'grab'
+          mode=previous.mode;setDrag(previous.drag)
           moveCanvas(host)
-          done(applied,motion.frame)
+          done(applied,motion?.frame)
         }})
     }):null
     message.hidden=true
-    return {direct,fit,changePart,color,turnWrist,whisper:motion?.seek,play:motion?.play,
+    people?.apply(sceneMaterials)
+    finish=watchFelt(model,url,draw,entry.materialPicks,entry.kind)
+    async function updatePeople(overrides){
+      sceneMaterials=overrides
+      people?.apply(overrides)
+      await finish?.setPicks(undefined)
+    }
+    const idleTake=entry.published&&!isolate&&gltf.animations.find(c=>c.name==='FeltIdle')
+    if(idleTake)idle=feltIdle(model,idleTake,draw)
+    async function insert(instance,clientX,clientY){
+      if(!instances||obsolete)throw Error('当前场景不可插入素材')
+      let point
+      if(Number.isFinite(clientX)&&Number.isFinite(clientY)){
+        const ray=new T.Raycaster()
+        aimRay(ray,camera,canvas.getBoundingClientRect(),clientX,clientY)
+        point=dropPoint(ray,model,camera,controls.target)
+      }
+      const values=await instances.insert(instance,point)
+      if(obsolete)throw Error('该场景已经关闭')
+      people?.insert(instance.id,parts.get(instance.id),instance)
+      people?.apply(sceneMaterials)
+      finish?.decorate()
+      valuesByPart.set(instance.id,values.slice())
+      selectPart(instance.id)
+      draw()
+      return values
+    }
+    function removeInstance(id){
+      if(!instances?.has(id))return false
+      // TransformControls dispatches change synchronously, even when disabling.
+      // Detach before unlinking the object so those draws always see its parent.
+      cancelDrag(id)
+      if(chosen===id)selectPart('@root')
+      instances.remove(id)
+      people?.actors.delete(id)
+      finish?.decorate()
+      valuesByPart.delete(id)
+      draw()
+      return true
+    }
+    return {direct,fit,changePart,setPartVisible,color,turnWrist,idle,whisper:motion?.seek,play:motion?.play,
+      insert,removeInstance,selectPart,gizmo,readCamera,applyCamera:applyPose,
       closer(){camera.position.lerp(controls.target,.22);controls.update();draw()},
-      parts:['@root',...[...parts.keys()].filter(k=>k!=='@root')],
-      materials:initialColors,
-      drag(value){drag=value;controls.enabled=!value;canvas.style.cursor=value?'move':'grab'},
+      parts:instances?.keys||['@root',...[...parts.keys()].filter(k=>k!=='@root')],
+      joints:[...parts].filter(([,o])=>o.isBone).map(([key])=>key),
+      materials:initialColors,links,materialIds:finish?.ids,setMaterials:finish?.setPicks,
+      actors:people?.actors,updatePeople,
+      drag:setDrag,
       async exportGLB(){
-        return new Blob([await new GLTFExporter().parseAsync(model,{binary:true,onlyVisible:true,animations:motion?[motion.take]:[]})],{type:'model/gltf-binary'})
+        const clips=gltf.animations.map(clip=>clip===whisper?motion.take:clip===idleTake?idle.take:clip)
+        return new Blob([await exportModel(model,clips)],{type:'model/gltf-binary'})
       }}
   }
   return {ready:start().catch(err=>{
@@ -459,9 +702,14 @@ export function mountAsset(host,url,entry,styles,onChange){
     host.classList.remove('framed-shot')
     focus?.dispose()
     motion?.close()
+    idle?.close()
+    finish?.close()
     controller.abort()
     observer?.disconnect()
+    handles?.detach()
+    handles?.dispose()
     controls?.dispose()
+    for(const key of offsets.keys())origins.get(key).geometry.dispose()
     dispose(source)
     if(model!==source)dispose(model)
     scene?.traverse(o=>o.shadow?.dispose())
@@ -469,4 +717,3 @@ export function mountAsset(host,url,entry,styles,onChange){
     renderer?.forceContextLoss()
   }}
 }
-

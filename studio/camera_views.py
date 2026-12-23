@@ -6,6 +6,8 @@ import re
 import tempfile
 from pathlib import Path
 
+import book_library
+
 
 def check_pose(pose):
     def number(n):
@@ -23,21 +25,49 @@ def check_pose(pose):
         raise ValueError('请拉开相机和取景目标的距离')
 
 
-def scene_model(folder, scene):
-    if folder.name != 'window-snow' or scene != 'p01a':
+def scene_model(folder, scene, published=False):
+    if folder.name != 'window-snow' or folder.is_symlink() or not isinstance(scene,str):
         raise ValueError('此场景未开启取景')
-    source = json.loads((folder/'spread-assets.json').read_text(encoding='utf-8'))['items'][scene]
+    if published:
+        root = folder/'tripo'
+        if scene not in book_library.NEW_SCENES or root.is_symlink() or (folder/'media').is_symlink():
+            raise ValueError('此场景未开启新版取景')
+        source = book_library.read(folder, 'spread-assets.json', {}).get('items',{}).get(scene,{})
+        if source.get('kind') != 'scene':
+            raise ValueError('找不到本书的场景')
+        # Match the desk, including a reassembled scene or a whole-shot upload.
+        models = book_library.published_models(folder, {scene:source}, {})
+        if scene not in models:
+            raise ValueError('未找到该场景的新版模型')
+        edits = book_library.read(root, 'edits.json', {})
+        posted = book_library.with_assemblies(folder, models, edits)[scene]
+        model = edits.get(scene,{}).get('model',posted['model'])
+        if (not isinstance(model,str) or not book_library.MEDIA.fullmatch(model)
+                or not model.endswith('.glb') or (folder/model).is_symlink() or not (folder/model).is_file()):
+            raise ValueError('未找到当前场景模型')
+        return model
+    if scene != 'p01a':
+        raise ValueError('此场景未开启取景')
+    source = book_library.read(folder,'spread-assets.json',{})['items'][scene]
     model = source['model']
     if not re.fullmatch(r'media/[a-f0-9]{64}\.glb', model) or not source.get('whisper'):
         raise ValueError('场景版本不支持取景')
     return model
 
 
-def views(folder, scene, digest, update=None, version=None):
+def views(folder, scene, digest, update=None, version=None, published=False):
+    if published and update is not None:
+        # Re-read the current GLB under the same lock as a replacement/rebuild.
+        with book_library.write_lock():
+            return _views(folder,scene,digest,update,version,True)
+    return _views(folder,scene,digest,update,version,published)
+
+
+def _views(folder, scene, digest, update, version, published):
     # Both the library and rehearsal run in their own Electron profiles.
     # Store just the pose in this book and bind it to the source GLB revision.
-    model = scene_model(folder, scene)
-    directory = folder/'camera-views'
+    model = scene_model(folder, scene, published)
+    directory = (folder/'tripo' if published else folder)/'camera-views'
     path = directory/f'{scene}-{Path(model).stem}.json'
     if directory.is_symlink() or path.is_symlink() or (directory/'.lock').is_symlink():
         raise ValueError('机位文件路径错误')
@@ -50,10 +80,14 @@ def views(folder, scene, digest, update=None, version=None):
             check_pose(pose)
         return data
 
+    def revision(data):
+        return digest(['published',scene,data] if published else data)
+
     if update is None:
         data = read()
-        return dict(data, version=digest(data))
-    if update['slot'] not in ('A', 'B', 'C') or update['model'] != model:
+        return dict(data, version=revision(data))
+    if (not isinstance(update,dict) or set(update)!={'slot','model','pose'}
+            or update['slot'] not in ('A', 'B', 'C') or update['model'] != model):
         raise ValueError('机位或场景版本不一致')
     check_pose(update['pose'])
     directory.mkdir(exist_ok=True)
@@ -63,11 +97,11 @@ def views(folder, scene, digest, update=None, version=None):
             import fcntl
             fcntl.flock(lock, fcntl.LOCK_EX)
         data = read()
-        if version != digest(data):
+        if version != revision(data):
             return None
         data['slots'][update['slot']] = update['pose']
         with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=directory, delete=False) as tmp:
             json.dump(data, tmp, ensure_ascii=False, indent=2, allow_nan=False)
             tmp.write('\n')
         Path(tmp.name).replace(path)
-    return dict(data, version=digest(data))
+    return dict(data, version=revision(data))

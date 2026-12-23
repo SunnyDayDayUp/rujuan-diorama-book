@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {dressMaterials} from './felt.js'
+import {watchFelt} from '../../desktop/needle-felt.mjs'
 import {applyStyles} from '../model-styles.js'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
@@ -57,9 +58,10 @@ function combine(root,scene,pine){
 }
 export function world(host,shot,url,mode,options={}){
  const pine=mode==='fir',pan=mode==='pan',dress=mode==='dress',edit=mode==='layout'
- let dead=false,renderer,controls,observer,frame,scene,tree
+ let dead=false,renderer,controls,observer,frame,scene,tree,finish
  const cleanup=()=>{
    dead=true;cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose()
+   finish?.close()
    scene?.traverse(m=>{m.shadow?.dispose();m.geometry?.dispose();m.material?.map?.dispose();m.material?.normalMap?.dispose();m.material?.dispose()})
    renderer?.dispose();renderer?.domElement.remove()
  }
@@ -231,6 +233,7 @@ export function world(host,shot,url,mode,options={}){
      drawScene()
    }
    observer=new ResizeObserver(resize);observer.observe(host);resize()
+   finish=watchFelt(main,url,drawScene)
    if(edit)editor({root,layout,camera,canvas,controls,scene,draw:drawScene,bar:options.bar,title:shot.title})
    controls?.addEventListener('change',()=>renderer.render(scene,camera))
    if(pine){

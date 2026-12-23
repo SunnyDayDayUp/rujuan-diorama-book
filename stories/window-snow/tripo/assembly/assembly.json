@@ -1,0 +1,3757 @@
+{
+  "p01a": {
+    "anchors": 58,
+    "animationChannels": 25,
+    "bytes": 30896760,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "open",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_write_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Bent knee",
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff",
+          "Window reflection"
+        ]
+      },
+      {
+        "actor": "deskmate",
+        "anchor": "Edit_Deskmate",
+        "wrists": [
+          [
+            -1.27,
+            0.242,
+            -0.24
+          ],
+          [
+            -0.63,
+            1.297,
+            -0.01
+          ]
+        ]
+      }
+    ],
+    "inputs": "f751c727d3e51575fff705dae5b1bab3dc3f6b2511a05301b51da28483e8da3a",
+    "instances": {
+      "child": 13,
+      "deskmate": 1,
+      "prop-blackboard": 1,
+      "prop-chair": 2,
+      "prop-crayons": 1,
+      "prop-desk": 2,
+      "prop-exercise": 1,
+      "prop-pen": 1,
+      "prop-pencilcase": 1,
+      "prop-scarf": 1
+    },
+    "meshCount": 104,
+    "mounts": [
+      [
+        "Edit_Blackboard",
+        "prop-blackboard",
+        "detail"
+      ],
+      [
+        "Edit_Chair",
+        "prop-chair",
+        "tripo"
+      ],
+      [
+        "Edit_Chair.001",
+        "prop-chair",
+        "tripo"
+      ],
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Edit_Scarf",
+        "prop-scarf",
+        "tripo"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_write_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Hand rolled brow.003",
+        "child",
+        "contact"
+      ],
+      [
+        "Lacquered bead.002",
+        "child",
+        "contact"
+      ],
+      [
+        "Lacquered bead.003",
+        "child",
+        "contact"
+      ],
+      [
+        "ball.004",
+        "child",
+        "contact"
+      ],
+      [
+        "ball.006",
+        "child",
+        "contact"
+      ],
+      [
+        "Trousers.002",
+        "child",
+        "contact"
+      ],
+      [
+        "Trousers.003",
+        "child",
+        "contact"
+      ],
+      [
+        "Edit_Crayons",
+        "prop-crayons",
+        "tripo"
+      ],
+      [
+        "Edit_Desk",
+        "prop-desk",
+        "tripo"
+      ],
+      [
+        "Edit_Desk.001",
+        "prop-desk",
+        "tripo"
+      ],
+      [
+        "Edit_Deskmate",
+        "deskmate",
+        "person"
+      ],
+      [
+        "Edit_Exercise",
+        "prop-exercise",
+        "detail"
+      ],
+      [
+        "Edit_Pen",
+        "prop-pen",
+        "tripo"
+      ],
+      [
+        "Edit_PencilCase",
+        "prop-pencilcase",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [
+      "Hips",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_Floor",
+      "Edit_Lectern",
+      "Edit_Pair_12",
+      "Edit_Seat_12L",
+      "Edit_Seat_12R",
+      "Edit_Table_12L",
+      "Edit_Table_12R",
+      "Edit_Pair_13",
+      "Edit_Seat_13L",
+      "Edit_Seat_13R",
+      "Edit_Table_13L",
+      "Edit_Table_13R",
+      "Edit_Pair_21",
+      "Edit_Seat_21L",
+      "Edit_Seat_21R",
+      "Edit_Table_21L",
+      "Edit_Table_21R",
+      "Edit_Pair_22",
+      "Edit_Seat_22L",
+      "Edit_Seat_22R",
+      "Edit_Table_22L",
+      "Edit_Table_22R",
+      "Edit_Pair_23",
+      "Edit_Seat_23L",
+      "Edit_Seat_23R",
+      "Edit_Table_23L",
+      "Edit_Table_23R",
+      "Edit_Pair_31",
+      "Edit_Seat_31L",
+      "Edit_Seat_31R",
+      "Edit_Table_31L",
+      "Edit_Table_31R",
+      "Edit_Pair_32",
+      "Edit_Seat_32L",
+      "Edit_Seat_32R",
+      "Edit_Table_32L",
+      "Edit_Table_32R",
+      "Edit_Pair_33",
+      "Edit_Seat_33L",
+      "Edit_Seat_33R",
+      "Edit_Table_33L",
+      "Edit_Table_33R",
+      "Edit_Plants",
+      "Edit_WallClock",
+      "Edit_Walls",
+      "Edit_WindowLine"
+    ],
+    "scene": "p01a",
+    "sha256": "849b4b67f5c04e063293ba4b63f14ac4958c884eda6823233f992e11fc82acb4",
+    "sourceChannels": 20,
+    "villages": 0,
+    "watched": [
+      "child",
+      "deskmate",
+      "prop-blackboard",
+      "prop-chair",
+      "prop-crayons",
+      "prop-desk",
+      "prop-exercise",
+      "prop-pen",
+      "prop-pencilcase",
+      "prop-scarf"
+    ]
+  },
+  "p01b": {
+    "anchors": 21,
+    "animationChannels": 0,
+    "bytes": 38506636,
+    "contacts": [],
+    "inputs": "fb6c050e37741154804fd7dbd6ea8d60c96fbcf07a7bc1ef56d73a4d283f6826",
+    "instances": {
+      "child": 1,
+      "deskmate": 1,
+      "prop-bike": 1,
+      "prop-cat": 1,
+      "prop-cutout": 1,
+      "prop-floralquilt": 1,
+      "prop-house": 1,
+      "prop-ladder": 1,
+      "prop-light": 1,
+      "prop-mailbox": 1,
+      "prop-plant": 6,
+      "prop-repairshop": 1,
+      "prop-satchel": 1,
+      "prop-scarf": 1,
+      "prop-treeline": 1
+    },
+    "meshCount": 163,
+    "mounts": [
+      [
+        "Edit_Bike",
+        "prop-bike",
+        "tripo"
+      ],
+      [
+        "Edit_Cat",
+        "prop-cat",
+        "tripo"
+      ],
+      [
+        "Edit_Child",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Satchel",
+        "prop-satchel",
+        "tripo"
+      ],
+      [
+        "Edit_Scarf",
+        "prop-scarf",
+        "tripo"
+      ],
+      [
+        "Edit_Deskmate",
+        "deskmate",
+        "person"
+      ],
+      [
+        "Edit_House",
+        "prop-house",
+        "tripo"
+      ],
+      [
+        "Edit_Plant",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.001",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.002",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.003",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.004",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.005",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_FloralQuilt",
+        "prop-floralquilt",
+        "detail"
+      ],
+      [
+        "Edit_Cutout",
+        "prop-cutout",
+        "detail"
+      ],
+      [
+        "Edit_Ladder",
+        "prop-ladder",
+        "tripo"
+      ],
+      [
+        "Edit_Light",
+        "prop-light",
+        "tripo"
+      ],
+      [
+        "Edit_Mailbox",
+        "prop-mailbox",
+        "tripo"
+      ],
+      [
+        "Edit_RepairShop",
+        "prop-repairshop",
+        "tripo"
+      ],
+      [
+        "Edit_TreeLine",
+        "prop-treeline",
+        "detail"
+      ]
+    ],
+    "posedJoints": [
+      "Head"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_TreeLine.001"
+    ],
+    "scene": "p01b",
+    "sha256": "82a04db2cbd04e1153fc4724a5e931c7ee8d7c8f680b8d431637a3fe49c67672",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "deskmate",
+      "prop-bike",
+      "prop-cat",
+      "prop-cutout",
+      "prop-floralquilt",
+      "prop-house",
+      "prop-ladder",
+      "prop-light",
+      "prop-mailbox",
+      "prop-plant",
+      "prop-repairshop",
+      "prop-satchel",
+      "prop-scarf",
+      "prop-treeline"
+    ]
+  },
+  "p01c": {
+    "anchors": 9,
+    "animationChannels": 0,
+    "bytes": 26280432,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "open",
+        "hands": [
+          "Hand_receive_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      },
+      {
+        "actor": "mother",
+        "anchor": "Edit_Mother",
+        "wrists": [
+          [
+            0.28,
+            1.28,
+            0.87
+          ],
+          [
+            -2.13,
+            3.71,
+            0.575
+          ]
+        ]
+      }
+    ],
+    "inputs": "1c0d79be393c850651f26fbdaaf0f0002d68796a68df6a2038e1c4304c26f37c",
+    "instances": {
+      "child": 6,
+      "floralquilt-clothesline": 1,
+      "mother": 1,
+      "prop-cup": 1,
+      "prop-cutout": 1,
+      "prop-frame": 1,
+      "prop-onions": 1,
+      "prop-sink": 1,
+      "prop-stocking": 1
+    },
+    "meshCount": 176,
+    "mounts": [
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_receive_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_Cutout",
+        "prop-cutout",
+        "detail"
+      ],
+      [
+        "Edit_FloralQuilt",
+        "floralquilt-clothesline",
+        "variant"
+      ],
+      [
+        "Edit_Mother",
+        "mother",
+        "person"
+      ],
+      [
+        "Edit_Onions",
+        "prop-onions",
+        "tripo"
+      ],
+      [
+        "Edit_Sink",
+        "prop-sink",
+        "tripo"
+      ],
+      [
+        "Edit_Stocking",
+        "prop-stocking",
+        "tripo"
+      ],
+      [
+        "Edit_Frame",
+        "prop-frame",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [
+      "Spine2",
+      "Head",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "poses": [],
+    "retained": [],
+    "scene": "p01c",
+    "sha256": "419ffc5eb226c6cd2d28dc7fba54cb4a13cc014f1a1442684c8b8cc0243902b0",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "mother",
+      "prop-cup",
+      "prop-cutout",
+      "prop-floralquilt",
+      "prop-frame",
+      "prop-onions",
+      "prop-sink",
+      "prop-stocking"
+    ]
+  },
+  "p02a": {
+    "anchors": 9,
+    "animationChannels": 0,
+    "bytes": 23343248,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "open",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_write_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      }
+    ],
+    "inputs": "b797c0eff3beccb256d9886b06c71b81314985a7d040af9aa077941d7be0b7a1",
+    "instances": {
+      "child": 6,
+      "floralquilt-clothesline": 1,
+      "prop-cup": 1,
+      "prop-eraser": 1,
+      "prop-frame": 1,
+      "prop-pen": 1,
+      "prop-sink": 1,
+      "prop-stocking": 1,
+      "prop-wish": 1
+    },
+    "meshCount": 191,
+    "mounts": [
+      [
+        "Edit_Pen",
+        "prop-pen",
+        "tripo"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_write_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_Eraser",
+        "prop-eraser",
+        "tripo"
+      ],
+      [
+        "Edit_Sink",
+        "prop-sink",
+        "tripo"
+      ],
+      [
+        "Edit_Stocking",
+        "prop-stocking",
+        "tripo"
+      ],
+      [
+        "Edit_Wish",
+        "prop-wish",
+        "detail"
+      ],
+      [
+        "Edit_FloralQuilt",
+        "floralquilt-clothesline",
+        "variant"
+      ],
+      [
+        "Edit_Frame",
+        "prop-frame",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [],
+    "scene": "p02a",
+    "sha256": "d4f8aabd7f47822ccaf647ff9301217c40a255f718ce888169c906ee2a2ea4f6",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "prop-cup",
+      "prop-eraser",
+      "prop-floralquilt",
+      "prop-frame",
+      "prop-pen",
+      "prop-sink",
+      "prop-stocking",
+      "prop-wish"
+    ]
+  },
+  "p02b": {
+    "anchors": 9,
+    "animationChannels": 0,
+    "bytes": 26259720,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "closed",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      }
+    ],
+    "inputs": "f046606a10beff0356986afcffd3bfd8b45d72be1f282d456841050fbe3e7809",
+    "instances": {
+      "child": 6,
+      "frame-bedroom": 1,
+      "mother": 1,
+      "prop-cup": 1,
+      "prop-lamp": 1,
+      "prop-patchwork": 1,
+      "prop-sockwish": 1,
+      "prop-stocking": 1
+    },
+    "meshCount": 326,
+    "mounts": [
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Edit_SockWish",
+        "prop-sockwish",
+        "detail"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_Lamp",
+        "prop-lamp",
+        "tripo"
+      ],
+      [
+        "Edit_Mother",
+        "mother",
+        "person"
+      ],
+      [
+        "Edit_Patchwork",
+        "prop-patchwork",
+        "detail"
+      ],
+      [
+        "Edit_Frame",
+        "frame-bedroom",
+        "variant"
+      ],
+      [
+        "Edit_Stocking",
+        "prop-stocking",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [
+      "Head",
+      "LeftArm",
+      "LeftForeArm",
+      "RightArm",
+      "RightForeArm"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_Book"
+    ],
+    "scene": "p02b",
+    "sha256": "e9c393186bcb14d95c4731215c6b171f28232fa3532c0e8124eba71432fa0373",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "mother",
+      "prop-book",
+      "prop-cup",
+      "prop-frame",
+      "prop-lamp",
+      "prop-patchwork",
+      "prop-sockwish",
+      "prop-stocking"
+    ]
+  },
+  "p03a": {
+    "anchors": 7,
+    "animationChannels": 0,
+    "bytes": 19271936,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "open",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      }
+    ],
+    "inputs": "1e304e42bbe3ce29f838cbdcae1c8be9299fe47ebd470be777c83f250817507b",
+    "instances": {
+      "child": 6,
+      "floralquilt-clothesline": 1,
+      "frame-over-shoulder": 1,
+      "prop-cup": 1,
+      "prop-flurry": 1,
+      "prop-onions": 1,
+      "prop-stocking": 1
+    },
+    "meshCount": 160,
+    "mounts": [
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_FloralQuilt",
+        "floralquilt-clothesline",
+        "variant"
+      ],
+      [
+        "Edit_Flurry",
+        "prop-flurry",
+        "detail"
+      ],
+      [
+        "Edit_Onions",
+        "prop-onions",
+        "tripo"
+      ],
+      [
+        "Edit_Stocking",
+        "prop-stocking",
+        "tripo"
+      ],
+      [
+        "Edit_Frame",
+        "frame-over-shoulder",
+        "variant"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [],
+    "scene": "p03a",
+    "sha256": "3e3e9c1099cec7e0ffad349aa485596f0ec0586b06c5d878c09cabe7a9b8bc3e",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "prop-cup",
+      "prop-floralquilt",
+      "prop-flurry",
+      "prop-frame",
+      "prop-onions",
+      "prop-stocking"
+    ]
+  },
+  "p03b": {
+    "anchors": 7,
+    "animationChannels": 0,
+    "bytes": 18981656,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "open",
+        "hands": [
+          "Hand_receive_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      }
+    ],
+    "inputs": "530ad7be3ead3b27fe3542554153588c931a53996a1ad799a03956428dc7bbbe",
+    "instances": {
+      "child": 6,
+      "frame-receiving": 1,
+      "prop-cup": 1,
+      "prop-sink": 1,
+      "prop-stocking": 1
+    },
+    "meshCount": 149,
+    "mounts": [
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_receive_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_Sink",
+        "prop-sink",
+        "tripo"
+      ],
+      [
+        "Edit_Stocking",
+        "prop-stocking",
+        "tripo"
+      ],
+      [
+        "Edit_Frame",
+        "frame-receiving",
+        "variant"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Glove",
+      "Edit_Snow"
+    ],
+    "scene": "p03b",
+    "sha256": "e818d0a21510eb8cf1ded68e2ec246d44e03e9993f231a7963d9e02e204870ef",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "prop-cup",
+      "prop-frame",
+      "prop-glove",
+      "prop-sink",
+      "prop-snow",
+      "prop-stocking"
+    ]
+  },
+  "p03c": {
+    "anchors": 13,
+    "animationChannels": 0,
+    "bytes": 24162500,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "closed",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Child scarf",
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      },
+      {
+        "actor": "mother",
+        "anchor": "Edit_Mother",
+        "wrists": [
+          [
+            1.67,
+            2.46,
+            0.33
+          ],
+          [
+            0.77,
+            2.08,
+            1.12
+          ]
+        ]
+      }
+    ],
+    "inputs": "bd8cf2c93621499616c0c2b4075d60e57c2727b05b7860062120f506cf11f858",
+    "instances": {
+      "bike-street-corner": 1,
+      "child": 10,
+      "house-street-corner": 1,
+      "light-street-corner": 1,
+      "mother": 1,
+      "postbox-street-corner": 1,
+      "prop-letter": 1,
+      "prop-plant": 2,
+      "prop-satchel": 1,
+      "prop-scarf": 1,
+      "treeline-street-corner": 1
+    },
+    "meshCount": 127,
+    "mounts": [
+      [
+        "Edit_Satchel",
+        "prop-satchel",
+        "tripo"
+      ],
+      [
+        "ball.020",
+        "child",
+        "contact"
+      ],
+      [
+        "ball.021",
+        "child",
+        "contact"
+      ],
+      [
+        "ball.022",
+        "child",
+        "contact"
+      ],
+      [
+        "ball.023",
+        "child",
+        "contact"
+      ],
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Edit_Scarf",
+        "prop-scarf",
+        "tripo"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Letter",
+        "prop-letter",
+        "detail"
+      ],
+      [
+        "Edit_Mother",
+        "mother",
+        "person"
+      ],
+      [
+        "Edit_Bike",
+        "bike-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_House",
+        "house-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_Plant",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.001",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Light",
+        "light-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_Postbox",
+        "postbox-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_TreeLine",
+        "treeline-street-corner",
+        "variant"
+      ]
+    ],
+    "posedJoints": [
+      "Spine1",
+      "Head",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_Family"
+    ],
+    "scene": "p03c",
+    "sha256": "bd02ded5d0c0d51577d69d28f1b5c9c8c964a42bc84d66a9fb6442fa9a388a59",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "mother",
+      "prop-bike",
+      "prop-house",
+      "prop-letter",
+      "prop-light",
+      "prop-mailbox",
+      "prop-plant",
+      "prop-satchel",
+      "prop-scarf",
+      "prop-treeline"
+    ]
+  },
+  "p03c-write": {
+    "anchors": 13,
+    "animationChannels": 0,
+    "bytes": 24146756,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "calm",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_write_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      },
+      {
+        "actor": "mother",
+        "anchor": "Edit_Mother",
+        "wrists": [
+          [
+            0.95,
+            1.03,
+            0.51
+          ],
+          [
+            -0.95,
+            1.03,
+            0.51
+          ]
+        ]
+      }
+    ],
+    "inputs": "175ef71818b985d3e46a256bfc4723d02177623edf6b317e8cab97283dd0ba3a",
+    "instances": {
+      "bike-street-corner": 1,
+      "child": 10,
+      "house-street-corner": 1,
+      "light-street-corner": 1,
+      "mother": 1,
+      "postbox-street-corner": 1,
+      "prop-bluepen": 1,
+      "prop-letter": 1,
+      "prop-plant": 2,
+      "prop-satchel": 1,
+      "prop-scarf": 1,
+      "treeline-street-corner": 1
+    },
+    "meshCount": 133,
+    "mounts": [
+      [
+        "Edit_BluePen",
+        "prop-bluepen",
+        "detail"
+      ],
+      [
+        "ball.020",
+        "child",
+        "contact"
+      ],
+      [
+        "ball.022",
+        "child",
+        "contact"
+      ],
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Edit_Satchel",
+        "prop-satchel",
+        "tripo"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_write_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Trousers",
+        "child",
+        "contact"
+      ],
+      [
+        "Trousers.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Edit_Scarf",
+        "prop-scarf",
+        "tripo"
+      ],
+      [
+        "Edit_Letter",
+        "prop-letter",
+        "detail"
+      ],
+      [
+        "Edit_Mother",
+        "mother",
+        "person"
+      ],
+      [
+        "Edit_Bike",
+        "bike-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_House",
+        "house-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_Plant",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.001",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Light",
+        "light-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_Postbox",
+        "postbox-street-corner",
+        "variant"
+      ],
+      [
+        "Edit_TreeLine",
+        "treeline-street-corner",
+        "variant"
+      ]
+    ],
+    "posedJoints": [
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+    ],
+    "poses": [],
+    "retained": [],
+    "scene": "p03c-write",
+    "sha256": "8f63a10aae393567e08ff9b8d83bdbf8cac3039ce353d7c2c7418bb9086e523e",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "mother",
+      "prop-bike",
+      "prop-bluepen",
+      "prop-house",
+      "prop-letter",
+      "prop-light",
+      "prop-mailbox",
+      "prop-plant",
+      "prop-satchel",
+      "prop-scarf",
+      "prop-treeline"
+    ]
+  },
+  "p04a": {
+    "anchors": 9,
+    "animationChannels": 0,
+    "bytes": 21088960,
+    "contacts": [
+      {
+        "actor": "adult",
+        "anchor": "Edit_Adult",
+        "wrists": [
+          [
+            1.176,
+            1.145,
+            0.209
+          ],
+          [
+            0.152,
+            1.118,
+            0.981
+          ]
+        ]
+      }
+    ],
+    "inputs": "09dae4bbf2ccf6954cc928bb79988c9c7c953f09a27624c08c0f6b9a495f687c",
+    "instances": {
+      "adult": 1,
+      "prop-book": 1,
+      "prop-carton": 1,
+      "prop-globelamp": 1,
+      "prop-invitation": 1,
+      "prop-key": 1,
+      "prop-meal": 1,
+      "prop-sofa": 1,
+      "prop-steeldoor": 1
+    },
+    "meshCount": 199,
+    "mounts": [
+      [
+        "Edit_Adult",
+        "adult",
+        "person"
+      ],
+      [
+        "Edit_Carton",
+        "prop-carton",
+        "tripo"
+      ],
+      [
+        "Edit_GlobeLamp",
+        "prop-globelamp",
+        "tripo"
+      ],
+      [
+        "Edit_Invitation",
+        "prop-invitation",
+        "detail"
+      ],
+      [
+        "Edit_Meal",
+        "prop-meal",
+        "tripo"
+      ],
+      [
+        "Edit_Sofa",
+        "prop-sofa",
+        "tripo"
+      ],
+      [
+        "Edit_SteelDoor",
+        "prop-steeldoor",
+        "detail"
+      ],
+      [
+        "Edit_Book",
+        "prop-book",
+        "tripo"
+      ],
+      [
+        "Edit_Key",
+        "prop-key",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [
+      "Hips",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "Head",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+    ],
+    "poses": [],
+    "retained": [],
+    "scene": "p04a",
+    "sha256": "5e1b7207ba118a62a7e8f9b39dbd312ca3e69f777a1f067d452c42ac787e3886",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "adult",
+      "prop-book",
+      "prop-carton",
+      "prop-globelamp",
+      "prop-invitation",
+      "prop-key",
+      "prop-meal",
+      "prop-sofa",
+      "prop-steeldoor"
+    ]
+  },
+  "p04b": {
+    "anchors": 12,
+    "animationChannels": 0,
+    "bytes": 14949012,
+    "contacts": [],
+    "inputs": "a67294d6894290692f56048b71619baf50102b366fdb0d108770b8ef8ceef61d",
+    "instances": {
+      "prop-book": 1,
+      "prop-carton": 1,
+      "prop-contract": 1,
+      "prop-globelamp": 1,
+      "prop-key": 1,
+      "prop-meal": 1,
+      "prop-seal": 1,
+      "prop-sofa": 1,
+      "prop-steeldoor": 1
+    },
+    "meshCount": 144,
+    "mounts": [
+      [
+        "Edit_Carton",
+        "prop-carton",
+        "tripo"
+      ],
+      [
+        "Edit_Contract",
+        "prop-contract",
+        "detail"
+      ],
+      [
+        "Edit_GlobeLamp",
+        "prop-globelamp",
+        "tripo"
+      ],
+      [
+        "Edit_Meal",
+        "prop-meal",
+        "tripo"
+      ],
+      [
+        "Edit_Seal",
+        "prop-seal",
+        "detail"
+      ],
+      [
+        "Edit_Sofa",
+        "prop-sofa",
+        "tripo"
+      ],
+      [
+        "Edit_SteelDoor",
+        "prop-steeldoor",
+        "detail"
+      ],
+      [
+        "Edit_Book",
+        "prop-book",
+        "tripo"
+      ],
+      [
+        "Edit_Key",
+        "prop-key",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Hand",
+      "Edit_Hand.001",
+      "Edit_OpenMail"
+    ],
+    "scene": "p04b",
+    "sha256": "4746f99f838eb25011977f43b1cecdfbb4662cd718e4ad0a2477d07fd173b02c",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "prop-book",
+      "prop-carton",
+      "prop-contract",
+      "prop-globelamp",
+      "prop-key",
+      "prop-meal",
+      "prop-openmail",
+      "prop-seal",
+      "prop-sofa",
+      "prop-steeldoor"
+    ]
+  },
+  "p04c": {
+    "anchors": 97,
+    "animationChannels": 0,
+    "bytes": 17024620,
+    "contacts": [],
+    "inputs": "b64c342d3f717bd8714b00c7ec5a4e534cd118deafaa35f7851ae2bb5b65a33e",
+    "instances": {
+      "prop-book": 1,
+      "prop-carton": 1,
+      "prop-cloud": 86,
+      "prop-globelamp": 1,
+      "prop-goldenpath": 1,
+      "prop-key": 1,
+      "prop-meal": 1,
+      "prop-seal": 1,
+      "prop-sofa": 1,
+      "prop-steeldoor": 1
+    },
+    "meshCount": 247,
+    "mounts": [
+      [
+        "Edit_Carton",
+        "prop-carton",
+        "tripo"
+      ],
+      [
+        "Edit_GlobeLamp",
+        "prop-globelamp",
+        "tripo"
+      ],
+      [
+        "Edit_GoldenPath",
+        "prop-goldenpath",
+        "detail"
+      ],
+      [
+        "Edit_Cloud",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.001",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.002",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.003",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.004",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.005",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.006",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.007",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.008",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.009",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.010",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.011",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.012",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.013",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.014",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.015",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.016",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.017",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.018",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.019",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.020",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.021",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.022",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.023",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.024",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.025",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.026",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.027",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.028",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.029",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.030",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.031",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.032",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.033",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.034",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.035",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.036",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.037",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.038",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.039",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.040",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.041",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.042",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.043",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.044",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.045",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.046",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.047",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.048",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.049",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.050",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.051",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.052",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.053",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.054",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.055",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.056",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.057",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.058",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.059",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.060",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.061",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.062",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.063",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.064",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.065",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.066",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.067",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.068",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.069",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.070",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.071",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.072",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.073",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.074",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.075",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.076",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.077",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.078",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.079",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.080",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.081",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.082",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.083",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.084",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Cloud.085",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Meal",
+        "prop-meal",
+        "tripo"
+      ],
+      [
+        "Edit_Seal",
+        "prop-seal",
+        "detail"
+      ],
+      [
+        "Edit_Sofa",
+        "prop-sofa",
+        "tripo"
+      ],
+      [
+        "Edit_SteelDoor",
+        "prop-steeldoor",
+        "detail"
+      ],
+      [
+        "Edit_Book",
+        "prop-book",
+        "tripo"
+      ],
+      [
+        "Edit_Key",
+        "prop-key",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Hand",
+      "Edit_OpenMail"
+    ],
+    "scene": "p04c",
+    "sha256": "070397294e3de0de34334b817e72f127c47f6a616d3ce9bc3aa927eb60706889",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "prop-book",
+      "prop-carton",
+      "prop-cloud",
+      "prop-globelamp",
+      "prop-goldenpath",
+      "prop-key",
+      "prop-meal",
+      "prop-openmail",
+      "prop-seal",
+      "prop-sofa",
+      "prop-steeldoor"
+    ]
+  },
+  "p05a": {
+    "anchors": 32,
+    "animationChannels": 5,
+    "bytes": 28562860,
+    "contacts": [],
+    "inputs": "226bd7d493a367ef602d47e3ef4442ada448f72b442c554efb4b899c7182333a",
+    "instances": {
+      "Cloud 1": 33,
+      "Cloud 2": 30,
+      "Cloud 3": 30,
+      "Cottage 1": 5,
+      "Cottage 2": 6,
+      "Cottage 3": 5,
+      "Snow fir": 16,
+      "courier": 5,
+      "prop-bell": 1,
+      "prop-cloud": 7,
+      "prop-lodge": 1,
+      "prop-parcel": 20,
+      "prop-sleigh": 2,
+      "reindeer": 1,
+      "santa": 2
+    },
+    "meshCount": 384,
+    "mounts": [
+      [
+        "Drift 01",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Drift 02",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Drift 03",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Drift 04",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Drift 05",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Drift 06",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Drift 07",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Lodge",
+        "prop-lodge",
+        "tripo"
+      ],
+      [
+        "Edit_Bell",
+        "prop-bell",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.002",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.003",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.004",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.005",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.006",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.007",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.001",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.008",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.009",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.010",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.011",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.012",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.014",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.015",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.016",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.017",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.018",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.019",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Parcel.020",
+        "prop-parcel",
+        "tripo"
+      ],
+      [
+        "Edit_Reindeer",
+        "reindeer",
+        "person"
+      ],
+      [
+        "Edit_Courier.001",
+        "courier",
+        "person"
+      ],
+      [
+        "Edit_WhiteCurls.001",
+        "courier",
+        "contact"
+      ],
+      [
+        "Edit_Parcel.013",
+        "courier",
+        "contact"
+      ],
+      [
+        "Edit_Sleigh",
+        "prop-sleigh",
+        "tripo"
+      ],
+      [
+        "Edit_Courier",
+        "santa",
+        "person"
+      ],
+      [
+        "Edit_WhiteCurls",
+        "courier",
+        "person"
+      ],
+      [
+        "Edit_Courier.002",
+        "santa",
+        "person"
+      ],
+      [
+        "Edit_WhiteCurls.002",
+        "courier",
+        "person"
+      ],
+      [
+        "Edit_Sleigh.001",
+        "prop-sleigh",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [
+      "Hips",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_WhiteCurls",
+      "Edit_WhiteCurls.002"
+    ],
+    "scene": "p05a",
+    "sha256": "51f1e07fc3f3a070abd1bd3a89618b8a89538c8a6af6d6a55874b65b626c4dff",
+    "sourceChannels": 0,
+    "villages": 16,
+    "watched": [
+      "courier",
+      "prop-bell",
+      "prop-cloud",
+      "prop-lodge",
+      "prop-parcel",
+      "prop-sleigh",
+      "reindeer",
+      "santa"
+    ]
+  },
+  "p05b1": {
+    "anchors": 18,
+    "animationChannels": 0,
+    "bytes": 17210264,
+    "contacts": [],
+    "inputs": "75a49f12931632c163f45223cc7845245de651608c9afbe562ccd647653ab2a5",
+    "instances": {
+      "Cloud 1": 4,
+      "Cloud 2": 4,
+      "Cloud 3": 3,
+      "Cottage 1": 4,
+      "Cottage 2": 4,
+      "Cottage 3": 3,
+      "prop-clip": 1,
+      "prop-cup": 1,
+      "prop-curledwish": 1,
+      "prop-glove": 2,
+      "prop-letters": 5,
+      "prop-track": 1,
+      "prop-train": 1,
+      "prop-wagon": 1
+    },
+    "meshCount": 328,
+    "mounts": [
+      [
+        "Edit_Clip",
+        "prop-clip",
+        "tripo"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_CurledWish",
+        "prop-curledwish",
+        "detail"
+      ],
+      [
+        "Edit_Letters",
+        "prop-letters",
+        "tripo"
+      ],
+      [
+        "Edit_Letters.001",
+        "prop-letters",
+        "tripo"
+      ],
+      [
+        "Edit_Letters.002",
+        "prop-letters",
+        "tripo"
+      ],
+      [
+        "Edit_Letters.003",
+        "prop-letters",
+        "tripo"
+      ],
+      [
+        "Edit_Letters.004",
+        "prop-letters",
+        "tripo"
+      ],
+      [
+        "Edit_Track",
+        "prop-track",
+        "detail"
+      ],
+      [
+        "Edit_Train",
+        "prop-train",
+        "tripo"
+      ],
+      [
+        "Edit_Wagon",
+        "prop-wagon",
+        "tripo"
+      ],
+      [
+        "Edit_Glove",
+        "prop-glove",
+        "tripo"
+      ],
+      [
+        "Edit_Glove.001",
+        "prop-glove",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Book",
+      "Edit_Pendant",
+      "Edit_Pendant.001",
+      "Edit_Spool",
+      "Edit_Thread"
+    ],
+    "scene": "p05b1",
+    "sha256": "2230bff4428c8817c331f871e59412b6632db1bcd9b95c0c32dbf793030c452c",
+    "sourceChannels": 0,
+    "villages": 11,
+    "watched": [
+      "prop-book",
+      "prop-clip",
+      "prop-cup",
+      "prop-curledwish",
+      "prop-glove",
+      "prop-letters",
+      "prop-track",
+      "prop-train",
+      "prop-wagon"
+    ]
+  },
+  "p05b2": {
+    "anchors": 17,
+    "animationChannels": 0,
+    "bytes": 19533936,
+    "contacts": [],
+    "inputs": "3aa60eef59c864b23b43e609d65e1dcc92d663491582d6f13577311663245406",
+    "instances": {
+      "Cloud 1": 4,
+      "Cloud 2": 4,
+      "Cloud 3": 3,
+      "Cottage 1": 4,
+      "Cottage 2": 4,
+      "Cottage 3": 3,
+      "prop-cloud": 1,
+      "prop-fire": 1,
+      "prop-glove": 2,
+      "prop-letters": 1,
+      "prop-paper": 1,
+      "prop-plate": 3,
+      "prop-train": 1,
+      "prop-wagon": 1,
+      "prop-wind": 1
+    },
+    "meshCount": 312,
+    "mounts": [
+      [
+        "Edit_Cloud",
+        "prop-cloud",
+        "tripo"
+      ],
+      [
+        "Edit_Fire",
+        "prop-fire",
+        "detail"
+      ],
+      [
+        "Edit_Letters",
+        "prop-letters",
+        "tripo"
+      ],
+      [
+        "Edit_Paper",
+        "prop-paper",
+        "tripo"
+      ],
+      [
+        "Edit_Plate",
+        "prop-plate",
+        "detail"
+      ],
+      [
+        "Edit_Plate.001",
+        "prop-plate",
+        "detail"
+      ],
+      [
+        "Edit_Plate.002",
+        "prop-plate",
+        "detail"
+      ],
+      [
+        "Edit_Wind",
+        "prop-wind",
+        "tripo"
+      ],
+      [
+        "Edit_Train",
+        "prop-train",
+        "tripo"
+      ],
+      [
+        "Edit_Wagon",
+        "prop-wagon",
+        "tripo"
+      ],
+      [
+        "Edit_Glove",
+        "prop-glove",
+        "tripo"
+      ],
+      [
+        "Edit_Glove.001",
+        "prop-glove",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Clip",
+      "Edit_CurledWish",
+      "Edit_Pendant",
+      "Edit_Pendant.001",
+      "Edit_Spool"
+    ],
+    "scene": "p05b2",
+    "sha256": "149e4364e5724ec7968983d6bd9cf98237f4b9e6f6f19587e0e31d221c3e0106",
+    "sourceChannels": 0,
+    "villages": 11,
+    "watched": [
+      "prop-clip",
+      "prop-cloud",
+      "prop-curledwish",
+      "prop-fire",
+      "prop-glove",
+      "prop-letters",
+      "prop-paper",
+      "prop-plate",
+      "prop-train",
+      "prop-wagon",
+      "prop-wind"
+    ]
+  },
+  "p05b3": {
+    "anchors": 11,
+    "animationChannels": 0,
+    "bytes": 16023324,
+    "contacts": [],
+    "inputs": "087e556eef14fc2b8827e81e3900f19c6aedec9d6844b6520c2856d786d2cee1",
+    "instances": {
+      "Cloud 1": 4,
+      "Cloud 2": 4,
+      "Cloud 3": 3,
+      "Cottage 1": 4,
+      "Cottage 2": 4,
+      "Cottage 3": 3,
+      "prop-glove": 2,
+      "prop-letters": 1,
+      "prop-train": 1,
+      "prop-wagon": 1
+    },
+    "meshCount": 408,
+    "mounts": [
+      [
+        "Edit_Train",
+        "prop-train",
+        "tripo"
+      ],
+      [
+        "Edit_Wagon",
+        "prop-wagon",
+        "tripo"
+      ],
+      [
+        "Edit_Glove",
+        "prop-glove",
+        "tripo"
+      ],
+      [
+        "Edit_Glove.001",
+        "prop-glove",
+        "tripo"
+      ],
+      [
+        "Edit_Letters",
+        "prop-letters",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Hand",
+      "Edit_Hand.001",
+      "Edit_Pendant",
+      "Edit_Pendant.001",
+      "Edit_Skylight",
+      "Edit_Snow"
+    ],
+    "scene": "p05b3",
+    "sha256": "3c5680e5686f549bd9ff53e9ab4c6e6c2dd1732536693d91fbf5d00ac081fc20",
+    "sourceChannels": 0,
+    "villages": 11,
+    "watched": [
+      "prop-glove",
+      "prop-letters",
+      "prop-snow",
+      "prop-train",
+      "prop-wagon"
+    ]
+  },
+  "p05b4": {
+    "anchors": 10,
+    "animationChannels": 0,
+    "bytes": 24582204,
+    "contacts": [],
+    "inputs": "d8c22440693d8e6e000f3829fb1698969a483bb75e492892571ced362b9c4eff",
+    "instances": {
+      "adult": 1,
+      "prop-mirror": 1,
+      "prop-rack_beard": 1,
+      "prop-rack_boots": 1,
+      "prop-rack_coat": 1,
+      "prop-rack_glasses": 1,
+      "prop-rack_gloves": 1,
+      "prop-rack_hat": 1,
+      "prop-rack_pants": 1,
+      "prop-rack_wig": 1
+    },
+    "meshCount": 260,
+    "mounts": [
+      [
+        "Edit_Mirror",
+        "prop-mirror",
+        "tripo"
+      ],
+      [
+        "Edit_Rack_beard",
+        "prop-rack_beard",
+        "tripo"
+      ],
+      [
+        "Edit_Rack_boots",
+        "prop-rack_boots",
+        "tripo"
+      ],
+      [
+        "Edit_Rack_coat",
+        "prop-rack_coat",
+        "tripo"
+      ],
+      [
+        "Edit_Rack_glasses",
+        "prop-rack_glasses",
+        "detail"
+      ],
+      [
+        "Edit_Rack_gloves",
+        "prop-rack_gloves",
+        "tripo"
+      ],
+      [
+        "Edit_Rack_hat",
+        "prop-rack_hat",
+        "tripo"
+      ],
+      [
+        "Edit_Rack_pants",
+        "prop-rack_pants",
+        "tripo"
+      ],
+      [
+        "Edit_Rack_wig",
+        "prop-rack_wig",
+        "tripo"
+      ],
+      [
+        "Edit_Visitor",
+        "adult",
+        "person"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [],
+    "scene": "p05b4",
+    "sha256": "93ec688612b1df8964edf2b23038e3de396aa46d9acb3d906e6f39a202df0d0d",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "adult",
+      "prop-mirror",
+      "prop-rack_beard",
+      "prop-rack_boots",
+      "prop-rack_coat",
+      "prop-rack_glasses",
+      "prop-rack_gloves",
+      "prop-rack_hat",
+      "prop-rack_pants",
+      "prop-rack_wig"
+    ]
+  },
+  "p05b5": {
+    "anchors": 3,
+    "animationChannels": 0,
+    "bytes": 13785536,
+    "contacts": [],
+    "inputs": "05c9a98f2bbd1c6f7dfa1c454fee2c391172097b571b8353c1eb986ee7d73ed9",
+    "instances": {
+      "prop-mirror": 1,
+      "santa": 1
+    },
+    "meshCount": 259,
+    "mounts": [
+      [
+        "Edit_Mirror",
+        "prop-mirror",
+        "tripo"
+      ],
+      [
+        "Edit_Visitor",
+        "santa",
+        "person"
+      ]
+    ],
+    "posedJoints": [
+      "Head",
+      "LeftArm",
+      "LeftForeArm"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_StarGlove"
+    ],
+    "scene": "p05b5",
+    "sha256": "1d4054b93a929e2fad53d2659a02e7878f41e78c0050ea36025677a3ec103e84",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "prop-mirror",
+      "santa"
+    ]
+  },
+  "p06a": {
+    "anchors": 20,
+    "animationChannels": 1,
+    "bytes": 23189032,
+    "contacts": [],
+    "inputs": "8aea68f4235f19a14666161dff82b2a8486d0ee98a2913dda53386ac801e2abf",
+    "instances": {
+      "cyclist": 2,
+      "prop-bike": 1,
+      "prop-cat": 1,
+      "prop-cutout": 1,
+      "prop-floralquilt": 1,
+      "prop-house": 1,
+      "prop-ladder": 1,
+      "prop-light": 1,
+      "prop-mailbox": 1,
+      "prop-plant": 6,
+      "prop-repairshop": 1,
+      "prop-treeline": 1,
+      "stocking-street-night": 1
+    },
+    "meshCount": 114,
+    "mounts": [
+      [
+        "Edit_Cyclist",
+        "cyclist",
+        "person"
+      ],
+      [
+        "Edit_Roadster",
+        "cyclist",
+        "contact"
+      ],
+      [
+        "Edit_Bike",
+        "prop-bike",
+        "tripo"
+      ],
+      [
+        "Edit_Cat",
+        "prop-cat",
+        "tripo"
+      ],
+      [
+        "Edit_House",
+        "prop-house",
+        "night"
+      ],
+      [
+        "Edit_Plant",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.001",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.002",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.003",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.004",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_Plant.005",
+        "prop-plant",
+        "tripo"
+      ],
+      [
+        "Edit_FloralQuilt",
+        "prop-floralquilt",
+        "detail"
+      ],
+      [
+        "Edit_Cutout",
+        "prop-cutout",
+        "detail"
+      ],
+      [
+        "Edit_Stocking",
+        "stocking-street-night",
+        "variant"
+      ],
+      [
+        "Edit_Ladder",
+        "prop-ladder",
+        "tripo"
+      ],
+      [
+        "Edit_Light",
+        "prop-light",
+        "tripo"
+      ],
+      [
+        "Edit_Mailbox",
+        "prop-mailbox",
+        "tripo"
+      ],
+      [
+        "Edit_RepairShop",
+        "prop-repairshop",
+        "tripo"
+      ],
+      [
+        "Edit_TreeLine",
+        "prop-treeline",
+        "detail"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_TreeLine.001"
+    ],
+    "scene": "p06a",
+    "sha256": "d330c39215e28f6aebd649194fdeb07707f026ed756c527f5decdfbf2ddf9539",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "cyclist",
+      "prop-bike",
+      "prop-cat",
+      "prop-cutout",
+      "prop-floralquilt",
+      "prop-house",
+      "prop-ladder",
+      "prop-light",
+      "prop-mailbox",
+      "prop-plant",
+      "prop-repairshop",
+      "prop-stocking",
+      "prop-treeline"
+    ]
+  },
+  "p06b1": {
+    "anchors": 7,
+    "animationChannels": 0,
+    "bytes": 10680240,
+    "contacts": [],
+    "inputs": "599208a76626d28f083b7f2e8fb17db9d05510cb1035ba729115d8aa2dcda391",
+    "instances": {
+      "frame-knock": 1,
+      "prop-cup": 1,
+      "prop-eraser": 1,
+      "prop-mist": 1,
+      "prop-sink": 1,
+      "prop-stocking": 1
+    },
+    "meshCount": 118,
+    "mounts": [
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_Eraser",
+        "prop-eraser",
+        "long"
+      ],
+      [
+        "Edit_Mist",
+        "prop-mist",
+        "detail"
+      ],
+      [
+        "Edit_Sink",
+        "prop-sink",
+        "tripo"
+      ],
+      [
+        "Edit_Stocking",
+        "prop-stocking",
+        "tripo"
+      ],
+      [
+        "Edit_Frame",
+        "frame-knock",
+        "variant"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Glove"
+    ],
+    "scene": "p06b1",
+    "sha256": "497cc6bd979c9a2c7dc633a65e1d425a3a24fa89c55bfaf2f71f8865e4cef4a4",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "prop-cup",
+      "prop-eraser",
+      "prop-frame",
+      "prop-glove",
+      "prop-mist",
+      "prop-sink",
+      "prop-stocking"
+    ]
+  },
+  "p06b2": {
+    "anchors": 7,
+    "animationChannels": 0,
+    "bytes": 20959552,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "calm",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Bare foot",
+          "Bed socks",
+          "Crouched knee",
+          "Cuff welt",
+          "Fleece lining",
+          "Heel",
+          "Pressed clay",
+          "Turned cuff",
+          "bud"
+        ]
+      }
+    ],
+    "inputs": "13881b08b47bd2424a9e10a80712d2aae80b4dfa7d67064065fbcdb154cca6cc",
+    "instances": {
+      "child": 6,
+      "frame-stool": 1,
+      "prop-cup": 1,
+      "prop-eraser": 1,
+      "prop-sink": 1,
+      "prop-stool": 1
+    },
+    "meshCount": 120,
+    "mounts": [
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Eraser",
+        "prop-eraser",
+        "short"
+      ],
+      [
+        "Edit_Frame",
+        "frame-stool",
+        "variant"
+      ],
+      [
+        "Edit_Sink",
+        "prop-sink",
+        "tripo"
+      ],
+      [
+        "Edit_Stool",
+        "prop-stool",
+        "tripo"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Mist"
+    ],
+    "scene": "p06b2",
+    "sha256": "6379c17e605572133be01d15e57950a5f6ee1cb3a5436b60360d378dd1fa3fd5",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "prop-cup",
+      "prop-eraser",
+      "prop-frame",
+      "prop-mist",
+      "prop-sink",
+      "prop-stool"
+    ]
+  },
+  "p06b3": {
+    "anchors": 6,
+    "animationChannels": 0,
+    "bytes": 19633220,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "laugh",
+        "hands": [
+          "Hand_rest_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      }
+    ],
+    "inputs": "ddf0087be6925dbf5dd1106387ca05189458a51c36c511835b6e91975862fe7f",
+    "instances": {
+      "child": 6,
+      "frame-outside": 1,
+      "prop-cup": 1,
+      "prop-eraser": 1,
+      "prop-sink": 1,
+      "prop-stocking": 1
+    },
+    "meshCount": 151,
+    "mounts": [
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_Eraser",
+        "prop-eraser",
+        "long"
+      ],
+      [
+        "Edit_Sink",
+        "prop-sink",
+        "tripo"
+      ],
+      [
+        "Edit_Stocking",
+        "prop-stocking",
+        "tripo"
+      ],
+      [
+        "Edit_Frame",
+        "frame-outside",
+        "variant"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [],
+    "scene": "p06b3",
+    "sha256": "9f5a2f0dfc17b1b38cb0034f749568f04bec5bb8398a3fd26a51c99fd111c424",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "prop-cup",
+      "prop-eraser",
+      "prop-frame",
+      "prop-sink",
+      "prop-stocking"
+    ]
+  },
+  "p06c1": {
+    "anchors": 7,
+    "animationChannels": 0,
+    "bytes": 26234036,
+    "contacts": [
+      {
+        "actor": "child",
+        "chest": "Checked pyjamas",
+        "expression": "open",
+        "hands": [
+          "Hand_receive_L",
+          "Hand_rest_R"
+        ],
+        "head": "Little one",
+        "retained": [
+          "Cuff welt",
+          "Fleece lining",
+          "Pressed clay",
+          "Turned cuff"
+        ]
+      },
+      {
+        "actor": "santa",
+        "anchor": "Edit_Visitor",
+        "wrists": [
+          [
+            1.075,
+            1.78,
+            0.13
+          ],
+          [
+            -1.08,
+            2.38,
+            0.91
+          ]
+        ]
+      }
+    ],
+    "inputs": "2d23c83fa64239770809283070137b53106d031e0226f9328184b1143ec9d48d",
+    "instances": {
+      "child": 6,
+      "frame-meeting": 1,
+      "prop-cup": 1,
+      "prop-flurry": 1,
+      "prop-onions": 1,
+      "santa": 1
+    },
+    "meshCount": 191,
+    "mounts": [
+      [
+        "Checked pyjamas",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve",
+        "child",
+        "contact"
+      ],
+      [
+        "Gathered sleeve.001",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_receive_L",
+        "child",
+        "contact"
+      ],
+      [
+        "Hand_rest_R",
+        "child",
+        "contact"
+      ],
+      [
+        "Little one",
+        "child",
+        "person"
+      ],
+      [
+        "Edit_Flurry",
+        "prop-flurry",
+        "detail"
+      ],
+      [
+        "Edit_Visitor",
+        "santa",
+        "person"
+      ],
+      [
+        "Edit_Frame",
+        "frame-meeting",
+        "variant"
+      ],
+      [
+        "Edit_Cup",
+        "prop-cup",
+        "tripo"
+      ],
+      [
+        "Edit_Onions",
+        "prop-onions",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [
+      "Head",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_Snow"
+    ],
+    "scene": "p06c1",
+    "sha256": "1e448f9c1f2c200e893e07220ae401d8e58e858907c529191a132f22efc6130d",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "child",
+      "prop-cup",
+      "prop-flurry",
+      "prop-frame",
+      "prop-onions",
+      "prop-snow",
+      "santa"
+    ]
+  },
+  "p07a": {
+    "anchors": 9,
+    "animationChannels": 0,
+    "bytes": 13083668,
+    "contacts": [],
+    "inputs": "dfd602615eb108242d4c5c7fbc80f0bcee133f45d1559ee52efe8fbd60b94eb8",
+    "instances": {
+      "prop-book": 1,
+      "prop-carton": 1,
+      "prop-globelamp": 1,
+      "prop-key": 1,
+      "prop-meal": 1,
+      "prop-openmail": 1,
+      "prop-postmark": 1,
+      "prop-sofa": 1
+    },
+    "meshCount": 136,
+    "mounts": [
+      [
+        "Edit_Carton",
+        "prop-carton",
+        "tripo"
+      ],
+      [
+        "Edit_GlobeLamp",
+        "prop-globelamp",
+        "tripo"
+      ],
+      [
+        "Edit_Meal",
+        "prop-meal",
+        "tripo"
+      ],
+      [
+        "Edit_OpenMail",
+        "prop-openmail",
+        "detail"
+      ],
+      [
+        "Edit_Sofa",
+        "prop-sofa",
+        "tripo"
+      ],
+      [
+        "Edit_Postmark",
+        "prop-postmark",
+        "detail"
+      ],
+      [
+        "Edit_Book",
+        "prop-book",
+        "tripo"
+      ],
+      [
+        "Edit_Key",
+        "prop-key",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Card"
+    ],
+    "scene": "p07a",
+    "sha256": "20a12041b57fc7a57fa71c547a80b58c58dbc4ce7168a0c9c1046edf60311dbd",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "prop-book",
+      "prop-card",
+      "prop-carton",
+      "prop-globelamp",
+      "prop-key",
+      "prop-meal",
+      "prop-openmail",
+      "prop-postmark",
+      "prop-sofa"
+    ]
+  },
+  "p07b": {
+    "anchors": 7,
+    "animationChannels": 0,
+    "bytes": 14484164,
+    "contacts": [],
+    "inputs": "886f7772b7df3dca63f4d69b556632a6e7152354a78b4ecfe8c80667e3cd443f",
+    "instances": {
+      "prop-book": 1,
+      "prop-card": 1,
+      "prop-carton": 1,
+      "prop-globelamp": 1,
+      "prop-key": 1,
+      "prop-meal": 1,
+      "prop-sofa": 1
+    },
+    "meshCount": 138,
+    "mounts": [
+      [
+        "Edit_Carton",
+        "prop-carton",
+        "tripo"
+      ],
+      [
+        "Edit_GlobeLamp",
+        "prop-globelamp",
+        "tripo"
+      ],
+      [
+        "Edit_Meal",
+        "prop-meal",
+        "tripo"
+      ],
+      [
+        "Edit_Sofa",
+        "prop-sofa",
+        "tripo"
+      ],
+      [
+        "Edit_Card",
+        "prop-card",
+        "detail"
+      ],
+      [
+        "Edit_Book",
+        "prop-book",
+        "tripo"
+      ],
+      [
+        "Edit_Key",
+        "prop-key",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [],
+    "scene": "p07b",
+    "sha256": "724f5bee936a5b6da60ab0e28cf1bae2466c424532e01fad3c9cbadf20584532",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "prop-book",
+      "prop-card",
+      "prop-carton",
+      "prop-globelamp",
+      "prop-key",
+      "prop-meal",
+      "prop-sofa"
+    ]
+  },
+  "p07c": {
+    "anchors": 9,
+    "animationChannels": 0,
+    "bytes": 15268080,
+    "contacts": [],
+    "inputs": "f6f659b193bcb534f83ecdcfb2b5204d34ec8d2fe0529e702fc9bdfb26a383a4",
+    "instances": {
+      "prop-book": 1,
+      "prop-card": 1,
+      "prop-carton": 1,
+      "prop-globelamp": 1,
+      "prop-key": 1,
+      "prop-meal": 1,
+      "prop-sofa": 1,
+      "prop-steeldoor": 1
+    },
+    "meshCount": 160,
+    "mounts": [
+      [
+        "Edit_Carton",
+        "prop-carton",
+        "tripo"
+      ],
+      [
+        "Edit_GlobeLamp",
+        "prop-globelamp",
+        "tripo"
+      ],
+      [
+        "Edit_Meal",
+        "prop-meal",
+        "tripo"
+      ],
+      [
+        "Edit_Sofa",
+        "prop-sofa",
+        "tripo"
+      ],
+      [
+        "Edit_SteelDoor",
+        "prop-steeldoor",
+        "detail"
+      ],
+      [
+        "Edit_Card",
+        "prop-card",
+        "detail"
+      ],
+      [
+        "Edit_Book",
+        "prop-book",
+        "tripo"
+      ],
+      [
+        "Edit_Key",
+        "prop-key",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [],
+    "poses": [],
+    "retained": [
+      "Edit_Flurry"
+    ],
+    "scene": "p07c",
+    "sha256": "a779b098cdecdfe118a25ebcb6b7679bd137aa2ea447a802417d1ded2c16a1ae",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "prop-book",
+      "prop-card",
+      "prop-carton",
+      "prop-flurry",
+      "prop-globelamp",
+      "prop-key",
+      "prop-meal",
+      "prop-sofa",
+      "prop-steeldoor"
+    ]
+  },
+  "p07d": {
+    "anchors": 11,
+    "animationChannels": 0,
+    "bytes": 36625360,
+    "contacts": [
+      {
+        "actor": "adult",
+        "anchor": "Edit_Adult",
+        "wrists": [
+          [
+            0.34,
+            1.72,
+            1.2
+          ],
+          [
+            -0.64,
+            0.66,
+            0.73
+          ]
+        ]
+      }
+    ],
+    "inputs": "d91a9a6a332c7db8de175c98dc445ef4edc944ce2a79d18ed6ffccb10e11ef51",
+    "instances": {
+      "adult": 1,
+      "prop-book": 1,
+      "prop-carton": 1,
+      "prop-eraser": 1,
+      "prop-globelamp": 1,
+      "prop-invitation": 1,
+      "prop-key": 1,
+      "prop-meal": 1,
+      "prop-sofa": 1
+    },
+    "meshCount": 206,
+    "mounts": [
+      [
+        "Edit_Adult",
+        "adult",
+        "person"
+      ],
+      [
+        "Edit_Carton",
+        "prop-carton",
+        "tripo"
+      ],
+      [
+        "Edit_GlobeLamp",
+        "prop-globelamp",
+        "tripo"
+      ],
+      [
+        "Edit_Letter",
+        "prop-invitation",
+        "detail"
+      ],
+      [
+        "Edit_Meal",
+        "prop-meal",
+        "tripo"
+      ],
+      [
+        "Edit_Sofa",
+        "prop-sofa",
+        "tripo"
+      ],
+      [
+        "Edit_TreeBase",
+        "prop-eraser",
+        "short"
+      ],
+      [
+        "Edit_Book",
+        "prop-book",
+        "tripo"
+      ],
+      [
+        "Edit_Key",
+        "prop-key",
+        "tripo"
+      ]
+    ],
+    "posedJoints": [
+      "Hips",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "Head",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+    ],
+    "poses": [],
+    "retained": [
+      "Edit_Fir",
+      "Edit_Flurry"
+    ],
+    "scene": "p07d",
+    "sha256": "93c7432520aeeab9a2827234f464874b8fbcea398903f91f1f436d7f1f8c81f0",
+    "sourceChannels": 0,
+    "villages": 0,
+    "watched": [
+      "adult",
+      "prop-book",
+      "prop-carton",
+      "prop-eraser",
+      "prop-flurry",
+      "prop-globelamp",
+      "prop-invitation",
+      "prop-key",
+      "prop-meal",
+      "prop-sofa"
+    ]
+  }
+}

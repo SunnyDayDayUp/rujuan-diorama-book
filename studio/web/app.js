@@ -10,7 +10,7 @@ const notes=new Map();
 const page = () => book.pages[at];
 const keys = p => [p.id+'-mini', ...(p.panorama.trim() ? [p.id+'-pano'] : [])];
 const slots = () => book.pages.flatMap(keys);
-let overview=false;
+let overview=false,modelVersion;
 const sceneCleanups=[];
 function reviewKeys(p){
   const order=keys(p);
@@ -36,6 +36,7 @@ function accept(data){
   book=data.book;
   looks=data.settings||{};
   lookVersion=data.visualVersion;
+  modelVersion=data.modelVersion;
   const entry=books?.find(b=>base==='/api/'+b.id+'/');
   if(entry)Object.assign(entry,{title:book.title,edition:book.edition,pages:book.pages.length});
   book.checked ??= [];
@@ -659,10 +660,33 @@ function readPage(i){
     modal.scrollTop=0;return;
   }
   popup(`<div class="between"><span class="kicker">文字试读　${i+1} / ${book.pages.length}</span>${btn('close','关闭','flat')}</div>
-  <h2>${esc(title(p))}</h2><p class="quote">${esc(p.text)}</p><p>${esc(p.voice)}</p>
+  <h2>${esc(title(p))}</h2>${base==='/api/window-snow/'?'<div class="read-shots" hidden></div>':''}<p class="quote">${esc(p.text)}</p><p>${esc(p.voice)}</p>
   ${p.panorama?`<p class="body">此处进入全景 · ${esc(p.panorama)}</p>`:''}
   <div class="actions">${btn('read:'+(i-1),'上一页','',!i)}${i+1===book.pages.length?btn('close','合书','primary'):btn('read:'+(i+1),'下一页 →','primary')}</div>`);
   modal.scrollTop=0;
+  const strip=modal.querySelector('.read-shots');
+  if(strip)showPageShots(strip,i+1);
+}
+async function showPageShots(strip,pageNumber){
+  // The scripted reader and the seven-page text preview share confirmed stills.
+  try{
+    const response=await fetch('/window-snow/screening.json',{cache:'no-store'});
+    if(!response.ok)return;
+    const data=await response.json();
+    if(!strip.isConnected)return;
+    const shots=(data.confirmed||[]).filter(s=>s.id.startsWith('p'+String(pageNumber).padStart(2,'0')));
+    if(!shots.length)return;
+    for(const shot of shots){
+      const card=document.createElement('button'),image=document.createElement('img');
+      image.src=base+shot.poster;image.alt='';
+      card.type='button';
+      card.title='在互动试读中打开 '+shot.title;
+      card.append(image,document.createTextNode(shot.code+'　'+shot.title));
+      card.onclick=()=>{modal.close();openSnowScreening(shot.id,'confirmed')};
+      strip.append(card);
+    }
+    strip.hidden=false;
+  }catch(error){console.warn('本次文字试读未能载入确认镜头',error)}
 }
 function exportText(){
   const out=[`# ${book.title} · ${book.edition}`,book.source,summary(),book.approved?'分页已确认':'分页草稿',book.style];
@@ -1031,7 +1055,8 @@ async function syncBook(manual=false){
   try{
     const before=revision, incoming=await request('book');
     if(before!==revision){missed=true;return}
-    const changed=incoming.revision!==before||incoming.visualVersion!==lookVersion;
+    const changed=incoming.revision!==before||incoming.visualVersion!==lookVersion||
+      (tab>5&&modelVersion!==incoming.modelVersion);
     if(!manual&&!changed&&!pendingUI)return;
     if(editing()){
       $('#sync').textContent='待刷新';

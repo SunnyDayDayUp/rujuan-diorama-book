@@ -8,19 +8,55 @@ export function findPart(root,name){
   root.traverse(o=>{if(!selected&&originalName(o)===name)selected=o})
   return selected
 }
-export function paint(root,colors){
-  if(!colors||!Object.keys(colors).length)return
-  const copies=new Map()
-  root.traverse(o=>{
-    if(!o.isMesh||!o.material?.color||!Object.hasOwn(colors,o.material.name))return
-    const m=o.material
+// These choices belong to a particular actor. Never tag a material shared
+// with another character or serialize the desk's bindings into a GLB.
+export const materialChoices=new WeakMap()
+export const originalPrograms=new WeakMap()
+// Use the same fabric coordinates as the standalone figure, even when the
+// scene scales each limb separately to match a pose.
+export function textileScale(mesh,material=mesh.material){
+  let matrix=mesh.matrixWorld
+  if(materialChoices.has(material)){
+    for(let p=mesh;p;p=p.parent){
+      if(p.userData.template||p.userData.asset){
+        matrix=p.matrixWorld.clone().invert().multiply(matrix)
+        break
+      }
+    }
+  }
+  return new T.Vector3().setFromMatrixScale(matrix)
+}
+export function choiceFor(picks,name){
+  if(!picks)return
+  if(Object.hasOwn(picks,name))return picks[name]
+  // Existing sculpted fibres take the fabric's dye unless picked separately.
+  if(name?.startsWith('Tufts / ')){
+    const fabric='Little / '+name.slice(8)
+    if(Object.hasOwn(picks,fabric))return picks[fabric]
+  }
+  return picks['@all']
+}
+export function paintMesh(o,style,copies){
+  if(!o.isMesh||(!style.colors&&!style.materialPicks))return
+  function styled(m){
+    if(!m?.color)return m
+    const pick=choiceFor(style.materialPicks,m.name)
+    const color=style.colors&&Object.hasOwn(style.colors,m.name)&&style.colors[m.name]
+    if(!pick&&!color)return m
     if(!copies.has(m)){
       const clone=m.clone()
-      clone.color.set(colors[m.name])
+      if(color)clone.color.set(color)
+      if(pick)materialChoices.set(clone,pick)
       copies.set(m,clone)
     }
-    o.material=copies.get(m)
-  })
+    return copies.get(m)
+  }
+  o.material=Array.isArray(o.material)?o.material.map(styled):styled(o.material)
+}
+export function paint(root,colors,materialPicks){
+  if(!materialPicks&&(!colors||!Object.keys(colors).length))return
+  const copies=new Map()
+  root.traverse(o=>paintMesh(o,{colors,materialPicks},copies))
 }
 // Each edit is a delta from the original pivot, never accumulated on reload.
 export function transform(node,base,delta){
@@ -39,7 +75,7 @@ export function applyStyles(root,styles=[]){
     }
     const selected=findPart(root,style.node)
     if(!selected)continue
-    paint(selected,style.colors)
+    paint(selected,style.colors,style.materialPicks)
     for(const [key,delta] of Object.entries(style.transforms||{})){
       const target=findPart(selected,key)
       if(target)transform(target,target.clone(false),delta)

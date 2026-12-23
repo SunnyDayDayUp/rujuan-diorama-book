@@ -140,7 +140,11 @@ if '--hands-only' not in sys.argv:
         swatch(material)
         render(folder,[material])
         save(folder/(slug+'.blend'))
-        write_item(slug,rank,title,'material',note,[slug+'.blend'],kid.pack(key))
+        files=[slug+'.blend']
+        if key=='cloth':
+            (folder/'check.png').write_bytes(bpy.data.images['Blue check cotton'].packed_file.data)
+            files.append('check.png')
+        write_item(slug,rank,title,'material',note,files,kid.pack(key))
     folder=ROOT/'items'/'boucle'
     folder.mkdir(exist_ok=True,parents=True)
     textures=sorted((STORY/'textures').glob('wool_boucle_*_1k.jpg'))

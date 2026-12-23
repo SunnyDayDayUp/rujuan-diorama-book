@@ -7,7 +7,7 @@ from layout import ROOT,BOOK,SHOTS,pages
 from mesh import Source,Model,F,merge,glb,quat,load
 from parts import part,costume
 
-def cluster(data,step):
+def cluster(data,step,keep_uv=False):
     p,n,t,uv,c=data
     if len(p)>320:
         # Keep separate vertices at creases. Preserve the original fibre swatches,
@@ -15,7 +15,13 @@ def cluster(data,step):
         x,y,z=np.rint(p.T/step).astype('i8')
         nx,ny,nz=np.rint(n.T*1.25).astype('i8')
         key=(((x*4096+y)*4096+z)*64+nx*16+ny*4+nz)
+        if keep_uv and uv is not None:
+            # A position and normal can be shared at a UV island boundary.
+            # Welding its two charts sends a sliver across the entire atlas.
+            a,b=np.rint(uv.T*48).astype('i8')
+            key=(key*256+a)*256+b
         _,first,inv=np.unique(key,return_index=True,return_inverse=True)
+        inv=inv.ravel()
         t=inv[t]
         a,b,d=t.T
         t=t[(a!=b)&(a!=d)&(b!=d)]
@@ -198,4 +204,3 @@ if __name__=='__main__':
     out.mkdir(exist_ok=True,parents=True)
     jobs=[(*item,work/'binding',out) for item in pages() if not sys.argv[2:] or item[0] in sys.argv[2:]]
     with ProcessPoolExecutor(max_workers=3) as pool:list(pool.map(build,jobs))
-

@@ -14,7 +14,7 @@
     return read(api+'/'+action,{method:'POST',body,headers:{'X-Revision':'new','X-Label':encodeURIComponent(JSON.stringify(label))}});
   }
 
-  async function openLibrary(bookId){
+  async function openLibrary(bookId,picker){
     const host=document.createElement('div');
     const root=host.attachShadow({mode:'open'});
     const $=q=>root.querySelector(q);
@@ -61,7 +61,12 @@
       </dialog>`;
     const dialog=$('#shared-library'), form=$('form'), importer=$('#import-dialog'), file=$('[type=file]');
     const search=$('#asset-search'), target=$('#target-book'), grid=$('#assets'), detail=$('#detail');
-    let items=[], books=[], selected='', filter='all', timer, working=false;
+    let items=[], books=[], selected=picker?.dataset.current||'', filter=picker?'material':'all', timer, working=false;
+    if(picker){
+      $('#heading').textContent='共享材质 · '+picker.dataset.person;
+      $('#import-new').hidden=true;
+      target.disabled=true;
+    }
     const warn=message=>{
       clearTimeout(timer);
       $('output').textContent=message;
@@ -75,20 +80,29 @@
       const item=items.find(i=>i.id===selected);
       if(!item){detail.innerHTML='<p>选择一件素材查看详情</p>';return}
       const saved=item.books.includes(target.value);
+      const wool=item.id==='felt-needle';
+      const active=wool&&item.activeBooks?.includes(target.value);
       const copy=filter==='mine';
       const folder=(copy?'stories/'+target.value+'/shared/':'shared-assets/items/')+item.id+'/';
       detail.innerHTML=`
         <div class="hero">${photo(item)}${item.kind==='hand'&&window.previewClayHands?'<button id="spin">旋转手模　↻</button>':''}</div>
         <div class="line"><h2>${escape(item.title)}</h2><small>${kinds[item.kind]}</small></div>
         <p>${escape(item.note)}</p>
+        ${picker?`<div class="finish">
+          <button id="try-swatch" class="primary" ${picker.dataset.materials.split(',').includes(item.id)?'':'disabled'}>用于当前人物</button>
+          <small>${picker.dataset.materials.split(',').includes(item.id)?'返回人物详情预览，点击「保存修改」后生效。':'这个 BLEND 还没有工作台预览，可下载后在 Blender 中使用。'}</small>
+        </div>`:wool?`<div class="finish">
+          <button id="apply-felt" class="${active?'':'primary'}" ${!target.value||working?'disabled':''}>${active?'恢复本书原材质':'应用到本书全部模型'}</button>
+          <small>${active?'已应用到':'自动存入并应用到'}人物、场景和道具的 3D 视图。可随时恢复，原文件与导出的 GLB 保持不变。</small>
+        </div>`:''}
         <div class="source">${escape(item.credit)}</div>
         ${item.source?`<div class="source">${escape(item.source)}</div>`:''}
         <div class="files">${item.files.map((name,i)=>{
-          const label=name.includes('_disp_')?'高度图':name.includes('_nor_gl_')?'法线图':name.split('.').pop().toUpperCase();
+          const label=wool&&name==='wool.png'?'羊毛纹理':name.includes('_disp_')?'高度图':name.includes('_nor_gl_')?'法线图':name.split('.').pop().toUpperCase();
           return `<button data-file="${i}" title="${escape(name)}">↓　${label}</button>`;
         }).join('')}</div>
         <div class="path">${copy?'本书副本':'共享原件'}　${escape(folder)}</div>
-        <button id="take" class="primary" ${saved||!target.value||working?'disabled':''}>${saved?'✓ 已存入此书':'存入此书'}</button>
+        <button id="take" class="${wool?'':'primary'}" ${saved||!target.value||working?'disabled':''}>${saved?'✓ 已存入此书':wool?'仅存入此书':'存入此书'}</button>
         <small class="explain">${saved?'本书副本保存在 stories/'+target.value+'/shared/ 下。':'保存独立副本，原件和其他书稿保持不变。'}</small>`;
       if($('#spin'))$('#spin').onclick=async()=>{
         const panel=$('#inspect-hands');
@@ -99,10 +113,31 @@
         try{await window.previewClayHands(panel,item.id)}
         catch{panel.querySelector('.loading').textContent='三维预览不可用，可下载 GLB 查看。'}
       };
+      if(picker)$('#try-swatch').onclick=()=>{
+        dialog.close();
+        picker.dispatchEvent(new CustomEvent('pick-material',{detail:item.id}));
+        picker.focus({preventScroll:true});
+      };
+      if(wool&&!picker)$('#apply-felt').onclick=async()=>{
+        if(working)return;
+        const book=target.value, enabled=!active;
+        working=true;
+        $('#apply-felt').disabled=$('#take').disabled=target.disabled=true;
+        try{
+          const detail=await post('finish',JSON.stringify({book,enabled}));
+          if(!saved&&enabled)item.books.push(book);
+          item.activeBooks=(item.activeBooks||[]).filter(id=>id!==book);
+          if(enabled)item.activeBooks.push(book);
+          window.dispatchEvent(new CustomEvent('book-finish',{detail}));
+          warn('《'+books.find(b=>b.id===book).title+'》'+(enabled?'已应用针刺羊毛毡':'已恢复原材质'));
+        }catch(e){warn(e.message)}
+        finally{working=false;target.disabled=false;render()}
+      };
       $('#take').onclick=async()=>{
         const book=target.value;
         working=true;
         $('#take').disabled=true;
+        if(wool&&!picker)$('#apply-felt').disabled=true;
         try{
           await post('take',JSON.stringify({book,id:item.id}));
           item.books.push(book);
@@ -128,17 +163,17 @@
     }
     function render(){
       const keyword=search.value.trim().toLowerCase();
-      const matches=items.filter(i=>[i.title,i.credit,i.note,...i.files].join(' ').toLowerCase().includes(keyword));
+      const matches=items.filter(i=>(!picker||i.kind==='material')&&[i.title,i.credit,i.note,...i.files].join(' ').toLowerCase().includes(keyword));
       function inTab(i,key){
         return key==='all'||key===i.kind||(key==='mine'&&i.books.includes(target.value));
       }
-      $('nav').innerHTML=Object.entries(kinds).filter(([k])=>k!=='model'||items.some(i=>i.kind==='model')).map(([k,v])=>
+      $('nav').innerHTML=Object.entries(kinds).filter(([k])=>picker?['material','mine'].includes(k):k!=='model'||items.some(i=>i.kind==='model')).map(([k,v])=>
         `<button data-filter="${k}" aria-pressed="${k===filter}">${v} <span>${matches.filter(i=>inTab(i,k)).length}</span></button>`).join('');
       const list=matches.filter(i=>inTab(i,filter));
       if(!list.some(i=>i.id===selected))selected=list[0]?.id||'';
       grid.innerHTML=list.map(item=>`<button class="tile" data-asset="${item.id}" aria-pressed="${item.id===selected}">
         ${photo(item)}
-        <div><strong>${escape(item.title)}</strong><small>${item.books.includes(target.value)?'✓ ':''}${kinds[item.kind]}</small></div>
+        <div><strong>${escape(item.title)}</strong><small>${item.activeBooks?.includes(target.value)?'已应用':(item.books.includes(target.value)?'✓ ':'')+kinds[item.kind]}</small></div>
       </button>`).join('')||`<p class="empty">${filter==='mine'&&!keyword?'这本书还没有副本。选中共享素材，点击「存入此书」。':'没有匹配的素材，请换一个关键词。'}</p>`;
       inspect();
     }
@@ -152,6 +187,7 @@
       selected=tile.dataset.asset;
       grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
       tile.setAttribute('aria-pressed','true');
+      $('aside').scrollTop=0;
       inspect();
     };
     search.oninput=()=>{grid.scrollTop=0;render()};
@@ -183,7 +219,7 @@
         const result=await post('import',blob,info);
         items=(await read(api)).items;
         selected=result.id;
-        filter='all';search.value='';
+        filter=picker?'material':'all';search.value='';
         importer.close();
         render();
         grid.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
@@ -207,6 +243,7 @@
   }
   document.addEventListener('click',e=>{
     const button=e.target.closest('[data-shared]');
-    if(button)openLibrary(button.dataset.shared||new URLSearchParams(location.search).get('book'));
+    if(button)openLibrary(button.dataset.shared||new URLSearchParams(location.search).get('book'),
+      button.hasAttribute('data-materials')?button:null);
   });
 })();

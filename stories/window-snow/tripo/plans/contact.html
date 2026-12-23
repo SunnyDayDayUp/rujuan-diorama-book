@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一扇窗的雪 · 建模对照</title>
+<style>
+:root{--p:#f7f4ed;--ink:#183d38;--red:#9b3b26;--line:#ddd5c6;--soft:#61716b;--white:#fffefa}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--p);font:15px/1.65 -apple-system,"PingFang SC",sans-serif}
+body,dialog{scrollbar-color:#aaa99c transparent}button,a,input{font:inherit;color:inherit}button,a{cursor:pointer}button{background:none;border:none}button:hover,a:hover{color:var(--red)}
+header,main,nav>div,footer{width:min(1450px,94%);margin:auto}header{display:flex;align-items:center;gap:3%;padding:24px 0}
+header img{width:65%;border-radius:8px;display:block}h1,h2,h3{font-family:"Songti SC","STSong",serif;line-height:1.2}
+h1{font-size:clamp(26px,3vw,46px);margin:6px 0 10px;letter-spacing:.08em}header p{color:var(--soft);max-width:37ch;margin:0}
+small{font-size:12px;color:var(--red);letter-spacing:.12em;font-weight:650}
+nav{position:sticky;top:0;background:#f7f4edf7;border-block:1px solid var(--line);z-index:2;backdrop-filter:blur(10px)}nav>div,.row,.tabs{display:flex;gap:6px;align-items:center}
+nav>div,.row{justify-content:space-between}nav>div{padding:10px 0}.tabs{overflow:auto;white-space:nowrap;scrollbar-width:thin}
+.tabs button{border-radius:4px;padding:7px 12px}.tabs button[aria-pressed=true]{background:var(--ink);color:white}
+.tabs span{margin-left:6px;opacity:.75;font-size:12px}input{border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:var(--white);width:215px}
+#number{font-size:13px;color:var(--soft);margin:15px 0}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(435px,100%),1fr));gap:18px}
+article,dialog{background:var(--white);border:1px solid var(--line);border-radius:9px;overflow:hidden}article:hover{border-color:#958a73}
+article .row{padding:14px 16px}h2{font-size:21px;margin:0 0 4px}article .row div{font-size:13px;color:var(--soft)}h2{color:var(--ink)}
+.mini{color:var(--red);font-size:12px;white-space:nowrap;letter-spacing:.03em}.pair{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:2px;padding:0;text-align:left}
+figure{margin:0;position:relative;min-width:0;background:#ece7df}figure img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.scene img{aspect-ratio:1.52}figcaption{position:absolute;left:8px;bottom:8px;background:#fffdf4eb;border-radius:3px;color:#543c2b;padding:1px 7px;font-size:12px}
+article .pair:hover img{opacity:.92}article .row:last-child{padding:8px 16px;font-size:13px}a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c6b9a4}
+.buttons{display:flex;flex-wrap:wrap;gap:12px}article .more{color:var(--red);padding:5px 0}footer{margin:34px auto 70px;color:var(--soft);font-size:13px}
+dialog{width:min(1280px,96vw);max-height:95dvh;overflow:auto;color:var(--ink);padding:0}dialog::backdrop{background:#102823b8}body:has(dialog[open]){overflow:hidden}
+dialog .row{padding:13px 22px;gap:12px;background:var(--white);flex-wrap:wrap}dialog .row:first-child{position:sticky;top:0;z-index:1}dialog .row button{padding:5px}
+dialog img{height:min(55dvh,46vw);aspect-ratio:auto}dialog figure a{display:block}dialog .row h3{font-size:23px;margin:0}.related{padding:0 22px 24px}
+.related button{display:inline-block;font-size:14px;border:1px solid var(--line);border-radius:5px;padding:4px 9px;margin:6px 7px 0 0}
+@media(max-width:890px){nav>div,header{flex-direction:column;align-items:flex-start}.tabs,header img,input{width:100%}header img{margin-top:18px}header p{max-width:none}.tabs button{padding:5px 8px}header{padding:14px 0}.tabs{gap:0}}
+@media(max-width:620px){dialog .pair{grid-template-columns:1fr}dialog img{height:36dvh}dialog .row{padding:10px}dialog .row h3{font-size:18px}.related{padding:0 10px 20px}article .row{padding:12px}h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div><small>入卷　/　美术工作台　·　建模对照</small><h1>一扇窗的雪</h1><p>点开一组图片，放大对照画稿和模型。沿下方的素材名称，可以往返查看单件和它所在的场景。</p></div>
+<img src="合影.png" alt="八位角色的模型合影"></header>
+<nav><div><div id="tabs" class="tabs"></div><input type="search" id="find" placeholder="找信封、橘猫或 S05A" aria-label="按名称或编号查找"></div></nav>
+<main><div id="number" aria-live="polite"></div><div id="grid"></div></main>
+<footer>画稿取自本书设定与分镜，部分角色用造型参考。右图由本版 GLB 实际渲染。场景沿用原分镜的机位和部分人物表演，装配清单只列独立挂入的素材和对应变体。</footer>
+<dialog aria-label="查看模型和相关素材"></dialog>
+<script>
+const data=/* DATA */;
+const all=Object.keys(data), by=s=>document.querySelector(s), tabs=by('#tabs'), find=by('#find'), grid=by('#grid'), dialog=by('dialog');
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let group='全部', result=all, list=[], current=null;
+function pair(x,full){
+ const img=(name,url)=>'<figure><a href="'+esc(url)+'" target="_blank" rel="noopener"><img '+(full?'':'loading="lazy" ')+'alt="'+esc(x.t+' · '+name)+'" src="'+esc(url)+'"></a><figcaption>'+name+'</figcaption></figure>';
+ const items=img(x.label,x.a)+img('模型渲染',x.b);
+ const cls='pair'+(x.g==='场景'?' scene':'');
+ return full?'<div class="'+cls+'">'+items+'</div>':'<button class="'+cls+'" aria-label="对照'+esc(x.t)+'">'+items.replaceAll(/<\/?a\b[^>]*>/g,'')+'</button>';
+}
+function downloads(x){
+ return '<div class="buttons"><a target="_blank" rel="noopener" href="'+esc(x.original)+'">完整画稿</a><a href="'+x.model+'" download>GLB</a>'+(x.blend?'<a href="'+x.blend+'" download>Blender</a>':'')+'</div>';
+}
+function draw(){
+ const query=find.value.trim().toLowerCase();
+ result=all.filter(k=>(group==='全部'||data[k].g===group)&&[k,data[k].c,data[k].t,data[k].d].join(' ').toLowerCase().includes(query));
+ by('#number').textContent=result.length?group+'　/　'+result.length+' 项':'没有匹配项，试试其他名称或分类。';
+ for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.g===group);
+ grid.innerHTML=result.map(k=>{
+ const x=data[k];
+ return '<article data-key="'+k+'"><div class="row"><div><h2>'+esc(x.t)+'</h2>'+esc(x.d)+'</div><span class="mini">'+(x.g==='场景'?x.c:x.g)+'</span></div>'+pair(x,false)+'<div class="row">'+downloads(x)+'<button class="more">查看对照 ↗</button></div></article>';
+ }).join('');
+}
+function show(k){
+ const x=data[k];if(!x)return;
+ if(!list.includes(k))list=all.filter(t=>data[t].g===x.g);
+ current=k;
+ const refs=Object.entries(x.links).map(([ref,n])=>'<button data-ref="'+ref+'">'+(data[ref].g==='场景'?data[ref].c+' · ':'')+esc(data[ref].t)+(n>1?' × '+n:'')+'</button>');
+ dialog.innerHTML='<div class="row"><h3>'+esc(x.t)+'</h3><div class="buttons"><button data-step="-1">← 上一项</button><button data-step="1">下一项 →</button><button data-close>关闭 ✕</button></div></div>'+pair(x,true)+'<div class="row"><div>'+esc(x.c)+'　/　'+esc(x.d)+'</div>'+downloads(x)+'</div><div class="related">'+(refs.length?'<small>'+(x.g==='场景'?'装配素材':'所在场景')+'</small><br>'+refs.join(''):'本次分镜没有单独挂入这件素材。')+'</div>';
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+}
+function move(d){show(list[(list.indexOf(current)+d+list.length)%list.length])}
+for(const g of ['全部',...new Set(all.map(k=>data[k].g))]){
+ const button=document.createElement('button');
+ button.dataset.g=g;button.innerHTML=g+'<span>'+(g==='全部'?all.length:all.filter(k=>data[k].g===g).length)+'</span>';
+ button.onclick=()=>{group=g;find.value='';draw();window.scrollTo(0,0)};
+ tabs.append(button);
+}
+find.oninput=()=>{draw();window.scrollTo(0,0)};
+grid.onclick=e=>{if(e.target.closest('button')){list=result;show(e.target.closest('article').dataset.key)}};
+dialog.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-close'))dialog.close();
+ if(b.dataset.ref){list=[];show(b.dataset.ref)}
+ if(b.dataset.step)move(+b.dataset.step)};
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};
+draw();
+if(location.hash.length>1&&Object.hasOwn(data,location.hash.slice(1)))show(location.hash.slice(1));
+</script>
+</body>
+</html>

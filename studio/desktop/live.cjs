@@ -27,6 +27,8 @@ function observe(root,onChange){
     }
   }
   scan();
+  subscribe(join(stories,'window-snow','tripo','index.json'),()=>changed('book'));
+  subscribe(join(stories,'window-snow','tripo','edits.json'),()=>changed('book'));
   subscribe(stories,scan);
   subscribe(join(stories,'visual-library.json'),()=>changed('book'));
   for(const name of ['index.html','style.css','shared-assets.js','shared-assets.css','book-library.js','book-library.css','app.js','art.js','viewer.bundle.js']){

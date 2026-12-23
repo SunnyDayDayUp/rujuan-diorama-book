@@ -4,6 +4,17 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class InteractionTest {
+    @Test fun mixedShelvesWaitAndLockedShellsNeverAutoOpen() {
+        val featured = Edition("snow", "雪")
+        val shell = Edition("sample", "样书", locked = true)
+        assertEquals(featured, listOf(featured).autoOpen("snow"))
+        assertNull(listOf(featured, shell).autoOpen("snow"))
+        assertNull(listOf(shell).autoOpen("sample"))
+        assertNull(listOf(featured).autoOpen("sample"))
+        assertEquals("样书，已锁定", shell.accessibleLabel)
+        assertEquals("雪", featured.accessibleLabel)
+    }
+
     @Test fun samePageNamesAreIsolatedByEdition() {
         val first = Edition("a", "甲")
         val second = Edition("b", "乙")
@@ -102,7 +113,7 @@ class InteractionTest {
     }
 
     @Test fun columnsReadRightToLeftAndKeepPunctuation() {
-        val text = "天还没亮，监察御史袁傪奉命出使岭南，"
+        val text = "第二天早上，我带着信走向街角的邮筒，"
         val columns = verticalColumns(text)
         assertEquals(text, columns.asReversed().joinToString(""))
         assertTrue(columns.all { it.length <= 6 && !it.startsWith("，") })

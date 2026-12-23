@@ -44,6 +44,26 @@ check(async win=>{
       return data.filter((v,i)=>i%4===3&&v>0).length>12
     }),id+' blank WebGL view')
     await capture(id)
+    if(await win.locator('[data-edition=new][aria-pressed=true]').count()&&
+      ['child','adult','santa','mother','deskmate','courier','cyclist','reindeer'].includes(id)){
+      // Check the published rig first. The original hair and harness studies
+      // remain independently available under the original model selector.
+      if(['child','adult','santa'].includes(id)){
+        assert.ok(await win.locator('#part-select optgroup[label="模型部件"] option').count()>1)
+        const joint='mixamorig:LeftForeArm'
+        assert.deepEqual(await win.selectOption('#part-select',joint),[joint])
+        const angle=win.locator('[data-axis="3"]')
+        await angle.fill('18')
+        await capture(id+'-pose')
+        await click('#part-reset')
+        assert.equal(Number(await angle.inputValue()),0)
+        await click('#asset-reset')
+        await win.waitForSelector('#part-select')
+      }
+      await click('[data-edition=original]')
+      await win.waitForSelector('#part-select')
+      assert.equal(await win.getAttribute('[data-edition=original]','aria-pressed'),'true')
+    }
     if(['child','adult','mother'].includes(id)){
       await click('[data-camera=hair]')
       const suffix=id==='mother'?' - Mother':''
@@ -122,6 +142,16 @@ check(async win=>{
   await win.goto('/?book=window-snow#props')
   await grid('prop',78)
   await capture('props')
+  if(await win.locator('.asset-tiers').count()){
+    for(const [tier,key] of [['场景素材','prop-cloud'],['一级素材','prop-invitation'],['二级素材','prop-cat']]){
+      await click('[data-tier="'+tier+'"]')
+      assert.equal(await win.locator('[data-record="'+key+'"]').count(),1)
+      const badges=await win.locator('.asset-tile .asset-image b').allTextContents()
+      assert.ok(badges.length&&badges.every(text=>text===tier))
+    }
+    await click('[data-tier=""]')
+    await grid('prop',78)
+  }
   const ids=()=>win.locator('.asset-grid [data-record]').evaluateAll(rows=>rows.map(row=>row.dataset.record))
   const all=args.includes('--all')
   const props=all?await ids():['desk','exercise','wagon','card','train','stocking','cloud','letters','house','key'].map(v=>'prop-'+v)

@@ -1,0 +1,57 @@
+{
+  "deskmate": {
+    "colors": {},
+    "transforms": {},
+    "materialPicks": {
+      "@all": {
+        "id": "felt-needle",
+        "keepColor": true,
+        "strength": 100
+      }
+    }
+  },
+  "adult": {
+    "colors": {},
+    "transforms": {},
+    "materialPicks": {
+      "@all": {
+        "id": "felt-needle",
+        "keepColor": true,
+        "strength": 100
+      }
+    }
+  },
+  "cyclist": {
+    "colors": {},
+    "transforms": {},
+    "materialPicks": {
+      "@all": {
+        "id": "felt-needle",
+        "keepColor": true,
+        "strength": 100
+      }
+    }
+  },
+  "mother": {
+    "colors": {},
+    "transforms": {},
+    "materialPicks": {
+      "@all": {
+        "id": "felt-needle",
+        "keepColor": true,
+        "strength": 100
+      }
+    }
+  },
+  "child": {
+    "colors": {},
+    "transforms": {},
+    "materialPicks": {
+      "@all": {
+        "id": "felt-needle",
+        "keepColor": true,
+        "strength": 100
+      }
+    }
+  }
+}

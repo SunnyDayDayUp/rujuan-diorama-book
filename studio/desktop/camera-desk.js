@@ -56,10 +56,14 @@ const template=`
 function floorMap(root,ctx,update){
   const {renderer,canvas,scene,read}=ctx
   const sheet=root.querySelector('canvas')
-  const ortho=new T.OrthographicCamera(-14,14,11.2,-11.2,.05,70)
+  const school=ctx.entry.id==='p01a'
+  const ref=read(), target=ref.look
+  const radius=school?14:Math.max(3,new T.Vector3(...ref.eye).distanceTo(new T.Vector3(...target))*1.2)
+  const cx=school?-8.8:target[0],cz=school?-3.8:target[2]
+  const ortho=new T.OrthographicCamera(-radius,radius,radius*.8,-radius*.8,.01,10*radius+100)
   ortho.up.set(0,0,-1)
-  ortho.position.set(-8.8,32,-3.8)
-  ortho.lookAt(-8.8,0,-3.8)
+  ortho.position.set(cx,Math.max(32,target[1]+radius*2),cz)
+  ortho.lookAt(cx,target[1],cz)
   renderer.render(scene,ortho)
   sheet.width=980;sheet.height=784
   sheet.getContext('2d').drawImage(canvas,0,0,sheet.width,sheet.height)
@@ -69,13 +73,13 @@ function floorMap(root,ctx,update){
   function paint(){
     const {eye,look,lens}=read()
     if(!held){
-      const minX=Math.min(-21,eye[0],look[0]),maxX=Math.max(4,eye[0],look[0])
-      const minZ=Math.min(-14.3,eye[2],look[2]),maxZ=Math.max(7,eye[2],look[2])
+      const minX=Math.min(cx-radius,eye[0],look[0]),maxX=Math.max(cx+radius,eye[0],look[0])
+      const minZ=Math.min(cz-.8*radius,eye[2],look[2]),maxZ=Math.max(cz+.8*radius,eye[2],look[2])
       scale=Math.min(820/(maxX-minX),642/(maxZ-minZ))
       left=500-(minX+maxX)*.5*scale
       top=400-(minZ+maxZ)*.5*scale
     }
-    Object.assign(sheet.style,{left:(left-22.8*scale)/10+'%',top:(top-15*scale)/8+'%',width:28*scale/10+'%',height:22.4*scale/8+'%'})
+    Object.assign(sheet.style,{left:(left+(cx-radius)*scale)/10+'%',top:(top+(cz-radius*.8)*scale)/8+'%',width:2*radius*scale/10+'%',height:1.6*radius*scale/8+'%'})
     function place(pin,v){
       const x=left+v[0]*scale,y=top+v[2]*scale
       pin.style.left=x/10+'%';pin.style.top=y/8+'%'
@@ -119,7 +123,7 @@ function floorMap(root,ctx,update){
 
 function memories(dialog,ctx,update){
   const q=s=>dialog.querySelector(s),notice=q('.cam-feedback')
-  const url=ctx.base+'camera-views/'+ctx.entry.id
+  const url=ctx.base+'camera-views/'+ctx.entry.id+(ctx.entry.published?'?published=1':'')
   const slots=q('.cam-slots')
   let version,stored={}
   const reload=q('.cam-reload')
@@ -141,7 +145,7 @@ function memories(dialog,ctx,update){
       if(result.model!==ctx.entry.model)throw Error('当前模型已更新，请重新打开场景')
       version=result.version
       stored=result.slots
-      feedback(slot?'已保存机位 '+slot+'，可在场景库和排演中调用。':'点机位回看。保存仅影响本镜的实时 3D。')
+      feedback(slot?'已保存机位 '+slot+'。':ctx.entry.published?'点机位回看，使用此机位后可保存到本场。':'点机位回看。保存仅影响本镜的实时 3D。')
     }catch(err){feedback(err.message,true)}
     finally{reload.disabled=false;render()}
   }
@@ -173,6 +177,16 @@ export function cameraDesk(ctx){
   document.body.append(dialog)
   dialog.showModal()
   const q=s=>dialog.querySelector(s)
+  const label=ctx.entry.code||'S01A'
+  if(ctx.entry.published){
+    dialog.setAttribute('aria-label','相机取景')
+    q('.cam-title small').textContent='一扇窗的雪　 /　'+label
+    q('.cam-title strong').textContent='相机取景'
+    if(!motion){
+      q('.cam-presets').innerHTML='<button data-fit="shot">原机位</button><button data-fit="front">正面</button><button data-fit="side">侧面</button><button data-fit="top">俯视</button>'
+      q('.cam-playback').hidden=true
+    }
+  }
   const screen=q('.cam-screen'),inputs=dialog.querySelectorAll('[data-control]')
   const rotateSpeed=controls.rotateSpeed
   controls.rotateSpeed=.55
@@ -196,7 +210,7 @@ export function cameraDesk(ctx){
   }
   function update(pose){
     const dist=Math.hypot(...pose.eye.map((x,i)=>x-pose.look[i]))
-    if(dist<.48||dist>controls.maxDistance){sync();return}
+    if(dist<.47||dist>120){sync();return}
     apply(pose)
     sync()
   }
@@ -228,13 +242,14 @@ export function cameraDesk(ctx){
   grid.onclick=()=>{lines.hidden=!lines.hidden;grid.setAttribute('aria-pressed',String(!lines.hidden))}
   q('.cam-still').onclick=()=>{
     const image=document.createElement('a')
-    image.download='S01A-'+read().lens+'mm-'+String(motion.frame+1).padStart(2,'0')+'.png'
+    image.download=label+'-'+Math.round(read().lens)+'mm'+(motion?'-'+String(motion.frame+1).padStart(2,'0'):'')+'.png'
     image.href=canvas.toDataURL('image/png')
     image.click()
   }
   const playback=q('.cam-play'),timeline=q('.cam-playback input'),stamp=q('.cam-playback span')
   let playing=false,frame
   function clock(){
+    if(!motion)return
     timeline.value=motion.frame
     stamp.textContent=String(motion.frame+1).padStart(2,'0')+' / 48'
     if(playing)frame=requestAnimationFrame(clock)
@@ -242,7 +257,7 @@ export function cameraDesk(ctx){
   function play(on){
     playing=on
     cancelAnimationFrame(frame)
-    motion.play(on)
+    motion?.play(on)
     playback.textContent=on?'Ⅱ　暂停耳语':'▶　循环耳语'
     playback.setAttribute('aria-pressed',String(on))
     clock()
@@ -251,10 +266,10 @@ export function cameraDesk(ctx){
   timeline.oninput=()=>{const index=timeline.valueAsNumber;play(false);motion.seek(index/12);clock()}
   playback.onclick=()=>play(!playing)
   dialog.onkeydown=e=>{
-    if(e.code==='Space'&&!e.target.matches('button,input')){e.preventDefault();play(!playing)}
+    if(motion&&e.code==='Space'&&!e.target.matches('button,input')){e.preventDefault();play(!playing)}
   }
   memories(dialog,ctx,update)
-  const stopWatching=renderControls(dialog,ctx,update)
+  const stopWatching=ctx.entry.published?()=>{}:renderControls(dialog,ctx,update)
   function close(applied){
     if(!dialog.open)return
     stopWatching()

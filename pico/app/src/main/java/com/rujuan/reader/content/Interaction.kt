@@ -2,7 +2,13 @@ package com.rujuan.reader.content
 
 import kotlin.math.abs
 
-internal data class Edition(val id: String, val title: String)
+internal data class Edition(val id: String, val title: String, val locked: Boolean = false) {
+    val accessibleLabel get() = if (locked) "$title，已锁定" else title
+}
+
+// A mixed shelf waits for a reader's choice. Never skip over a visible lock.
+internal fun List<Edition>.autoOpen(featured: String?) =
+    singleOrNull()?.takeIf { !it.locked && it.id == featured }
 internal fun Edition.asset(name: String) = "books/$id/$name"
 internal fun shelfX(index: Int, count: Int): Float =
     (index - (count - 1) * .5f) * minOf(.098f, .60f / maxOf(1, count - 1))

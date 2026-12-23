@@ -36,6 +36,19 @@
 
 ## 制作与重建
 
+打包时，`prepare.py` 优先使用本书 `tripo/confirmed.json` 中的 `edition.items`。没有确认记录时使用原 `edition.json`。已确认的微缩跨页与彩蛋来自[书页编译](../edition/README.md#确认快照与增量试编)，第五页的独立全景继续使用原模型。仅保存摆放草稿不会更新调试包。
+
+每个带动作的页模型记录源 GLB 与 `.motion` 的 SHA-256。撤回确认、重新选用旧版或动作文件损坏时会重建相关页。验包时比对这两项，确认 APK 与当前快照相符。更新工作台记录后需重新生成并安装调试包，已安装的应用不会直接读取 Mac 上的书稿。
+
+可在同一书稿的隔离副本中先验证资源。将 `book` 指向具备 `edition.json`、`media` 和确认清单的目录。以下第一条命令只准备资源，第二条校验已用相同资源构建的 APK。
+
+```sh
+book=stories/window-snow
+work="$(mktemp -d)"
+python3 -B stories/window-snow/snow-reader/prepare.py "$work/snowReader" --book "$book"
+python3 -B stories/window-snow/snow-reader/verify.py pico/app/build/outputs/apk/debug/app-debug.apk --book "$book"
+```
+
 [分页计划](../分页计划.md)和 [book.json](../book.json) 提供正文、角色、台词。模型与时码来自 [edition.json](../edition.json) 和 [微缩制作脚本](../edition/README.md)。全景复用[分层工坊](../workshop/README.md)。编辑场景库单件后，先更新排演快照再构建。试读包独立于工作台的人工通过状态。
 
 - [prepare.py](prepare.py) 从七页和单独彩蛋的 GLB 读取关键帧，在调试包中拆出 12 帧每秒的动作轨，保留独立关节。原模型不变。

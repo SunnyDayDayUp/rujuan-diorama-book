@@ -1,0 +1,378 @@
+{
+  "site": "https://studio.tripo3d.com",
+  "private": true,
+  "start": 3325,
+  "reserve": 300,
+  "end": 740,
+  "people": [
+    {
+      "key": "child-parts",
+      "cost": 40,
+      "task": "682b6865-2921-4330-ab64-3637e709ae76"
+    },
+    {
+      "key": "child-rig",
+      "cost": 20,
+      "task": "b16eab9e-24ec-475f-bb4c-ccd7fe5d9d06"
+    },
+    {
+      "key": "mother",
+      "cost": 65
+    },
+    {
+      "key": "deskmate",
+      "cost": 65
+    },
+    {
+      "key": "reindeer",
+      "cost": 65,
+      "task": "a5d12580-b8a4-49d1-b0a2-b0ecfca80726"
+    },
+    {
+      "key": "courier",
+      "cost": 65,
+      "task": "fc3fad5f-8aad-42d3-ad18-72f8b1771d18"
+    },
+    {
+      "key": "cyclist",
+      "cost": 65,
+      "task": "4dd75181-fedf-4786-88d3-ab2dab2a8492"
+    },
+    {
+      "key": "mother-rig",
+      "cost": 20,
+      "task": "65633161-26f4-4c2a-8e2f-156c5f7b0532"
+    },
+    {
+      "key": "deskmate-rig",
+      "cost": 20,
+      "task": "f91b94c4-3a67-4b1f-9a83-08b65a03e731"
+    }
+  ],
+  "props": [
+    {
+      "key": "prop-house",
+      "batch": 1,
+      "cost": 40,
+      "task": "8fc43a4f-a30f-4246-91e2-9846142f6cf8"
+    },
+    {
+      "key": "prop-cloud",
+      "batch": 1,
+      "cost": 40,
+      "task": "4f7e3ebd-3247-4d72-81d6-e5ae77bcc182"
+    },
+    {
+      "key": "prop-mailbox",
+      "batch": 1,
+      "cost": 40,
+      "task": "bd699fa6-14ab-4ee4-94de-32569ebc2060"
+    },
+    {
+      "key": "prop-light",
+      "batch": 1,
+      "cost": 40,
+      "task": "41374e6c-f169-479b-99d9-9a90d1f6fce3"
+    },
+    {
+      "key": "prop-stool",
+      "batch": 1,
+      "cost": 40,
+      "task": "9d7609b6-8e0c-43e6-91fd-73c6a83d4208"
+    },
+    {
+      "key": "prop-mirror",
+      "batch": 1,
+      "cost": 40,
+      "task": "9cf7b336-1410-4895-a57d-d2d1c961994b"
+    },
+    {
+      "key": "prop-ladder",
+      "batch": 2,
+      "cost": 40,
+      "task": "fe4d1963-c125-40e0-8758-0ff5a857612f"
+    },
+    {
+      "key": "prop-lodge",
+      "batch": 2,
+      "cost": 40,
+      "task": "158a8cde-0cd4-414e-8526-872eaf552a41"
+    },
+    {
+      "key": "prop-sofa",
+      "batch": 2,
+      "cost": 40,
+      "task": "333d5135-a243-45c8-b9f1-c13d0881a0af"
+    },
+    {
+      "key": "prop-repairshop",
+      "batch": 2,
+      "cost": 40,
+      "task": "6845812d-c025-4ff7-b531-c2beb0023154"
+    },
+    {
+      "key": "prop-lamp",
+      "batch": 2,
+      "cost": 40,
+      "task": "8499fc98-0227-467f-a75a-2d89c0b70866"
+    },
+    {
+      "key": "prop-frame",
+      "batch": 2,
+      "cost": 40,
+      "task": "abf9554e-bb25-482b-9eab-8f615f78a3c8"
+    },
+    {
+      "key": "prop-desk",
+      "batch": 3,
+      "cost": 40,
+      "task": "0d867598-df39-42fb-8eb4-4b4e452b03dd"
+    },
+    {
+      "key": "prop-chair",
+      "batch": 3,
+      "cost": 40,
+      "task": "02d88a7c-22b7-4db8-8163-64477b4ccf5d"
+    },
+    {
+      "key": "prop-globelamp",
+      "batch": 3,
+      "cost": 40,
+      "task": "f0c4fe83-70e1-4859-8525-2317bc8e3b10"
+    },
+    {
+      "key": "prop-sink",
+      "batch": 3,
+      "cost": 40,
+      "task": "79261ff0-df04-48a8-b858-db51208d78bb"
+    },
+    {
+      "key": "prop-treeline",
+      "batch": 3,
+      "cost": 40,
+      "task": "2e9b1344-c0b0-403a-98f0-f0542573c8d6"
+    },
+    {
+      "key": "prop-patchwork",
+      "batch": 3,
+      "cost": 40,
+      "task": "e319bd9c-a30c-49c6-a8a1-e680b99dbba9"
+    },
+    {
+      "key": "prop-book",
+      "batch": 4,
+      "cost": 40,
+      "task": "d1b24a9f-728b-4bf7-8555-f190de08fd11"
+    },
+    {
+      "key": "prop-bow",
+      "batch": 4,
+      "cost": 40,
+      "task": "ed3f5059-9fa8-46e6-adbb-87c496c2e798"
+    },
+    {
+      "key": "prop-stocking",
+      "batch": 4,
+      "cost": 40,
+      "task": "97690dd8-4b66-4bef-a240-62c25ad7648d"
+    },
+    {
+      "key": "prop-eraser",
+      "batch": 4,
+      "cost": 40,
+      "task": "69684b27-55d2-4cbf-b270-50e30147706c"
+    },
+    {
+      "key": "prop-letters",
+      "batch": 4,
+      "cost": 40,
+      "task": "62169a58-5300-429d-bb2a-3b43287df2a2"
+    },
+    {
+      "key": "prop-train",
+      "batch": 4,
+      "cost": 40,
+      "task": "24369605-f9df-499f-b48b-e8b1962752b7"
+    },
+    {
+      "key": "prop-rack_hat",
+      "batch": 5,
+      "cost": 40,
+      "task": "377b213e-5fa5-421a-a5b4-c1f429e9cc5e"
+    },
+    {
+      "key": "prop-rack_wig",
+      "batch": 5,
+      "cost": 40,
+      "task": "5af970d4-9624-4318-8e16-0fbfea010f8b"
+    },
+    {
+      "key": "prop-rack_beard",
+      "batch": 5,
+      "cost": 40,
+      "task": "cb53a1ef-a1f0-4d72-8949-2a9c3ec6222a"
+    },
+    {
+      "key": "prop-rack_gloves",
+      "batch": 5,
+      "cost": 40,
+      "task": "e2522925-0094-43eb-9e1d-eb4b99cfb4b3"
+    },
+    {
+      "key": "prop-rack_coat",
+      "batch": 5,
+      "cost": 40,
+      "task": "9cb618e2-c63d-494c-b7cc-a5c39b976416"
+    },
+    {
+      "key": "prop-rack_boots",
+      "batch": 5,
+      "cost": 40,
+      "task": "87badd99-75aa-428a-9218-8c01aa4c974c"
+    },
+    {
+      "key": "prop-rack_pants",
+      "batch": 6,
+      "cost": 40,
+      "task": "a10cbc8e-a9fe-47a6-bf46-4d0cd0c8c2cb"
+    },
+    {
+      "key": "prop-glove",
+      "batch": 6,
+      "cost": 40,
+      "task": "f47f2711-539a-418a-b599-6b523ee286e6"
+    },
+    {
+      "key": "prop-computer",
+      "batch": 6,
+      "cost": 40,
+      "task": "190dada5-65e4-4a84-b436-5ea0fc6d0edc"
+    },
+    {
+      "key": "prop-pen",
+      "batch": 6,
+      "cost": 40,
+      "task": "e314c5d5-d128-44c7-8695-0a3928123916"
+    },
+    {
+      "key": "prop-wind",
+      "batch": 6,
+      "cost": 40,
+      "task": "884828f9-5339-4e1b-a9d2-f7ebc804c39e"
+    },
+    {
+      "key": "prop-paper",
+      "batch": 6,
+      "cost": 40,
+      "task": "6af0f4c8-15e5-4309-8565-0a324482cb85"
+    },
+    {
+      "key": "prop-sleigh",
+      "batch": 7,
+      "cost": 40,
+      "task": "b87171dd-9d95-477f-8b2a-4c2c5cec340b"
+    },
+    {
+      "key": "prop-wagon",
+      "batch": 7,
+      "cost": 40,
+      "task": "ef85b84d-8ff4-4517-9eda-dbe851629977"
+    },
+    {
+      "key": "prop-scarf",
+      "batch": 7,
+      "cost": 40,
+      "task": "aa815823-cda2-4afd-9443-a290d8c4eb13"
+    },
+    {
+      "key": "prop-satchel",
+      "batch": 7,
+      "cost": 40,
+      "task": "b8d8562f-e09f-4a9d-a5be-c5041196c84a"
+    },
+    {
+      "key": "prop-crayons",
+      "batch": 7,
+      "cost": 40,
+      "task": "9f17b26a-7e41-485f-a632-d95e825f760c"
+    },
+    {
+      "key": "prop-clip",
+      "batch": 7,
+      "cost": 40,
+      "task": "d4bd5a8a-c30c-4b01-8ac7-01932eac66fa"
+    },
+    {
+      "key": "prop-cat",
+      "batch": 8,
+      "cost": 40,
+      "task": "dc12c1a1-7187-415a-8250-1f26d7e34318"
+    },
+    {
+      "key": "prop-cup",
+      "batch": 8,
+      "cost": 40,
+      "task": "b0de1c2d-8373-4b2e-bb28-fa711eb76d23"
+    },
+    {
+      "key": "prop-plant",
+      "batch": 8,
+      "cost": 40,
+      "task": "16f5433e-6499-490d-b407-5a92d81cd182"
+    },
+    {
+      "key": "prop-bike",
+      "batch": 8,
+      "cost": 40,
+      "task": "02ee661f-e25f-4345-9c85-f9b358b6c922"
+    },
+    {
+      "key": "prop-meal",
+      "batch": 8,
+      "cost": 40,
+      "task": "d72fbd46-e1ab-48b5-a55e-767a7e6ab9d6"
+    },
+    {
+      "key": "prop-carton",
+      "batch": 8,
+      "cost": 40,
+      "task": "c0219b47-36db-49ae-a387-72ab35fdc7bb"
+    },
+    {
+      "key": "prop-key",
+      "batch": 9,
+      "cost": 40,
+      "task": "4b30d651-c575-4065-879b-457401c66173"
+    },
+    {
+      "key": "prop-pencilcase",
+      "batch": 9,
+      "cost": 40,
+      "task": "aed53002-014e-4487-8dd1-16b3a6217c88"
+    },
+    {
+      "key": "prop-onions",
+      "batch": 9,
+      "cost": 40,
+      "task": "88ac794d-a816-4d1a-b99b-2bebcd20985c"
+    },
+    {
+      "key": "prop-roadster",
+      "batch": 9,
+      "cost": 40,
+      "task": "09bdf0aa-2ee4-4f62-b0d8-4db04bca6223"
+    },
+    {
+      "key": "prop-bell",
+      "batch": 9,
+      "cost": 40,
+      "task": "89361006-7d9d-4755-b76b-c887e4061d45"
+    },
+    {
+      "key": "prop-parcel",
+      "batch": 9,
+      "cost": 40,
+      "task": "59991883-8087-4df4-a3a1-28966bcea11f"
+    }
+  ]
+}

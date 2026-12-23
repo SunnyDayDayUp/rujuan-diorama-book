@@ -107,11 +107,11 @@ class Model:
         self.g['meshes'].append(dict(name=name,primitives=primitives))
 
 class Source:
-    def __init__(self,model,number):
+    def __init__(self,model,number,*,root=ROOT,info=None):
         self.model=model
         self.number=number
-        info=SHOTS[number]
-        self.g,self.bin=load(ROOT/info['model'])
+        if info is None:info=SHOTS[number]
+        self.g,self.bin=load(root/info['model'])
         self.eye=np.array(info['eye'],F)
         aim=np.array(info['look'],F)-self.eye
         self.dist=np.linalg.norm(aim)
@@ -166,6 +166,19 @@ class Source:
         a[:,:2]*=(self.focal*(1-z/.795)/d)[:,None]
         a[:,2]=z
         return a
+    def triangles(self,ob,transform,part,path):
+        mat=transform[:3,:3].astype(F)
+        for prim in self.g['meshes'][ob['mesh']]['primitives']:
+            a=prim['attributes']
+            p=self.attr(a['POSITION'])@mat.T+transform[:3,3].astype(F)
+            tri=self.attr(prim['indices']).reshape(-1,3)
+            if np.linalg.det(mat)<0:tri=tri[:,::-1]
+            n=self.attr(a['NORMAL'])@np.linalg.inv(mat)@self.basis.T
+            n/=np.maximum(np.linalg.norm(n,axis=1)[:,None],1e-8)
+            uv=self.attr(a['TEXCOORD_0']) if 'TEXCOORD_0' in a else None
+            c=self.attr(a['COLOR_0']) if 'COLOR_0' in a else None
+            yield part,prim['material'],p,n,tri,uv,c
+
     def gather(self,group):
         g=self.g
         chunks=defaultdict(list)
@@ -178,18 +191,9 @@ class Source:
             if 'mesh' not in ob:return
             part=group(self.number,path)
             if not part:return
-            mat=transform[:3,:3].astype(F)
-            for prim in g['meshes'][ob['mesh']]['primitives']:
-                a=prim['attributes'];mi=prim['material']
-                p=self.attr(a['POSITION'])@mat.T+transform[:3,3].astype(F)
+            for part,mi,p,n,tri,uv,c in self.triangles(ob,transform,part,path):
                 projected=self.project(p)
                 if np.any(projected.min(axis=0)[:2]>[.219,.136]) or np.any(projected.max(axis=0)[:2]<[-.219,-.136]):continue
-                tri=self.attr(prim['indices']).reshape(-1,3)
-                if np.linalg.det(mat)<0:tri=tri[:,::-1]
-                n=self.attr(a['NORMAL'])@np.linalg.inv(mat)@self.basis.T
-                n/=np.maximum(np.linalg.norm(n,axis=1)[:,None],1e-8)
-                uv=self.attr(a['TEXCOORD_0']) if 'TEXCOORD_0' in a else None
-                c=self.attr(a['COLOR_0']) if 'COLOR_0' in a else None
                 # A long slab may cross the camera plane. Tessellate just those
                 # spans to preserve parallax at the edges of tables and roofs.
                 for depth in range(6):
@@ -234,4 +238,3 @@ def merge(items):
         if uv is not None:uvs.append(uv)
         if col is not None:colors.append(col)
     return np.vstack(points),np.vstack(normals),np.vstack(indices),np.vstack(uvs) if uvs else None,np.vstack(colors) if colors else None
-

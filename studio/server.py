@@ -4,6 +4,7 @@ import visual_library
 import shared_assets
 import book_library
 import camera_views
+import scene_release
 import camera_render
 import errno
 import hashlib
@@ -19,7 +20,7 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryFile
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, parse_qs
 
 ROOT = Path(__file__).resolve().parent
 STORIES = ROOT.parent / 'stories'
@@ -485,10 +486,12 @@ class Handler(BaseHTTPRequestHandler):
             if not post:
                 if path == '/api/_shared':
                     return self.send(shared_assets.catalog(STORIES))
+                if match := re.fullmatch(r'/api/_shared/finish/([a-z0-9][a-z0-9_-]{0,63})', path):
+                    return self.send(dict(enabled=shared_assets.felt_enabled(STORIES, match[1])))
                 return self.send(*shared_assets.file(STORIES, path.split('/')[3:]))
             require(self.headers.get('Origin', 'http://' + host) == 'http://' + host
                     and self.headers.get('X-Revision') == 'new', '来源错误')
-            require(path in ('/api/_shared/take', '/api/_shared/import'), '未知素材操作')
+            require(path in ('/api/_shared/take', '/api/_shared/import', '/api/_shared/finish'), '未知素材操作')
             size = int(self.headers['Content-Length'])
             importing = path.endswith('/import')
             require(0 < size <= (shared_assets.MAX_FILE if importing else 4096), '文件为空或过大')
@@ -498,6 +501,9 @@ class Handler(BaseHTTPRequestHandler):
                 if importing:
                     return self.send(shared_assets.store(STORIES, self.headers['X-Label'], raw))
                 request = json.loads(raw)
+                if path == '/api/_shared/finish':
+                    with book_library.write_lock():
+                        return self.send(shared_assets.set_felt(STORIES, request['book'], request['enabled']))
                 return self.send(shared_assets.take(STORIES, request['book'], request['id']))
         if not post:
             web = {'/viewer.bundle.js':('viewer.bundle.js','text/javascript'), '/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/art.js': ('art.js', 'text/javascript; charset=utf-8'), '/style.css': ('style.css', 'text/css')}
@@ -516,7 +522,7 @@ class Handler(BaseHTTPRequestHandler):
                 if name in files:
                     return self.send((WEB / 'window-snow' / name).read_bytes(), files[name], embedded=name == 'index.html')
                 if name == 'screening.json':
-                    return self.send(book_library.screening(story))
+                    return self.send(scene_release.screening(story))
                 if re.fullmatch(r'voice/[0-9]{2}[a-dA-D]?[.]wav', name) and (story / name).is_file():
                     return self.send((story / name).read_bytes(), 'audio/wav')
                 return self.send({}, code=404)
@@ -580,7 +586,10 @@ class Handler(BaseHTTPRequestHandler):
             with entry.open('rb') as fp:
                 return self.send(fp,'model/gltf-binary')
         if not post and action=='edition' and len(parts)==3 and parts[1]=='window-snow':
-            return self.send(json.loads((folder/'edition.json').read_text()))
+            return self.send(scene_release.edition(folder))
+        if not post and action=='model-source' and len(parts)==4:
+            with book_library.model_source(folder,parts[3]).open('rb') as fp:
+                return self.send(fp,'application/octet-stream')
         if not post and action=='source' and len(parts)==4 and re.fullmatch(r'[0-9]{2}[.]blend',parts[3]):
             source=folder/'source'/parts[3]
             require(not source.is_symlink() and not source.parent.is_symlink(),'源文件路径错误')
@@ -594,6 +603,28 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers['Content-Length'])
             require(0 < length <= (128 if action in ('upload','library-file') else 2)*1024*1024, '数据为空或文件过大')
             raw = self.rfile.read(length)
+            # A rebuild runs in a private directory. Keep the HTTP reader
+            # responsive and take the shared write lock only at commit.
+            if action=='book-library' and len(parts)==3 and json.loads(raw)=={'rebuild':True}:
+                import scene_updates
+                data=scene_updates.rebuild(folder,digest,self.headers['X-Revision'])
+                if data is None:
+                    return self.send({'error':'重建期间素材已变更，请刷新后重试。'},code=409)
+                return self.send(data)
+        if action=='scene-release' and len(parts)==4:
+            data=scene_release.release(folder,parts[3],digest,json.loads(raw) if post else None,
+                                       self.headers.get('X-Revision'))
+            if data is None:
+                return self.send({'error':'另一窗口已更新书稿或机位，请刷新再同步。'},code=409)
+            return self.send(data)
+        # Library writes have a cross-process lock and atomic snapshots. A
+        # replacement can reassemble multiple shots while the reader is open.
+        if action == 'book-library' and len(parts)==3:
+            book=json.loads((folder/'book.json').read_text(encoding='utf-8'))
+            data=book_library.catalog(folder,book,digest,json.loads(raw) if post else None,self.headers.get('X-Revision'))
+            if data is None:
+                return self.send({'error':'本书素材已在其他窗口更新，请刷新后重试。'},code=409)
+            return self.send(data)
         with LOCK:
             if action == 'camera-renders' and len(parts)==4:
                 update = None
@@ -609,18 +640,13 @@ class Handler(BaseHTTPRequestHandler):
                     update = json.loads(raw)
                     require(isinstance(update, dict), '机位数据错误')
                 data = camera_views.views(folder, parts[3], digest, update if post else None,
-                                          self.headers.get('X-Revision'))
+                                          self.headers.get('X-Revision'),
+                                          published=parse_qs(urlsplit(self.path).query).get('published') == ['1'])
                 if data is None:
                     return self.send({'error':'机位已在其他窗口更改，请重新读取。'}, code=409)
                 return self.send(data)
             if action == 'library-file' and post and len(parts)==4:
                 return self.send(dict(path=store_media(folder,parts[3],raw)))
-            if action == 'book-library':
-                book=json.loads((folder/'book.json').read_text(encoding='utf-8'))
-                data=book_library.catalog(folder,book,digest,json.loads(raw) if post else None,self.headers.get('X-Revision'))
-                if data is None:
-                    return self.send({'error':'本书素材已在其他窗口更新，请刷新后重试。'},code=409)
-                return self.send(data)
             if action == 'visual-library':
                 if post:
                     settings = visual_library.save(folder,json.loads(raw),self.headers['X-Revision'],digest)
@@ -653,6 +679,8 @@ class Handler(BaseHTTPRequestHandler):
                 require(action == 'book', '路径错误')
             settings = visual_library.read(folder)
             response = dict(book=book, revision=digest(book), stage=stage(book), settings=settings, visualVersion=digest(settings))
+            if folder.name=='window-snow' and not (folder/'tripo').is_symlink():
+                response['modelVersion']=book_library.model_version(folder,digest)
         self.send(response)
 
     def do_GET(self):

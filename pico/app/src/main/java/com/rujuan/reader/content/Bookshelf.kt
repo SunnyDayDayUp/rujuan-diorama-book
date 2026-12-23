@@ -32,18 +32,19 @@ internal fun Bookshelf(session: ReadingSession) {
         val entries = org.json.JSONArray(raw)
         List(entries.length()) { i ->
             val item = entries.getJSONObject(i)
-            Edition(item.getString("id"), item.getString("title"))
+            Edition(item.getString("id"), item.getString("title"), item.optBoolean("locked", false))
         }
     }
     var batch by remember { mutableIntStateOf(0) }
     val shelves = library.chunked(5)
+    val startup = library.autoOpen(session.featured)
     key(batch) {
-        ShelfRow(session, shelves[batch], batch, shelves.size) { batch = (batch + 1) % shelves.size }
+        ShelfRow(session, shelves[batch], startup, batch, shelves.size) { batch = (batch + 1) % shelves.size }
     }
 }
 
 @Composable
-private fun ShelfRow(session: ReadingSession, library: List<Edition>, batch: Int, count: Int, more: () -> Unit) {
+private fun ShelfRow(session: ReadingSession, library: List<Edition>, startup: Edition?, batch: Int, count: Int, more: () -> Unit) {
     val context = LocalContext.current
     val root = remember { Entity() }
     val copies = remember { mutableMapOf<Entity, Edition>() }
@@ -54,7 +55,7 @@ private fun ShelfRow(session: ReadingSession, library: List<Edition>, batch: Int
 
     fun pick(copy: Entity, rest: Vector3): Boolean {
         val edition = copies[copy] ?: return false
-        if (picking != null || session.space == null) {
+        if (edition.locked || picking != null || session.space == null) {
             copy.transform.position = rest
             return false
         }
@@ -126,6 +127,7 @@ private fun ShelfRow(session: ReadingSession, library: List<Edition>, batch: Int
                     Text(when {
                         picking != null -> "《${picking?.title}》"
                         gripping -> "松手，书会飘到面前"
+                        library.any { it.locked } -> "捏住书脊向外取书　·　灰锁书籍暂不可读"
                         else -> "单手捏住书脊，向外取书"
                     })
                 }
@@ -152,17 +154,25 @@ private fun ShelfRow(session: ReadingSession, library: List<Edition>, batch: Int
                 copy.transform.setPosition(Vector3(x, .056f, -.008f))
                     .setEulerAngles(EulerAngles(0f, 90f, 0f))
                 binding.load(edition)
-                copy.components.set(AccessibilityComponent(label = edition.title).apply {
+                copy.components.set(AccessibilityComponent(label = edition.accessibleLabel).apply {
                     isAccessibilityElement = true
                 })
+                if (edition.locked) {
+                    // Front of a shelved spine is +Z. Keep the title above the lock.
+                    val lock = Entity.loadSuspend("asset://shelf-lock.glb")
+                    lock.transform.position = Vector3(x, -.043f, .137f)
+                    root.addChild(lock)
+                    // A shell has no hit target, gesture capture or accessibility action.
+                    return@forEachIndexed
+                }
                 copy.target(Vector3(.266f, .32f, .095f))
                 copies[copy] = edition
                 content.setAccessibilityActions(copy, "shelf.${edition.id}") {
                     onClick(label = "取书") { pick(copy, copy.transform.position) }
                 }
             }
-            Log.i(TAG, "Library ready ${library.map { it.id }}")
-            copies.entries.firstOrNull { it.value.id == session.featured }?.let { (copy, _) ->
+            Log.i(TAG, "Library ready ${library.map { it.id }} locked=${library.filter { it.locked }.map { it.id }}")
+            copies.entries.firstOrNull { it.value == startup }?.let { (copy, _) ->
                 session.featured = null
                 kotlinx.coroutines.delay(1550)
                 if (!gripping && picking == null) pick(copy, copy.transform.position)

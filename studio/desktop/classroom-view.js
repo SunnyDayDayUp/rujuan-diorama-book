@@ -63,7 +63,7 @@ export function classroomView(dialog,base,config,refresh,pause){
     handle.ready.then(view=>{
       if(player!==handle||!view)return
       model=view
-      if(!live.hidden){reset();model.whisper(index/frameRate)}
+      if(!live.hidden){reset();model.whisper?.(index/frameRate)}
       live.dataset.ready='true'
     })
   }
@@ -98,7 +98,7 @@ export function classroomView(dialog,base,config,refresh,pause){
     open.textContent='相机取景'
     if(handle!==player||!active)return
     if(!view?.direct){mode=previous;change(true);refresh();resume();return}
-    view.whisper(index/frameRate)
+    view.whisper?.(index/frameRate)
     view.direct(base,(applied,frame)=>{
       if(applied){
         mode='shot';change(true)
@@ -108,7 +108,7 @@ export function classroomView(dialog,base,config,refresh,pause){
       resume(applied?frame:null)
     })
   }
-  tabs.append(open)
+  if(!config.confirmed)tabs.append(open)
   for(const [key,label] of [['film','精渲'],['shot','实时 3D'],['angle','斜侧'],['classroom','全教室'],['leaf','书页']]){
     if(key==='film'&&!plates.length)continue
     const b=document.createElement('button')
@@ -122,7 +122,7 @@ export function classroomView(dialog,base,config,refresh,pause){
     if(on!==active){active=on;change()}
     if(!on||mode==='leaf')return false
     if(mode==='film')paint()
-    else model?.whisper(index/frameRate)
+    else model?.whisper?.(index/frameRate)
     return true
   }
   function clear(){

@@ -1,0 +1,481 @@
+{
+  "child": {
+    "tier": "人物",
+    "title": "六岁的我"
+  },
+  "adult": {
+    "tier": "人物",
+    "title": "二十年后的我"
+  },
+  "santa": {
+    "tier": "人物",
+    "title": "圣诞老人"
+  },
+  "mother": {
+    "tier": "人物",
+    "title": "妈妈"
+  },
+  "prop-book": {
+    "tier": "一级素材",
+    "title": "旧绘本"
+  },
+  "prop-cup": {
+    "tier": "二级素材",
+    "title": "搪瓷杯"
+  },
+  "prop-bow": {
+    "tier": "一级素材",
+    "title": "红绳与纸签"
+  },
+  "prop-stocking": {
+    "tier": "一级素材",
+    "title": "红袜子"
+  },
+  "prop-ladder": {
+    "tier": "场景素材",
+    "title": "梯子"
+  },
+  "prop-light": {
+    "tier": "场景素材",
+    "title": "街灯"
+  },
+  "prop-cat": {
+    "tier": "二级素材",
+    "title": "屋顶橘猫"
+  },
+  "prop-mailbox": {
+    "tier": "场景素材",
+    "title": "红邮筒"
+  },
+  "prop-plant": {
+    "tier": "二级素材",
+    "title": "窗台盆栽"
+  },
+  "prop-bike": {
+    "tier": "二级素材",
+    "title": "自行车"
+  },
+  "prop-house": {
+    "tier": "场景素材",
+    "title": "五层楼"
+  },
+  "prop-pen": {
+    "tier": "一级素材",
+    "title": "铅笔"
+  },
+  "prop-letter": {
+    "tier": "一级素材",
+    "title": "信纸"
+  },
+  "prop-frame": {
+    "tier": "场景素材",
+    "title": "绿窗框"
+  },
+  "prop-eraser": {
+    "tier": "一级素材",
+    "title": "橡皮"
+  },
+  "prop-computer": {
+    "tier": "一级素材",
+    "title": "电脑"
+  },
+  "prop-carton": {
+    "tier": "二级素材",
+    "title": "搬家箱"
+  },
+  "prop-meal": {
+    "tier": "二级素材",
+    "title": "晚餐"
+  },
+  "prop-key": {
+    "tier": "二级素材",
+    "title": "钥匙"
+  },
+  "prop-cloud": {
+    "tier": "场景素材",
+    "title": "云朵"
+  },
+  "prop-letters": {
+    "tier": "一级素材",
+    "title": "愿望信堆"
+  },
+  "prop-train": {
+    "tier": "一级素材",
+    "title": "小火车"
+  },
+  "prop-fire": {
+    "tier": "一级素材",
+    "title": "火罩"
+  },
+  "prop-plate": {
+    "tier": "一级素材",
+    "title": "铜盘"
+  },
+  "prop-wind": {
+    "tier": "一级素材",
+    "title": "风瓶"
+  },
+  "prop-paper": {
+    "tier": "一级素材",
+    "title": "白纸"
+  },
+  "prop-snow": {
+    "tier": "一级素材",
+    "title": "雪花"
+  },
+  "prop-stool": {
+    "tier": "场景素材",
+    "title": "方凳"
+  },
+  "prop-glove": {
+    "tier": "一级素材",
+    "title": "递雪的手套"
+  },
+  "prop-mirror": {
+    "tier": "场景素材",
+    "title": "穿衣镜"
+  },
+  "prop-rack_hat": {
+    "tier": "一级素材",
+    "title": "帽子"
+  },
+  "prop-rack_wig": {
+    "tier": "一级素材",
+    "title": "白色假发"
+  },
+  "prop-rack_beard": {
+    "tier": "一级素材",
+    "title": "胡子"
+  },
+  "prop-rack_glasses": {
+    "tier": "一级素材",
+    "title": "眼镜"
+  },
+  "prop-rack_gloves": {
+    "tier": "一级素材",
+    "title": "手套"
+  },
+  "prop-rack_coat": {
+    "tier": "一级素材",
+    "title": "衣服"
+  },
+  "prop-rack_pants": {
+    "tier": "一级素材",
+    "title": "裤子"
+  },
+  "prop-rack_boots": {
+    "tier": "一级素材",
+    "title": "靴子"
+  },
+  "p01a": {
+    "tier": "场景",
+    "title": "教室 · 两张课桌",
+    "code": "S01A"
+  },
+  "p01b": {
+    "tier": "场景",
+    "title": "放学 · 没有烟囱的楼",
+    "code": "S01B"
+  },
+  "p01c": {
+    "tier": "场景",
+    "title": "厨房 · 妈妈的纸雪花",
+    "code": "S01C"
+  },
+  "p02a": {
+    "tier": "场景",
+    "title": "愿望信 · 被子挡住了天",
+    "code": "S02A"
+  },
+  "p02b": {
+    "tier": "场景",
+    "title": "卧室 · 穿着呢",
+    "code": "S02B"
+  },
+  "p03a": {
+    "tier": "场景",
+    "title": "窗内 · 四楼才有的雪",
+    "code": "S03A"
+  },
+  "p03b": {
+    "tier": "场景",
+    "title": "窗外 · 能给我一片吗",
+    "code": "S03B"
+  },
+  "p03c": {
+    "tier": "场景",
+    "title": "街角 · 第二天去寄信",
+    "code": "S03C"
+  },
+  "p03c-write": {
+    "tier": "场景",
+    "title": "邮筒旁 · 还得加两行",
+    "code": "S03C"
+  },
+  "p04a": {
+    "tier": "场景",
+    "title": "新家 · 门缝底下",
+    "code": "S04A"
+  },
+  "p04b": {
+    "tier": "场景",
+    "title": "拆信 · 小字也念出来了",
+    "code": "S04B"
+  },
+  "p04c": {
+    "tier": "场景",
+    "title": "确认 · 按印出发",
+    "code": "S04C"
+  },
+  "p05a": {
+    "tier": "场景",
+    "title": "云村 · 云上的平安夜",
+    "code": "S05A"
+  },
+  "p05b1": {
+    "tier": "场景",
+    "title": "工坊 · 一封卷边的白信",
+    "code": "S05B1"
+  },
+  "p05b2": {
+    "tier": "场景",
+    "title": "工坊 · 三个浅窝",
+    "code": "S05B2"
+  },
+  "p05b3": {
+    "tier": "场景",
+    "title": "工坊 · 把天空展开",
+    "code": "S05B3"
+  },
+  "p05b4": {
+    "tier": "场景",
+    "title": "灯镜 · 还差些什么呢",
+    "code": "S05B4"
+  },
+  "p05b5": {
+    "tier": "场景",
+    "title": "灯镜 · 手套上也有一颗星",
+    "code": "S05B5"
+  },
+  "p06a": {
+    "tier": "场景",
+    "title": "入夜 · 同一条街",
+    "code": "S06A"
+  },
+  "p06b1": {
+    "tier": "场景",
+    "title": "窗外 · 第三下窗响",
+    "code": "S06B1"
+  },
+  "p06b2": {
+    "tier": "场景",
+    "title": "窗内 · 那半块橡皮",
+    "code": "S06B2"
+  },
+  "p06b3": {
+    "tier": "场景",
+    "title": "窗外 · 探出小脑袋",
+    "code": "S06B3"
+  },
+  "p06c1": {
+    "tier": "场景",
+    "title": "窗内 · 同一扇窗",
+    "code": "S06C1"
+  },
+  "p07a": {
+    "tier": "场景",
+    "title": "新家 · 外封里还有一封",
+    "code": "S07A"
+  },
+  "p07b": {
+    "tier": "场景",
+    "title": "回信 · 蓝笔补上的两行",
+    "code": "S07B"
+  },
+  "p07c": {
+    "tier": "场景",
+    "title": "新家 · 从「西」字落下的雪",
+    "code": "S07C"
+  },
+  "p07d": {
+    "tier": "场景",
+    "title": "封底 · 把歪树拉出来",
+    "code": "S07D"
+  },
+  "deskmate": {
+    "tier": "人物",
+    "title": "同桌"
+  },
+  "reindeer": {
+    "tier": "人物",
+    "title": "驯鹿"
+  },
+  "courier": {
+    "tier": "人物",
+    "title": "云上送礼人"
+  },
+  "cyclist": {
+    "tier": "人物",
+    "title": "夜骑人"
+  },
+  "prop-desk": {
+    "tier": "场景素材",
+    "title": "木课桌"
+  },
+  "prop-chair": {
+    "tier": "场景素材",
+    "title": "木靠背椅"
+  },
+  "prop-blackboard": {
+    "tier": "场景素材",
+    "title": "黑板与粉笔"
+  },
+  "prop-pencilcase": {
+    "tier": "二级素材",
+    "title": "蓝布拉链笔袋"
+  },
+  "prop-crayons": {
+    "tier": "一级素材",
+    "title": "红铁盒蜡笔"
+  },
+  "prop-exercise": {
+    "tier": "一级素材",
+    "title": "画着歪树的纸"
+  },
+  "prop-scarf": {
+    "tier": "一级素材",
+    "title": "红围巾"
+  },
+  "prop-repairshop": {
+    "tier": "场景素材",
+    "title": "修车铺"
+  },
+  "prop-treeline": {
+    "tier": "场景素材",
+    "title": "街边树冠"
+  },
+  "prop-satchel": {
+    "tier": "一级素材",
+    "title": "斜挎书包"
+  },
+  "prop-roadster": {
+    "tier": "二级素材",
+    "title": "带灯的自行车"
+  },
+  "prop-bluepen": {
+    "tier": "一级素材",
+    "title": "蓝圆珠笔"
+  },
+  "prop-cutout": {
+    "tier": "一级素材",
+    "title": "六支松针纸雪花"
+  },
+  "prop-onions": {
+    "tier": "二级素材",
+    "title": "葱与长盘"
+  },
+  "prop-floralquilt": {
+    "tier": "场景素材",
+    "title": "窗外的红花被"
+  },
+  "prop-sink": {
+    "tier": "场景素材",
+    "title": "厨房水槽"
+  },
+  "prop-wish": {
+    "tier": "一级素材",
+    "title": "未写完的愿望信"
+  },
+  "prop-patchwork": {
+    "tier": "场景素材",
+    "title": "拼布被"
+  },
+  "prop-lamp": {
+    "tier": "场景素材",
+    "title": "床头灯"
+  },
+  "prop-sockwish": {
+    "tier": "一级素材",
+    "title": "脚上的红袜"
+  },
+  "prop-flurry": {
+    "tier": "一级素材",
+    "title": "一窗小雪"
+  },
+  "prop-mist": {
+    "tier": "一级素材",
+    "title": "起雾的玻璃与指印"
+  },
+  "prop-lodge": {
+    "tier": "场景素材",
+    "title": "亮灯的小木屋"
+  },
+  "prop-bell": {
+    "tier": "二级素材",
+    "title": "门廊小铃"
+  },
+  "prop-sleigh": {
+    "tier": "一级素材",
+    "title": "金边雪橇"
+  },
+  "prop-parcel": {
+    "tier": "二级素材",
+    "title": "扎丝带的包裹"
+  },
+  "prop-wagon": {
+    "tier": "一级素材",
+    "title": "装红手套的车厢"
+  },
+  "prop-track": {
+    "tier": "场景素材",
+    "title": "桌边双轨"
+  },
+  "prop-clip": {
+    "tier": "一级素材",
+    "title": "夹信的铜夹"
+  },
+  "prop-curledwish": {
+    "tier": "一级素材",
+    "title": "卷边薄纸"
+  },
+  "prop-steeldoor": {
+    "tier": "场景素材",
+    "title": "入户钢门"
+  },
+  "prop-sofa": {
+    "tier": "场景素材",
+    "title": "灰布沙发"
+  },
+  "prop-globelamp": {
+    "tier": "场景素材",
+    "title": "圆球落地灯"
+  },
+  "prop-invitation": {
+    "tier": "一级素材",
+    "title": "红火漆招聘信封"
+  },
+  "prop-contract": {
+    "tier": "一级素材",
+    "title": "两折招聘信"
+  },
+  "prop-seal": {
+    "tier": "一级素材",
+    "title": "确认印"
+  },
+  "prop-goldenpath": {
+    "tier": "一级素材",
+    "title": "通往云层的金光"
+  },
+  "prop-openmail": {
+    "tier": "一级素材",
+    "title": "拆开的厚信封"
+  },
+  "prop-postmark": {
+    "tier": "一级素材",
+    "title": "倒贴的鹿邮票与邮戳"
+  },
+  "prop-card": {
+    "tier": "一级素材",
+    "title": "最喜欢的东西 · 贺卡"
+  }
+}

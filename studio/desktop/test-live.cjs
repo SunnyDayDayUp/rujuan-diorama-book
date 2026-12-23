@@ -13,7 +13,11 @@ const {setTimeout:delay}=require('node:timers/promises');
     const replace=()=>{fs.writeFileSync(path.join(story,'book.tmp'),'{}');fs.renameSync(path.join(story,'book.tmp'),path.join(story,'book.json'))};
     await delay(100);replace();replace();await delay(650);
     replace();await delay(650);
+    const edition=path.join(root,'stories','window-snow','tripo');
+    fs.mkdirSync(edition,{recursive:true});
+    fs.writeFileSync(path.join(edition,'edits.json'),'{}');await delay(650);
+    fs.writeFileSync(path.join(edition,'index.json'),'{}');await delay(650);
     fs.writeFileSync(path.join(web,'viewer.bundle.js'),'test');await delay(650);
-    assert.deepEqual(events,['book','book','ui']);console.log('OK · atomic book updates, debouncing and UI update');
+    assert.deepEqual(events,['book','book','book','book','ui']);console.log('OK · atomic book updates, model edits, debouncing and UI update');
   }finally{stop();fs.rmSync(root,{recursive:true})}
 })();

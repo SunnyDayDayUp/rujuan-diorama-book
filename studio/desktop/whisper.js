@@ -15,6 +15,7 @@ export function whisperMotion(model,clip,draw){
   function edit(ob,rest,only){
     for(const [i,track] of clip.tracks.entries()){
       const {nodeName,propertyName:key}=T.PropertyBinding.parseTrackName(track.name)
+      if(key==='morphTargetInfluences')continue
       if(nodeName!==ob.name||only&&only!==key)continue
       const delta=ob[key].clone(),size=track.getValueSize()
       if(key==='position')delta.sub(rest.position)

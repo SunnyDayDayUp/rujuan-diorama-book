@@ -1,0 +1,12 @@
+{
+  "title": "针刺羊毛毡",
+  "kind": "material",
+  "note": "细短的绒丝交错成毡，沿用「六岁的我」羊毛毡版的纹理。叠加到原有底色上，保留脸颊、发色和衣服的格纹。",
+  "files": [
+    "felt-needle.blend",
+    "wool.png"
+  ],
+  "preview": "preview.jpg",
+  "rank": -1,
+  "credit": "入卷制作 · 纹理来自你提供的羊毛毡样本"
+}

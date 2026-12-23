@@ -1,4 +1,5 @@
 import '../hand-preview.js'
+import {mountAsset} from '../../desktop/asset-viewer.js'
 import {garments,toolbar} from './placement.js'
 import {world} from './stage.js'
 import {flurry,stamp} from './snow.js'
@@ -97,8 +98,55 @@ function buttons(...items){
 }
 const go=(label,action)=>[label,action,'go']
 const turn=(n=at+1,label='翻页　→')=>go(label,()=>jump(n))
+// The edition has more camera cuts than the interactive script. Store the
+// association by beat so the original interaction timings and saves survive.
+let confirmed=[],shownShot
+function currentShot(asset){
+ if(!at)return null
+ if(asset===extra.school)return 'p01a'
+ if(asset===extra.roof)return 'p01b'
+ if(asset===extra.openHand)return 'p03b'
+ if(asset===extra.inserts[0])return 'p02b'
+ if(asset===extra.inserts[1])return 'p03a'
+ if(asset===extra.inserts[2])return 'p03c-write'
+ if(asset===extra.inserts[3])return 'p03c'
+ if(asset===extra.room)return at===13?'p07d':state.snow?'p07c':'p07b'
+ if(asset===shots[5].art)return 'p04c'
+ if(at===4&&state.step===1)return 'p04b'
+ if(at===7&&state.step)return 'p05b4'
+ if(at===9&&asset===shots[10].still)return 'p06b3'
+ if(at===9&&state.step===2)return 'p06b2'
+ return [null,'p01b','p02a','p03c','p04a','p05b1','p05b2','p05b3','p06a','p06b1','p06c1',null,'p07a','p07d'][at]
+}
+function openConfirmed(key){
+ if(!confirmed.length)return
+ freeze()
+ const i=Math.max(0,confirmed.findIndex(v=>v.id===key)),row=confirmed[i]
+ panel.innerHTML=`<div class="bar">
+  <button id="all">‹　分镜</button><h2>确认镜头</h2>
+  <select aria-label="选择确认镜头" id="confirmed-shot"></select>
+  <button id="prev" aria-label="上一镜">←</button><button id="next" aria-label="下一镜">→</button>
+  <button id="home-shot">回到机位</button><button id="dismiss">继续阅读　×</button>
+ </div><div class="stage confirmed-stage"><canvas></canvas><span class="model-message">载入 3D 模型…</span></div>
+ <p>第 ${i+1} / ${confirmed.length} 镜　·　${Number(row.lens.toFixed(1))} mm　　 拖动环绕，滚轮缩放，双击回到机位。</p>`
+ const select=$('#confirmed-shot')
+ for(const r of confirmed)select.add(new Option(r.code+'　'+r.title,r.id))
+ select.value=row.id
+ select.onchange=()=>openConfirmed(select.value)
+ const host=$('.confirmed-stage')
+ const handle=mountAsset(host,media(row.model),{...row,camera:row,kind:'scene',published:true,spreadAsset:true},[],()=>{})
+ stopReview=()=>handle.close()
+ const home=()=>handle.ready.then(view=>{if(host.isConnected)view?.applyCamera(row)})
+ $('#home-shot').onclick=host.ondblclick=home
+ $('#prev').onclick=()=>openConfirmed(confirmed[(i+confirmed.length-1)%confirmed.length].id)
+ $('#next').onclick=()=>openConfirmed(confirmed[(i+1)%confirmed.length].id)
+ $('#all').onclick=gallery
+ $('#dismiss').onclick=dismiss
+ if(query.get('mode')==='confirmed'&&parent!==window)$('#dismiss').textContent='返回工作台　×'
+}
 function show(asset){
- const path=media(asset)
+ shownShot=confirmed.find(row=>row.id===currentShot(asset))
+ const path=media(shownShot?.poster||asset)
  $('#back').style.backgroundImage=`url("${path}")`
  scene.innerHTML=`<img alt="${displayText(shots[at].title).replaceAll('"','&quot;')}" src="${path}">`
 }
@@ -131,9 +179,9 @@ function jump(n,step=0,resume=false){
  if(n!==9)stoolFrames=null
  reset();at=n;ending=false
  const s=shots[n]
+ if(!resume)state.step=step
  chapter();show(s.still)
  if(!resume){
-   state.step=step
    if(n===6)state.mix=[]
    if(n===7)state.worn=[]
    if(n<=12){state.snow=false;state.phase=0;state.fixed=false}
@@ -680,6 +728,9 @@ function freeze(){
  stopReview?.();stopReview=null
 }
 function dismiss(){
+ if(query.get('mode')==='confirmed'&&parent!==window){
+   stopReview?.();stopReview=null;parent.postMessage('close-snow-screening','*');return
+ }
  modal.close();wardrobe?.refresh?.();stopReview?.();stopReview=null;panel.replaceChildren()
  cues.forEach(resumeCue)
  if(voice&&voice.paused&&!voice.ended)voice.play().catch(()=>{})
@@ -752,7 +803,14 @@ function boot(data){
  // Preserve the script-04 source index used by the model library.
  lines['17']=['成人','第二天，我打算去寄封信……',2.710]
  shots[3].voice=['13','14','15','16','17','17D']
- $('#gallery').onclick=gallery;$('#look').onclick=()=>review(wardrobe?'dress':at===3&&[0,4].includes(state.step)?'receive':at,'model')
+ confirmed=data.confirmed||[]
+ if(confirmed.length&&!fitting){
+   const open=document.createElement('button')
+   open.textContent='确认镜头'
+   open.onclick=()=>openConfirmed(shownShot?.id)
+   $('#gallery').before(open)
+ }
+ $('#gallery').onclick=gallery;$('#look').onclick=()=>shownShot?openConfirmed(shownShot.id):review(wardrobe?'dress':at===3&&[0,4].includes(state.step)?'receive':at,'model')
  $('#exit').onclick=()=>{
    if(at||ending){jump(0);return}
    if(parent!==window)parent.postMessage('close-snow-screening','*')
@@ -766,7 +824,7 @@ function boot(data){
  soundButton()
  modal.oncancel=e=>{e.preventDefault();dismiss()}
  window.onkeydown=e=>{
-   if(modal.open&&$('#prev')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   if(modal.open&&$('#prev')&&e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();$(e.key==='ArrowLeft'?'#prev':'#next').click()
    }
  }
@@ -782,7 +840,8 @@ function boot(data){
  }
  const code=query.get('shot')
  const target=code==='s03a'?'receive':code==='s07b'?'dress':/^s(0[0-9]|1[0-3])$/.test(code)?Number(code.slice(1)):null
- if(target!==null)review(target,query.get('mode')==='layout'?'layout':'model')
+ if(confirmed.some(row=>row.id===code))openConfirmed(code)
+ else if(target!==null)review(target,query.get('mode')==='layout'?'layout':'model')
 }
 fetch('screening.json').then(r=>r.json()).then(boot).catch(e=>{$('main').inert=false;caption('书稿未能载入，请重新打开。');console.error(e)})
 

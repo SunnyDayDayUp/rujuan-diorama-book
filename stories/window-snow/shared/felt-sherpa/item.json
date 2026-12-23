@@ -1,0 +1,9 @@
+{
+  "title": "立体羊羔毛",
+  "kind": "material",
+  "note": "奶油白的小卷簇高低交叠，轮廓有蓬松的绒圈。适合毛衣、帽子和衣领。整个人物默认保留原色，单独选衣物可直接试奶油白。",
+  "files": ["felt-sherpa.blend", "loops.png"],
+  "preview": "preview.jpg",
+  "rank": -2,
+  "credit": "入卷制作 · 使用你提供的羊羔毛样本"
+}

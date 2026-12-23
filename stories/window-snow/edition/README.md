@@ -49,6 +49,28 @@
 
 ## 编辑和复现
 
+### 确认快照与增量试编
+
+工作台确认后，`tripo/confirmed.json` 的 `scenes` 按分镜键保存独立 GLB、`eye`、`look`、`lens` 和修订号。`edition` 保存排演及调试版 PICO 实际使用的书页目录。未确认的修改不会进入该目录。原书稿的 `edition.json` 继续作为基准。
+
+同一页已确认的其他镜头要一起传入。比如 S03C 在两段不同时间投信，两次共用同一模型，各自保留原时码。试编整个确认清单可运行以下命令。也可将 `request` 改为仅供试算的清单，其中 `scenes` 的模型路径均相对于本书。
+
+```sh
+book=stories/window-snow
+request="$book/tripo/confirmed.json"
+work="$(mktemp -d)"
+python3 -B "$book/edition/confirmed.py" --book "$book" --manifest "$request" --output "$work" --dry-run
+python3 -B "$book/edition/confirmed.py" --book "$book" --manifest "$request" --output "$work"
+python3 -B -m unittest discover -s "$book/edition" -p test_confirmed.py -v
+```
+
+- `--dry-run` 验证模型散列及相机，列出预计重建和复用的页。实际编译将完整目录写入临时 `edition.json`，新页写入临时 `media/<sha>.glb`。未改页和命中缓存的页仍引用书稿 `media` 中的原文件。编译器不改书稿、确认清单或工作台状态。
+- `snapshot.py` 在 glTF 的 Y 轴向上空间应用世界矩阵、蒙皮及当前形态权重，再按确认机位将立体几何投射进书页。新增实例按 `Edit_Add_` 根节点归组。隐藏或移除的旧网格不会从底稿重新带回。贴图接缝保留独立顶点，使用系统 `sips` 或 Pillow 将确认页新引入的 JPEG 最长边限制到 1024 像素。缺少两种工具时沿用原图。
+- 书页保留原 `Scene` 动作和翻页时间，人物按新姿态装到原表演关节上。PICO 的动作文件只播放平移、旋转和缩放。耳语沿用四秒循环，眼睛后方以脸部纹理补面。原场景独立的骨骼和形态动画不会作为第二条动作轨叠播。手脚、表情和服装在极端视角下应另行检查。
+- 七个微缩页和书末彩蛋支持这条流程。第五页的第一人称全景仍为独立模型。教室的实时模型与机位随确认更新，旧版精渲帧表保留，试编不会重渲精渲序列。
+
+### 从原始舞台重做底稿
+
 用场景库调整独立模型，排演版是导出时的快照。若要换源模型，更新 [spread-assets.json](../spread-assets.json) 里对应分镜的 model 和机位，再在副本里重新组装。时间由 [layout.py](layout.py) 管理，关节归组在 [parts.py](parts.py)，位移单位为毫米，转角单位为度。耳语表演来自 [acting.py](../classroom/acting.py)，其余镜头可在 [performance.py](performance.py) 改动作，在 [cues.py](cues.py) 改提示词。每个 GLB 内有一条名为 Scene 的动画。工作台每秒取十二个姿势，桌面翻页在 [volume-stage.js](../../../studio/desktop/volume-stage.js) 中实现。
 
 从项目根目录执行。需要 Blender、宋体字体、带 NumPy 的 Python 3 和工作台现有的 Node 依赖。要换字体可以设置 RUJUAN_SONG。

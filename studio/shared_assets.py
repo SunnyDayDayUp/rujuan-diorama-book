@@ -13,6 +13,7 @@ SLUG = re.compile(r'[a-z0-9][a-z0-9_-]{0,63}')
 FILE = re.compile(r'[a-zA-Z0-9_-]{1,100}\.(jpg|png|webp|glb|blend)')
 TYPES = {'jpg':'image/jpeg', 'png':'image/png', 'webp':'image/webp',
          'glb':'model/gltf-binary', 'blend':'application/octet-stream'}
+FELT = 'felt-needle'
 
 
 def check(ok, message='素材路径无效'):
@@ -51,6 +52,28 @@ def item(folder):
     return data
 
 
+def felt_enabled(stories, book):
+    folder = child(local(stories, book), FELT)
+    flag = folder/'studio-finish.json'
+    check(not flag.is_symlink())
+    return flag.is_file() and flag.stat().st_size == 5 and flag.read_bytes() == b'true\n'
+
+
+def set_felt(stories, book, enabled):
+    """Only the book's shared copy carries the switch. Keep the GLBs intact."""
+    check(type(enabled) is bool, '请选择应用或恢复材质')
+    if enabled:
+        take(stories, book, FELT)
+        check('wool.png' in item(child(local(stories, book), FELT))['files'], '书内副本缺少羊毛毡纹理')
+    if felt_enabled(stories, book) != enabled:
+        folder = child(local(stories, book), FELT)
+        with TemporaryDirectory(dir=folder, prefix='.finish-') as tmp:
+            flag = Path(tmp)/'studio-finish.json'
+            flag.write_bytes(b'true\n' if enabled else b'false\n')
+            os.replace(flag, folder/flag.name)
+    return dict(id=FELT, book=book, enabled=enabled)
+
+
 def catalog(stories):
     items, warnings = [], []
     books = [p.parent for p in stories.glob('*/book.json') if SLUG.fullmatch(p.parent.name)
@@ -65,6 +88,8 @@ def catalog(stories):
                 copy = book/'shared'/folder.name
                 if not copy.is_symlink() and (copy/'item.json').is_file():
                     copies.append(book.name)
+            if folder.name == FELT:
+                data['activeBooks'] = [book for book in copies if felt_enabled(stories, book)]
             items.append(dict(data, id=folder.name, books=copies))
         except (OSError, ValueError, KeyError, TypeError):
             warnings.append(folder.name)

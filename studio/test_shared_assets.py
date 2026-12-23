@@ -74,6 +74,10 @@ class Assets(unittest.TestCase):
     def test_builtins(self):
         library = assets.catalog(server.STORIES)
         items = {i['id']:i for i in library['items']}
+        self.assertEqual(items['felt-needle']['kind'], 'material')
+        self.assertEqual(items['felt-needle']['files'], ['felt-needle.blend', 'wool.png'])
+        self.assertEqual(items['felt-sherpa']['kind'], 'material')
+        self.assertEqual(items['felt-sherpa']['files'], ['felt-sherpa.blend', 'loops.png'])
         for name in ('honey','cloth','cocoa','cream','button','rose','eye'):
             self.assertEqual(items[name]['kind'],'material')
             self.assertIn(name+'.blend',items[name]['files'])
@@ -87,4 +91,30 @@ class Assets(unittest.TestCase):
             gltf = json.loads(data[20:20+size])
             self.assertEqual({n['name'] for n in gltf['nodes']},{'Hand_'+pose+'_'+side for side in ('L','R')})
             self.assertTrue(all('uri' not in b for b in gltf['buffers']))
+
+    def test_felt_switch_is_book_local_and_reversible(self):
+        source = assets.library(server.STORIES)/'felt-needle'
+        dest = assets.library(self.stories)/'felt-needle'
+        dest.mkdir(parents=True)
+        for name in ('item.json','preview.jpg','wool.png','felt-needle.blend'):
+            (dest/name).write_bytes((source/name).read_bytes())
+        self.assertFalse(assets.felt_enabled(self.stories, 'boat'))
+        with self.assertRaises(ValueError):
+            assets.set_felt(self.stories, 'boat', 'false')
+        self.assertFalse((self.stories/'boat/shared').exists())
+        assets.set_felt(self.stories, 'boat', True)
+        self.assertEqual(assets.catalog(self.stories)['items'][0]['activeBooks'], ['boat'])
+        self.assertFalse(assets.felt_enabled(self.stories, 'window'))
+        local = self.stories/'boat/shared/felt-needle'
+        (local/'wool.png').write_bytes(b'book-specific swatch')
+        for enabled in (False, True, True, False):
+            assets.set_felt(self.stories, 'boat', enabled)
+            self.assertEqual(assets.felt_enabled(self.stories, 'boat'), enabled)
+            self.assertEqual((local/'wool.png').read_bytes(), b'book-specific swatch')
+        self.assertEqual((self.stories/'boat/book.json').read_text(), '{"approved":false}')
+        flag = local/'studio-finish.json'
+        flag.unlink()
+        flag.symlink_to(self.stories/'boat/book.json')
+        with self.assertRaises(ValueError):
+            assets.set_felt(self.stories, 'boat', True)
 

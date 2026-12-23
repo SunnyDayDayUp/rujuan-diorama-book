@@ -3,7 +3,8 @@
   "kind": "material",
   "note": "雾蓝双线格纹。用 UV 决定格子走向，短绒跟随衣片。",
   "files": [
-    "felt-cloth.blend"
+    "felt-cloth.blend",
+    "check.png"
   ],
   "preview": "preview.jpg",
   "rank": 14,

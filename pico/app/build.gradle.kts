@@ -9,7 +9,15 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
-val snowBook = providers.gradleProperty("snowBook").orNull == "true"
+// A handoff checkout is pinned to its reader. The complete repository retains
+// its regular library unless a developer selects the snow build explicitly.
+val deliveryFile = rootProject.file("pico/handoff.json")
+val delivery = if (deliveryFile.isFile) JsonSlurper().parse(deliveryFile) as Map<*, *> else null
+val handoffReader = delivery?.get("reader") as? String
+require(delivery == null || handoffReader?.matches(Regex("[a-z0-9][a-z0-9_-]{0,63}")) == true)
+val snowBook = if (delivery != null) handoffReader == "window-snow"
+    else providers.gradleProperty("snowBook").orNull == "true"
+val snowDelivery = snowBook && delivery != null
 val workshopSample = providers.gradleProperty("cloudWorkshop").orNull == "true"
 
 require(!snowBook || !workshopSample) { "Choose one preview at a time" }
@@ -32,12 +40,12 @@ android {
     }
 
     if (snowBook) {
-        sourceSets.getByName("debug").apply {
+        sourceSets.getByName(if (snowDelivery) "main" else "debug").apply {
             java.srcDirs("src/workshop/java", "src/snow/java")
-            res.srcDir("src/snow/res")
-            assets.srcDir(layout.buildDirectory.dir("snowReader"))
         }
-        sourceSets.maybeCreate("testDebug").java.srcDirs("src/testWorkshop/java", "src/testSnow/java")
+        sourceSets.getByName("debug").res.srcDir("src/snow/res")
+        if (snowDelivery) sourceSets.getByName("release").res.srcDir("src/snow/res")
+        sourceSets.maybeCreate(if (snowDelivery) "test" else "testDebug").java.srcDirs("src/testWorkshop/java", "src/testSnow/java")
     }
     if (workshopSample) {
         sourceSets.getByName("debug").apply {
@@ -61,6 +69,11 @@ android {
             }
         }
         release {
+            if (snowDelivery) {
+                applicationIdSuffix = ".snow"
+                versionNameSuffix = "-snow"
+                manifestPlaceholders["readerApp"] = "com.rujuan.reader.content.SnowApplication"
+            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -115,7 +128,8 @@ val prepared = file("../spatial")
 fun readMap(src: File) = JsonSlurper().parse(src, "UTF-8") as Map<*, *>
 
 fun packageLibrary(output: File, debug: Boolean) {
-    val catalog = readMap(studioRoot.resolve("library.json"))
+    val catalog = if (handoffReader == null) readMap(studioRoot.resolve("library.json"))
+        else mapOf(handoffReader to "release")
     require(catalog.isNotEmpty() && catalog.values.all { it == "debug" || it == "release" })
     val editions = mutableListOf<Map<String, String>>()
     fun put(source: File, relative: String): String {
@@ -202,21 +216,55 @@ fun packageLibrary(output: File, debug: Boolean) {
     output.resolve("library.json").writeText(JsonOutput.toJson(editions))
 }
 
+// Do not read book.json, narration or any page from a locked title. A checkout
+// with a handoff manifest must build from the three explicitly exported boards.
+fun writeShelf(output: File, snow: Boolean) {
+    val profile = delivery ?: if (snow) readMap(studioRoot.resolve("pico/shelves/window-snow.json")) else return
+    val reader = profile["reader"] as String
+    val locked = profile["locked"] as Map<*, *>
+    require(reader !in locked && (reader == "window-snow") == snow)
+    require(reader.matches(Regex("[a-z0-9][a-z0-9_-]{0,63}")))
+    val title = readMap(studioRoot.resolve("stories/$reader/book.json"))["title"] as String
+    val rows = mutableListOf<Map<String, Any>>(mapOf("id" to reader, "title" to title))
+    if (locked.isNotEmpty()) {
+        sourceAssets.resolve("shelf-lock.glb").copyTo(output.resolve("shelf-lock.glb"), overwrite = true)
+    }
+    for ((key, label) in locked) {
+        require(key is String && key.matches(Regex("[a-z0-9][a-z0-9_-]{0,63}")))
+        require(label is String && label.isNotBlank())
+        val shell = studioRoot.resolve("pico/shells/$key")
+        val source = when {
+            delivery != null || shell.isDirectory -> shell
+            key == "sangetsuki-long" -> sourceAssets
+            else -> studioRoot.resolve("stories/$key/reader")
+        }
+        for (part in listOf("cover.glb", "back.glb", "spine.glb")) {
+            val input = source.resolve(part)
+            check(input.isFile && input.canonicalFile == input.absoluteFile) { "Missing binding $key/$part" }
+            val board = input.copyTo(output.resolve("books/$key/$part"), overwrite = true)
+            expandVertexColors(board)
+        }
+        rows.add(mapOf("id" to key, "title" to label, "locked" to true))
+    }
+    output.resolve("library.json").writeText(JsonOutput.toJson(rows))
+}
+
 android.sourceSets["main"].assets.setSrcDirs(emptyList<String>())
 android.androidResources.noCompress += listOf("glb", "m4a", "wav")
 if (snowBook) {
     val prepare = tasks.register<Exec>("prepareSnowReader") {
         workingDir(studioRoot)
         commandLine("python3", "-B", "stories/window-snow/snow-reader/prepare.py",
-            layout.buildDirectory.dir("snowReader").get().asFile.absolutePath)
+            layout.buildDirectory.dir("snowReader").get().asFile.absolutePath, "--assets-only")
     }
-    tasks.matching { it.name == "preDebugBuild" }.configureEach { dependsOn(prepare) }
+    tasks.matching { it.name == "preDebugBuild" || (snowDelivery && it.name == "preReleaseBuild") }
+        .configureEach { dependsOn(prepare) }
 }
 for (variant in listOf("debug", "release")) {
     val name = variant.replaceFirstChar { it.uppercase() }
     val generated = layout.buildDirectory.dir("generated/readerAssets/$variant")
     val sync = tasks.register<Sync>("sync${name}Library") {
-        val snow = snowBook && variant == "debug"
+        val snow = snowBook && (variant == "debug" || snowDelivery)
         val sample = snow || (workshopSample && variant == "debug")
         if (sample) {
             val assets = studioRoot.resolve("stories/window-snow/workshop/assets")
@@ -232,7 +280,11 @@ for (variant in listOf("debug", "release")) {
                 check(folder.resolve("layout.json").isFile) { "Build the workshop assets first" }
                 folder.listFiles().orEmpty().filter { it.extension == "glb" }.forEach(::expandVertexColors)
             } else packageLibrary(destinationDir, variant == "debug")
+            if (snow || !sample) writeShelf(destinationDir, snow)
         }
+    }
+    if (snowBook && (variant == "debug" || snowDelivery)) {
+        android.sourceSets[variant].assets.srcDir(layout.buildDirectory.dir("snowReader"))
     }
     android.sourceSets[variant].assets.srcDir(generated)
     tasks.matching { it.name == "pre${name}Build" }.configureEach { dependsOn(sync) }

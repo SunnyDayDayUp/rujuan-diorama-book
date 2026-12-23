@@ -51,7 +51,7 @@ async function route(req) {
     const player=req.method==='GET'&&/^\/(night-road|four-scenes|eastbound|unsent|window-snow)\//.test(url.pathname);
     if(!player&&url.pathname!=='/books'&&!url.pathname.startsWith('/api/'))return new Response(null,{status:404});
     const body=req.method==='POST'?Buffer.from(await req.arrayBuffer()):Buffer.alloc(0);
-    const meta={path:url.pathname,method:req.method,size:body.length,label:req.headers.get('x-label')||'',revision:req.headers.get('x-revision')||''};
+    const meta={path:url.pathname+(url.pathname.includes('/camera-views/')?url.search:''),method:req.method,size:body.length,label:req.headers.get('x-label')||'',revision:req.headers.get('x-revision')||''};
     if(req.method==='GET')return await bridge(meta,body);
     const job=serial.then(()=>bridge(meta,body));
     serial=job.catch(()=>{});

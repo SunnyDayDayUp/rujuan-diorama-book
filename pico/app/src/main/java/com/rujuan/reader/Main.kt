@@ -66,7 +66,7 @@ internal class ReadingSession(val performance: PlaybackFactory? = null, var feat
 
     suspend fun take(edition: Edition, copy: Entity): Boolean {
         val stage = space ?: return false
-        if (window != SHELF) return false
+        if (edition.locked || window != SHELF) return false
         val flight = Binding(stage)
         flight.root.enabled = false
         try {
