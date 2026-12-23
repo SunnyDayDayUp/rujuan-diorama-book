@@ -1,0 +1,12 @@
+{
+  "title": "扶住窗沿",
+  "kind": "hand",
+  "note": "手背朝上，指尖略垂，可搭在窗沿或桌边。 左右手可单独移动。",
+  "files": [
+    "hand-rest.blend",
+    "hand-rest.glb"
+  ],
+  "preview": "preview.jpg",
+  "rank": 9,
+  "credit": "入卷原创"
+}

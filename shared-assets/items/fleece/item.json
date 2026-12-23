@@ -1,0 +1,13 @@
+{
+  "title": "摇粒绒纹理",
+  "kind": "texture",
+  "note": "1K 高度图和 OpenGL 法线图，均使用非颜色数据。",
+  "files": [
+    "polar_fleece_disp_1k.jpg",
+    "polar_fleece_nor_gl_1k.jpg"
+  ],
+  "preview": "preview.jpg",
+  "rank": 7,
+  "credit": "Polar Fleece · Rico Cilliers / colormass · Poly Haven · CC0",
+  "source": "https://polyhaven.com/a/polar_fleece"
+}

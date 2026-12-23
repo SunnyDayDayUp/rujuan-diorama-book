@@ -1,0 +1,12 @@
+{
+  "title": "握住铅笔",
+  "kind": "hand",
+  "note": "食指弯曲，拇指内收，预留笔杆的位置。 左右手可单独移动。",
+  "files": [
+    "hand-write.blend",
+    "hand-write.glb"
+  ],
+  "preview": "preview.jpg",
+  "rank": 10,
+  "credit": "入卷原创"
+}

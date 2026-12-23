@@ -1,0 +1,12 @@
+{
+  "title": "捧起卡片",
+  "kind": "hand",
+  "note": "四指扣向掌心，适合双手从两侧握住纸板。 左右手可单独移动。",
+  "files": [
+    "hand-hold.blend",
+    "hand-hold.glb"
+  ],
+  "preview": "preview.jpg",
+  "rank": 11,
+  "credit": "入卷原创"
+}
