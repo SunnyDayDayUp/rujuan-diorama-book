@@ -1,0 +1,801 @@
+{
+  "adult": {
+    "blend": true,
+    "image": "media/e878f37b118b38cfe6c46d4035d8edf4f9a8dde7e14acc7ebe381f38090c4930.jpg",
+    "joints": 65,
+    "meshes": 72,
+    "model": "media/b475d1050f0c9ddbee51adf89ded8f0362ca414ea8d6abe609779f720ad926ff.glb",
+    "tier": "人物"
+  },
+  "child": {
+    "blend": true,
+    "image": "media/d74e42938bc1418d131be93b4d145d771283ba14727d27f6400edf0efc837b43.png",
+    "joints": 65,
+    "meshes": 41,
+    "model": "media/b92c2621a816df3503fe09630fe4dbd01ef1ad735dea963cf2902cebbf39b576.glb",
+    "tier": "人物"
+  },
+  "courier": {
+    "blend": true,
+    "image": "media/1e5dae37ff3afbfe95cfd714a095e9f2384528339b5ceaa1d80e6d7091db8d5b.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/d5d2235cff8d9d449b7fdc503199d23f063c58f9f87264ccaf6af0f8cb805f73.glb",
+    "tier": "人物"
+  },
+  "cyclist": {
+    "blend": true,
+    "image": "media/e48d3d80a467144605a144b11106ef72321881e1a9019c917cab36ad27b7b382.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/a90e78b88aeae847d99b8c9f08e8e2a2c329fe6e7ae4e5ac6dcda84cc9e9148b.glb",
+    "tier": "人物"
+  },
+  "deskmate": {
+    "blend": true,
+    "image": "media/cee8f3dd6054ae956907fc98a3642a86a643c3ed66b959fdc18d985217baf527.jpg",
+    "joints": 65,
+    "meshes": 1,
+    "model": "media/20fbc15c82133544757a657f3b3e9638b7134d043bc8b164c794a5d59a4bcbd2.glb",
+    "tier": "人物"
+  },
+  "mother": {
+    "blend": true,
+    "image": "media/756d6c5db6cf69704d5c04b1871197c0d26be392d6186fe0ad2dadae695f6de4.jpg",
+    "joints": 65,
+    "meshes": 1,
+    "model": "media/9664d19cf1bd4177c032cb56105b1024875e57969577ab7b29218e7f3efc0b2f.glb",
+    "tier": "人物"
+  },
+  "p01a": {
+    "image": "media/1362a129709558f96b35dc5247d6e046c5b33b89de11a76a76f42b7c45241a92.jpg",
+    "joints": 130,
+    "meshes": 191,
+    "model": "media/849b4b67f5c04e063293ba4b63f14ac4958c884eda6823233f992e11fc82acb4.glb",
+    "tier": "场景"
+  },
+  "p01b": {
+    "image": "media/cd8233af9e8e1c4a3dd39fc0fd94ef9a1339ff41fc1bbf8903d7d27175e2053d.jpg",
+    "joints": 130,
+    "meshes": 1130,
+    "model": "media/82a04db2cbd04e1153fc4724a5e931c7ee8d7c8f680b8d431637a3fe49c67672.glb",
+    "tier": "场景"
+  },
+  "p01c": {
+    "image": "media/2e54766645382cea86c8e260b50095ca85f9c66b95e80fecca2c9f92f214e07b.jpg",
+    "joints": 120,
+    "meshes": 832,
+    "model": "media/419ffc5eb226c6cd2d28dc7fba54cb4a13cc014f1a1442684c8b8cc0243902b0.glb",
+    "tier": "场景"
+  },
+  "p02a": {
+    "image": "media/2fe22bb5d9b86ded3dc97b048c023c9b830dcc896c19285667df39cffde8ea44.jpg",
+    "joints": 55,
+    "meshes": 795,
+    "model": "media/d4f8aabd7f47822ccaf647ff9301217c40a255f718ce888169c906ee2a2ea4f6.glb",
+    "tier": "场景"
+  },
+  "p02b": {
+    "image": "media/2265bc596bdba286b4ee4ccc781d94e34f92a8c7ffba9a3f950f2c83292f8b36.jpg",
+    "joints": 120,
+    "meshes": 423,
+    "model": "media/e9c393186bcb14d95c4731215c6b171f28232fa3532c0e8124eba71432fa0373.glb",
+    "tier": "场景"
+  },
+  "p03a": {
+    "image": "media/19fbc607a32a50d2414236e36c988ae102f55348931990ad329ad11ab9fa73f7.jpg",
+    "joints": 55,
+    "meshes": 724,
+    "model": "media/3e3e9c1099cec7e0ffad349aa485596f0ec0586b06c5d878c09cabe7a9b8bc3e.glb",
+    "tier": "场景"
+  },
+  "p03b": {
+    "image": "media/bc00a22b493d5959599fa63b01f0fcc1eb0009d597435d3c1d8b2814775ba55b.jpg",
+    "joints": 55,
+    "meshes": 591,
+    "model": "media/e818d0a21510eb8cf1ded68e2ec246d44e03e9993f231a7963d9e02e204870ef.glb",
+    "tier": "场景"
+  },
+  "p03c": {
+    "image": "media/5c07a222e308e5d0764e5cdd9007aa3e577333aac67685805d61443681427674.jpg",
+    "joints": 130,
+    "meshes": 799,
+    "model": "media/bd02ded5d0c0d51577d69d28f1b5c9c8c964a42bc84d66a9fb6442fa9a388a59.glb",
+    "tier": "场景"
+  },
+  "p03c-write": {
+    "image": "media/a42a8090422cc6670a625f01118ce430f934aa7341e0d43e19bed956edf94d24.jpg",
+    "joints": 130,
+    "meshes": 806,
+    "model": "media/8f63a10aae393567e08ff9b8d83bdbf8cac3039ce353d7c2c7418bb9086e523e.glb",
+    "tier": "场景"
+  },
+  "p04a": {
+    "image": "media/6e34ace4d72febb42d7a28b600be3e7c4acd98f9413033fa6ac78d5c7c5efaf1.jpg",
+    "joints": 65,
+    "meshes": 740,
+    "model": "media/5e1b7207ba118a62a7e8f9b39dbd312ca3e69f777a1f067d452c42ac787e3886.glb",
+    "tier": "场景"
+  },
+  "p04b": {
+    "image": "media/849a53fbdfbf0671579b71ce5f0e351251f3ba80b496f13cf3d102c64f28c59a.jpg",
+    "joints": 0,
+    "meshes": 724,
+    "model": "media/4746f99f838eb25011977f43b1cecdfbb4662cd718e4ad0a2477d07fd173b02c.glb",
+    "tier": "场景"
+  },
+  "p04c": {
+    "image": "media/0d5e4d8c424e6cf0dfa311fdc5a24489dcf3b4fda52e9fe17a8427abc72a6715.jpg",
+    "joints": 0,
+    "meshes": 1092,
+    "model": "media/070397294e3de0de34334b817e72f127c47f6a616d3ce9bc3aa927eb60706889.glb",
+    "tier": "场景"
+  },
+  "p05a": {
+    "image": "media/12fc5b208826363e3c011be44e4654e14eb59d1a5c1892818b718b673b0dad63.jpg",
+    "joints": 130,
+    "meshes": 1128,
+    "model": "media/51f1e07fc3f3a070abd1bd3a89618b8a89538c8a6af6d6a55874b65b626c4dff.glb",
+    "tier": "场景"
+  },
+  "p05b1": {
+    "image": "media/492ee506393be0de8b0c767b90bf24ff1efa4e893b34697fee56f82828373f46.jpg",
+    "joints": 0,
+    "meshes": 2205,
+    "model": "media/2230bff4428c8817c331f871e59412b6632db1bcd9b95c0c32dbf793030c452c.glb",
+    "tier": "场景"
+  },
+  "p05b2": {
+    "image": "media/7d4bac657748089c144b5bbacfc6ff060b2ab8db2b93753616f15dcdf3ae1ca5.jpg",
+    "joints": 0,
+    "meshes": 2226,
+    "model": "media/149e4364e5724ec7968983d6bd9cf98237f4b9e6f6f19587e0e31d221c3e0106.glb",
+    "tier": "场景"
+  },
+  "p05b3": {
+    "image": "media/f315e65322bd0e9199d63348f6480ee02b882a45ab04a384d86d978e6598332a.jpg",
+    "joints": 0,
+    "meshes": 2595,
+    "model": "media/3c5680e5686f549bd9ff53e9ab4c6e6c2dd1732536693d91fbf5d00ac081fc20.glb",
+    "tier": "场景"
+  },
+  "p05b4": {
+    "image": "media/4ede5d1262170413caf1cc8d427239ab94b94c350a4e29d9d42c5f707e2869e4.jpg",
+    "joints": 65,
+    "meshes": 1144,
+    "model": "media/93ec688612b1df8964edf2b23038e3de396aa46d9acb3d906e6f39a202df0d0d.glb",
+    "tier": "场景"
+  },
+  "p05b5": {
+    "image": "media/cd0d62892ac7efd6d09683946b42524f1d869e6dbc39213bba601a97a6259489.jpg",
+    "joints": 65,
+    "meshes": 1098,
+    "model": "media/1d4054b93a929e2fad53d2659a02e7878f41e78c0050ea36025677a3ec103e84.glb",
+    "tier": "场景"
+  },
+  "p06a": {
+    "image": "media/13eafda73dab4e5544d4bd63933094576e9ebdb0535534ff1726aeeea5931df1.jpg",
+    "joints": 0,
+    "meshes": 1023,
+    "model": "media/d330c39215e28f6aebd649194fdeb07707f026ed756c527f5decdfbf2ddf9539.glb",
+    "tier": "场景"
+  },
+  "p06b1": {
+    "image": "media/9a61a2a614165c7916a5353464219101079623d90d8848a86d2992c19778715a.jpg",
+    "joints": 0,
+    "meshes": 608,
+    "model": "media/497cc6bd979c9a2c7dc633a65e1d425a3a24fa89c55bfaf2f71f8865e4cef4a4.glb",
+    "tier": "场景"
+  },
+  "p06b2": {
+    "image": "media/941f2f9f2d4d2d5fade213092c6d230b139ee6b5e74d55c1d5d1342a987350e1.jpg",
+    "joints": 55,
+    "meshes": 601,
+    "model": "media/6379c17e605572133be01d15e57950a5f6ee1cb3a5436b60360d378dd1fa3fd5.glb",
+    "tier": "场景"
+  },
+  "p06b3": {
+    "image": "media/f732c479b6e4f5327a4a671d2e98310ad99b8a7122ee20521e1d31900c2cd8a5.jpg",
+    "joints": 55,
+    "meshes": 934,
+    "model": "media/9f5a2f0dfc17b1b38cb0034f749568f04bec5bb8398a3fd26a51c99fd111c424.glb",
+    "tier": "场景"
+  },
+  "p06c1": {
+    "image": "media/ca820e83b56e32b826d467b2007cc32fb99079f28a7c5c4b6b7e54443f8c6590.jpg",
+    "joints": 120,
+    "meshes": 482,
+    "model": "media/1e448f9c1f2c200e893e07220ae401d8e58e858907c529191a132f22efc6130d.glb",
+    "tier": "场景"
+  },
+  "p07a": {
+    "image": "media/b32ca04d30a4c1f67ed204f69479bf2b3ede879c3c3588f69d861b01aa6a2d17.jpg",
+    "joints": 0,
+    "meshes": 780,
+    "model": "media/20a12041b57fc7a57fa71c547a80b58c58dbc4ce7168a0c9c1046edf60311dbd.glb",
+    "tier": "场景"
+  },
+  "p07b": {
+    "image": "media/9e555bcdb74dfc55520fe4523faab795bbf6d71936693610ae1321bd6b356895.jpg",
+    "joints": 0,
+    "meshes": 782,
+    "model": "media/724f5bee936a5b6da60ab0e28cf1bae2466c424532e01fad3c9cbadf20584532.glb",
+    "tier": "场景"
+  },
+  "p07c": {
+    "image": "media/016e2d04fcdb637a55ed733a27292bbe70df5f7006b8060d938515cdc92362b6.jpg",
+    "joints": 0,
+    "meshes": 2025,
+    "model": "media/a779b098cdecdfe118a25ebcb6b7679bd137aa2ea447a802417d1ded2c16a1ae.glb",
+    "tier": "场景"
+  },
+  "p07d": {
+    "image": "media/61a76a1ea16cb4241031d5ffb0df0bbd447526fd7f427e56a0e185b4b13d5d34.jpg",
+    "joints": 65,
+    "meshes": 1362,
+    "model": "media/93c7432520aeeab9a2827234f464874b8fbcea398903f91f1f436d7f1f8c81f0.glb",
+    "tier": "场景"
+  },
+  "prop-bell": {
+    "image": "media/6b7784b0fd130c70a3535bd7b23991533b38705e21a53f01803bdbbfcab48c4c.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/4e217d99d465b6bf01991ec389a01e339d1afdcd2774bf83ff8ed09e43ec82de.glb",
+    "tier": "二级素材"
+  },
+  "prop-bike": {
+    "image": "media/bb230e9c5bd2ccb364677e24b76f46ce4fca4feca1ed9cb4a3005e0c5892b85a.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/c6e34f5450f328ea564dcfd4488547e8f5ed9db3642864c2ba0c5e23862d4a18.glb",
+    "tier": "二级素材"
+  },
+  "prop-blackboard": {
+    "image": "media/04af4760331443ed85dd94fb2663983a02d98ac6d38712c4de791d5781ae8dc2.jpg",
+    "joints": 0,
+    "meshes": 51,
+    "model": "media/341e5f56de187259d61750c10592f2805a5d98719f8d59b21c8a1353573b3c88.glb",
+    "tier": "场景素材"
+  },
+  "prop-bluepen": {
+    "image": "media/38f9a4ff57076237f89a2596042f49912fe796a272bc35d6f6477d7b8f083b6d.jpg",
+    "joints": 0,
+    "meshes": 8,
+    "model": "media/6bcad80708fc3b04ea0d602840cd6aae3d143f22c8540902440e5051c5573af1.glb",
+    "tier": "一级素材"
+  },
+  "prop-book": {
+    "image": "media/9b2b39482da4134530ab25a634f7e8d8112cad765d7d52e0deb0ac997d70d9ae.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/766ec670d79644f04f8af1a7e59143f4af16cc1dfd285bb49918d288cc59ae76.glb",
+    "tier": "一级素材"
+  },
+  "prop-bow": {
+    "image": "media/0af9b7ca4b090564cf1c735addc02732887250272bb701ae9bc787cdbf0b80b1.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/02e9b01fccfe769893ada2cd337133a8d54ca5309f7b2df07162b973d2bc733f.glb",
+    "tier": "一级素材"
+  },
+  "prop-card": {
+    "image": "media/29e7a19f74989179856123a301da9eaa804d6c38bb36261f0ffab456d9eb38a1.jpg",
+    "joints": 0,
+    "meshes": 145,
+    "model": "media/608b69f289c478fb5f436e193d6d106b7e2b8dd830df455ee98643c8d486f196.glb",
+    "tier": "一级素材"
+  },
+  "prop-carton": {
+    "image": "media/21457791a61b67f0d3e06168626025ce45758e91bce0794047f32bc1a745b9d5.jpg",
+    "joints": 0,
+    "meshes": 22,
+    "model": "media/e661626bc7e2a3a0a9955e9cf1a9fc591c1b19fe2c86d7659ceba9a59a794efc.glb",
+    "tier": "二级素材"
+  },
+  "prop-cat": {
+    "image": "media/3176d1ff54879bb425f921ac17195263cae2ced8df98b5d73093a17e39f2408b.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/16e66e320a992402e8c05c842dd523f559176b410eea93897131c77bdad64204.glb",
+    "tier": "二级素材"
+  },
+  "prop-chair": {
+    "image": "media/3ceb0eb34dfee72f53142383550eb687689528ebd2ae8dcf579c1f3a8fde8707.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/e97088b4d0c1c32d9ff0f9be95802ebf03eab82d1630d519edbf2d1a529e245e.glb",
+    "tier": "场景素材"
+  },
+  "prop-clip": {
+    "image": "media/5581804bebb2969f417388fddf5e6c867f8357a6badf6aea938f3008c17d97c6.jpg",
+    "joints": 0,
+    "meshes": 3,
+    "model": "media/7abb3a08d6f4f59fdf83e37b7216f026ef365c0605dde172d62e5a38e3fb88dd.glb",
+    "tier": "一级素材"
+  },
+  "prop-cloud": {
+    "image": "media/4119a420c9a7b880c5319d79d317dbd287a074601cef64f7dda2a5c6e2ea9968.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/39c857bd1ab35504d67cd16a82e1719e3e69b8f95a66d691af896e3548df3683.glb",
+    "tier": "场景素材"
+  },
+  "prop-computer": {
+    "image": "media/0c55eaa85da78c45e17c77c719482c25375dd52efd4cb95760cd1cce5e771b38.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/f58e0f32b674a34994882403ff20693cd6b305b8199e0b7033c10abff55426bc.glb",
+    "tier": "一级素材"
+  },
+  "prop-contract": {
+    "image": "media/be7634376c415cf8b1ffd5b1c3940a3e82a0f5ff0e1b7be30992a291b721fa2a.jpg",
+    "joints": 0,
+    "meshes": 11,
+    "model": "media/1d6e23578c5cd0fee57008972957734f2d0df377ebac52aa62a655c020337c9a.glb",
+    "tier": "一级素材"
+  },
+  "prop-crayons": {
+    "image": "media/5af4bb837dd66ae6a82f90d02020ec4ec76f5f8cd18c577a53a35bcb7f37bc80.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/5b15101397de1d72287773e771b5e5e80d198b9c105737be6fe0104ece9c7d7a.glb",
+    "tier": "一级素材"
+  },
+  "prop-cup": {
+    "image": "media/dd7f43d67cb2b9c3014dc5faf15d2fc485c47c26511f0d1c38dff2acae8e1ba0.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/6b768f15056f9fc88d8233c8587687de2bd98c35ff9cc58b4ff3cfb3a27b7f86.glb",
+    "tier": "二级素材"
+  },
+  "prop-curledwish": {
+    "image": "media/ad2c052a6cd6ea882b9979dd0ede2b15e8a053efdf909743af4a90f38ac79bed.jpg",
+    "joints": 0,
+    "meshes": 5,
+    "model": "media/9dc441d8f9c6905c52f6dd5bdc4dc03b727652346776fd2ce61bb5592d116a07.glb",
+    "tier": "一级素材"
+  },
+  "prop-cutout": {
+    "image": "media/648df6201e98a0c699483bbc841931652378d77f63a178cb7c92fceda99f81ac.jpg",
+    "joints": 0,
+    "meshes": 91,
+    "model": "media/f6248ea596a0660b5b2b39dd867020058c802ce3ada22e2145485fae864d4f45.glb",
+    "tier": "一级素材"
+  },
+  "prop-desk": {
+    "image": "media/e9b802121a58d24848eda724ded1761ec644a9a964875c19af62999528fb9c5b.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/d9668cf9551fff78fc6ee4026ab921a233b016687d36f690e6396c7068d255ee.glb",
+    "tier": "场景素材"
+  },
+  "prop-eraser": {
+    "image": "media/dde13671f9d96fd6f9b2872d4cc97e6ef0759f214d20763efb75e37a1bbecbbf.jpg",
+    "joints": 0,
+    "meshes": 4,
+    "model": "media/21315a92edb235f2b6168da858f33ea0fdac4da15ecaeb6172dcb91f853618ac.glb",
+    "tier": "一级素材"
+  },
+  "prop-exercise": {
+    "image": "media/41000fa25fad429c7468502ac80f1590c5279167dd368531d26735968177b19e.jpg",
+    "joints": 0,
+    "meshes": 12,
+    "model": "media/8943872dd9510b46a59f29249826d8fe5d39b38c1846295a116d796bfe5b90d6.glb",
+    "tier": "一级素材"
+  },
+  "prop-fire": {
+    "image": "media/f5b15860961002240923c755fd5cc5e7ab1792d424678b36d5e9b9f42a1492d3.jpg",
+    "joints": 0,
+    "meshes": 26,
+    "model": "media/291dc705e1c6d414ce2d897f242a658e7fc0bfbcdf414f307f36f4e5069ea0e3.glb",
+    "tier": "一级素材"
+  },
+  "prop-floralquilt": {
+    "image": "media/3d9b49f26d85a4600949e78db42a5070890b2022452eea52aec9c6ad5353b48b.jpg",
+    "joints": 0,
+    "meshes": 59,
+    "model": "media/1c15a8c6e3121291cf719370a0f29a3e1c157dd56d119ca7467a34255a3c3ea1.glb",
+    "tier": "场景素材"
+  },
+  "prop-flurry": {
+    "image": "media/83ee5571775f45201934fae9bea19e1326b3cb23ad21f52ee7e7e3671a7630db.jpg",
+    "joints": 0,
+    "meshes": 3,
+    "model": "media/d01dcb2caaed9e145666abd4a121af2142f33e3129f747e057824e659c6ca4f5.glb",
+    "tier": "一级素材"
+  },
+  "prop-frame": {
+    "image": "media/c8e0e81a1571acfc410d96ed171acae1f40edd00e4714049373babaa251bea34.jpg",
+    "joints": 0,
+    "meshes": 49,
+    "model": "media/8d0740f0f505dc4e1f85a419d247b60fba698ae8667885c8fceccaadd4a94fe2.glb",
+    "tier": "场景素材"
+  },
+  "prop-globelamp": {
+    "image": "media/2be4f47d6d35641df7e9529d461d5c7d3ec1cfa7200e93b12d1cea8b8791992a.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/4ecfe593d7c4ee6979ff8f075df659f74ac29b05ee76f32ad32d89cede8db161.glb",
+    "tier": "场景素材"
+  },
+  "prop-glove": {
+    "image": "media/a2f4763fb602262367f12f8946631781d120ae2de8c26bc5da64e413f55e621b.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/9356ab2cc8b59d61eb6b78fdf94f6c8742bb38c154285745af9c122037b11649.glb",
+    "tier": "一级素材"
+  },
+  "prop-goldenpath": {
+    "image": "media/29f01a1819b4fe817e5fd0f5d3858a7dab1b9e967a27261c1deac62662f3ac40.jpg",
+    "joints": 0,
+    "meshes": 585,
+    "model": "media/e65d684e880b24410801717f96f7288f011c9075d11d0e66ddb55fa5ce18097f.glb",
+    "tier": "一级素材"
+  },
+  "prop-house": {
+    "image": "media/f25c6abf0911e7ecbfa99d8acaefeac5b2ef21e46330c76378c5d99f03c62ad4.jpg",
+    "joints": 0,
+    "meshes": 18,
+    "model": "media/cf4fa6cc160f9b8aa75cc9b535571d7f769cffa6cff93d59500eb68ffa769349.glb",
+    "tier": "场景素材"
+  },
+  "prop-invitation": {
+    "image": "media/d9ecf96f80c88e881b5a2b1103f80d3b677676c7282e7d44aa197d6a95c1e40c.jpg",
+    "joints": 0,
+    "meshes": 13,
+    "model": "media/26413c4d09302a14c31892f20e37f284795f4bf7abe73c672952b6fdc817d454.glb",
+    "tier": "一级素材"
+  },
+  "prop-key": {
+    "image": "media/d732ffd74052ed10fada09074af405a30d5086945d1b9a127bc118c3fe8d400f.jpg",
+    "joints": 0,
+    "meshes": 11,
+    "model": "media/1912bdcf4268d2c1872aca433abcb6813f9c450f6942ece0041f5a8f022c519a.glb",
+    "tier": "二级素材"
+  },
+  "prop-ladder": {
+    "image": "media/c18ca1ecefaeaebd32c098293c0ccfefbb17895f6f6ac6ace8046e7331e465fd.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/5661990834e93e0c3b23c675aefadd64799a68ac0a9bf50e51d26491106e3fec.glb",
+    "tier": "场景素材"
+  },
+  "prop-lamp": {
+    "image": "media/33a24fc32dc692bde77a668958e93a2322e1af7965eafdc6d7ae4c00256eedc8.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/45d77a63bbee582417e0c262ca246f65877daaf40dd1295a8bf9fec437207780.glb",
+    "tier": "场景素材"
+  },
+  "prop-letter": {
+    "image": "media/24af42455f8df2b75812a3a2c62c4adcd75b65666ffd0f6665bafe48bb4687c1.jpg",
+    "joints": 0,
+    "meshes": 3,
+    "model": "media/0fabc44af0321f40ae0cb111dc4227be1358a4c042a712365daf7e67d8ca5d1f.glb",
+    "tier": "一级素材"
+  },
+  "prop-letters": {
+    "image": "media/dc9537ad220646142a4c3e5dfe8958e617bf487bb9db21df95e0f273cbf349ab.jpg",
+    "joints": 0,
+    "meshes": 10,
+    "model": "media/9a00c3ef9cee75157e3c6ca6144c5c401fc7b1bb062d71cf02768b02e0c3d546.glb",
+    "tier": "一级素材"
+  },
+  "prop-light": {
+    "image": "media/b6a4f5f649442796a74a8cb2c454cef641b90a132b483727189ffb8bd7ab4bc6.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/dc808fb09f0f3639c2869e384d632a48fb9099cd24754af709219a537612cbe5.glb",
+    "tier": "场景素材"
+  },
+  "prop-lodge": {
+    "image": "media/6b7d4f03e97a2d5a1515beb728fe689d615ffebed6101dbebf934ac244a84a26.jpg",
+    "joints": 0,
+    "meshes": 436,
+    "model": "media/88e5774b8cec6230fe7169d7a2abf32258736de761aca10e2c62cb45f1470ddc.glb",
+    "tier": "场景素材"
+  },
+  "prop-mailbox": {
+    "image": "media/569655d9af29a0b0bd7019ab5c1d2ec6694fc0b05ac96cd8235a543f79c25413.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/0db688f5721f578b9655650b1fca1986407a2472889d8d1dd38a1dfd5d1417bd.glb",
+    "tier": "场景素材"
+  },
+  "prop-meal": {
+    "image": "media/8a1e03774d21bb8d12295b8cae59051536205ecd56a724e07830340f7392f938.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/fa8feb5f045c5fcd7819f1d5c972f4570dd228411989f07debd41b0c19d0cca5.glb",
+    "tier": "二级素材"
+  },
+  "prop-mirror": {
+    "image": "media/b078ae1703bf5217e9cf37d7ab9d8b21416288d679590fb93cfa00658ad3b8ae.jpg",
+    "joints": 0,
+    "meshes": 39,
+    "model": "media/c6d076f8f8469565aab646193f839885212a37508d35b09ce097bdf99e0a282b.glb",
+    "tier": "场景素材"
+  },
+  "prop-mist": {
+    "image": "media/06255bc29442fe26636c30d5580f464d39f28be90679dde38054bd0edc14d4c1.jpg",
+    "joints": 0,
+    "meshes": 3,
+    "model": "media/891466d8fc84c7cf252a67e2cb941f46fd6dd0573a04b3fb59d657e3446cdf47.glb",
+    "tier": "一级素材"
+  },
+  "prop-onions": {
+    "image": "media/3111a4256c30c2458ad782df1bcc8b494f1de97c058ceb7dbd0f7ba88b156100.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/0476d74959a1c85c95850420303109946b28a925d792c5c67f05f25210e3d013.glb",
+    "tier": "二级素材"
+  },
+  "prop-openmail": {
+    "image": "media/3e86ad5c66cd83dd3864c538d277f9eefab0f848774abdef58f6c031ccb62900.jpg",
+    "joints": 0,
+    "meshes": 20,
+    "model": "media/8980f68da3116982587cbf608c58b5f062c14d47e7e185b2b380540691a6bb7a.glb",
+    "tier": "一级素材"
+  },
+  "prop-paper": {
+    "image": "media/9c6ae342640a706518bf10bec57d9dc01118181b6518857969177bac8464af1a.jpg",
+    "joints": 0,
+    "meshes": 3,
+    "model": "media/0e6a6790ee475b3f873878485931f4a058762c224733cf89c5bf6f89a8b24d13.glb",
+    "tier": "一级素材"
+  },
+  "prop-parcel": {
+    "image": "media/9aaaf92e813d9b7b90113a9bbb56e19fce7f080034ae8c1148e39cbf62275293.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/1e32b3f799dfd6dbad5605c7d5c495d2c2350709f76cfc49176c0ee3dc0e654d.glb",
+    "tier": "二级素材"
+  },
+  "prop-patchwork": {
+    "image": "media/eabefabf772c0dd038f10c667c542ea74a4a6b0962c875e8c9dd86b504369e69.jpg",
+    "joints": 0,
+    "meshes": 164,
+    "model": "media/ac209eea224926b81f86e20621d318f899996e03a71f940ac31212d9f0772a97.glb",
+    "tier": "场景素材"
+  },
+  "prop-pen": {
+    "image": "media/4c8d391d096f125474108069ab457a4f4e397ebae6dda745db78d4c0b5571ea4.jpg",
+    "joints": 0,
+    "meshes": 3,
+    "model": "media/8811d500a834f0210ad7709d519e94b460abb8a43d4446c90042aef6f9ee5a36.glb",
+    "tier": "一级素材"
+  },
+  "prop-pencilcase": {
+    "image": "media/e7e2183622ff8414c361cf0c0056ba61bac065c6303babef66ef405f6315178e.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/2769aa947b36b6ed1c02991259b71ceb338fbc4cc5bae9d76a2dadddab9c0006.glb",
+    "tier": "二级素材"
+  },
+  "prop-plant": {
+    "image": "media/542e2d5091821e482497dd0660420c99a2802e2ed8d5485541880dd0b9f6394e.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/c9a387747bf8bed38a1b75ad772e95e60db1622730b43c37d290d06fee2ba5a7.glb",
+    "tier": "二级素材"
+  },
+  "prop-plate": {
+    "image": "media/309f731ca77e241548b8c2c80457e6e3d2b25251caebc8f419af03281718986f.jpg",
+    "joints": 0,
+    "meshes": 6,
+    "model": "media/5e9bb803db58cc432984a3a059e12dc05867b861efc5dc532d7941b722d9fbba.glb",
+    "tier": "一级素材"
+  },
+  "prop-postmark": {
+    "image": "media/e218bd0231fce1763c2f22942f6d8a9d09345f45b3429f2859981018f09f88c0.jpg",
+    "joints": 0,
+    "meshes": 121,
+    "model": "media/5889bd28c44484fa8a90e8845f86fdb6560dcbc12486f9d3f540a2a57cf416c0.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_beard": {
+    "image": "media/a039643526c737bb83c0a8b1fe9307632873c9a0a089e3c26ceefd5a8e7f09a9.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/8f0c3af5b692032c81bb222f6eb957035cef3df2563b4d4b8d55b044ea413061.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_boots": {
+    "image": "media/39874438b250005a42e9f0cad08d0fd98c935d216499a3010a6a4be390b8ec9c.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/df811c47aef3af178f69cc1a6ee1c522e8a6bd5885da07f81fe1ef177a140563.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_coat": {
+    "image": "media/1f5494572c3e45a6d67906e8477c30930d7bc942ba9b731b4f09efb27e4e81eb.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/3be5338007d55a8edb414c154a5d77110e234a9be51ae11562251c2c3ce12a9a.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_glasses": {
+    "image": "media/9d178d624ce2524afdcd01a78c83f8e81f1435608008e2705a8de1c2fc13eb53.jpg",
+    "joints": 0,
+    "meshes": 81,
+    "model": "media/d0f9a1a2b1282f655f8ef6ec403afdba915f70bf6442c81b63770f32445afd66.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_gloves": {
+    "image": "media/a7fe996006840e1ce7323cb801d8ce1085d4dfc27cb03a80aee1c9309885598a.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/3f6394933c89e0637e62634e26a1bc21841a7eca9cc83b19ceb03807e39ebc78.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_hat": {
+    "image": "media/93310f328b667ba94f61a7cd7aeb8814a991e220563128b7a2a389729eaef5c5.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/6d2770d4dc75015db0ca2b560a001dc798b7375f63a13ddec03dd2be4d63fecd.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_pants": {
+    "image": "media/dd1359764d6afa35675bdc45c94223a03b0b80f73c3b70d2b5d5aab9e04067ef.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/2eb333d0df6df47ca02b20be21a8cb3f388d212c12c8b9078119e448d3c67735.glb",
+    "tier": "一级素材"
+  },
+  "prop-rack_wig": {
+    "image": "media/3fb17e7004ccfc2fe8a72157d8b1600c1b239cdf32e256b5cbbb8b8a94df7d8f.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/c345a21ad34a3d41cd7b7c327747b24a26f8aa411a29ddc086497dc87f6fb634.glb",
+    "tier": "一级素材"
+  },
+  "prop-repairshop": {
+    "image": "media/4b84e946e1e32c86cdfb04a526a419243682c94b0259899179a88319c5691ab1.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/e82cd1c6b8e7c237634b94ecce08c707bc6a194c99c743ca6c42051ba1cb8797.glb",
+    "tier": "场景素材"
+  },
+  "prop-roadster": {
+    "image": "media/c78d02badd4663bb1ce70e51d045b14544a71c14fb7c744448a3ca3950f88421.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/e023643a57439d28ed7280aa60b95d41104bf189279749bb8e1cbccca2a9156c.glb",
+    "tier": "二级素材"
+  },
+  "prop-satchel": {
+    "image": "media/6ae2dd049251d01aa8a876505485bcb10b052c48ac72d779cef884b6dff92584.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/0f3e1291d7aec77b136977fb2c9c68918aef4cbdf548027fa1f905d8fae64ce9.glb",
+    "tier": "一级素材"
+  },
+  "prop-scarf": {
+    "image": "media/361991c2e4bd6799b73e05b27201c689944e80e668f1d2b981488f6f7e67e35b.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/461623886170d3f51fa1b17ad0f12f57d698e05e8df563f9ea319b0a12ecc68e.glb",
+    "tier": "一级素材"
+  },
+  "prop-seal": {
+    "image": "media/0805006d06ae0769748a0b18cbbf220435438a083983978b99ea3874585cb5f3.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/4e0921121785b262ebb630a02d8d59f892036e1bbcfda0bea7750d6bdb3291ce.glb",
+    "tier": "一级素材"
+  },
+  "prop-sink": {
+    "image": "media/4107c53b6bd18966bc65b924314ad1c1d3d88e017de3d4339eaa533379ec7e99.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/9bd62a4c86fd51b6031c4f4e63f33d8a107f9f4981252ffeaaa6e12cc4950d53.glb",
+    "tier": "场景素材"
+  },
+  "prop-sleigh": {
+    "image": "media/55e5dc9e73e7ba42e89f21b6d5aca245d3fe733e2ac726f9162a903b4279c69f.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/fd8ccc6de827677e5331bdef79e5e0b1a2277d967f76afe16f08f0c14b3a96b6.glb",
+    "tier": "一级素材"
+  },
+  "prop-snow": {
+    "image": "media/53c3a560ae9901390907fb6f8549f7f494592f88dd8b682a2329487e7b727e2d.jpg",
+    "joints": 0,
+    "meshes": 98,
+    "model": "media/fe69e8b6c57491f4816ca2c17c733a110633102ecaade7c5d9ce034e4a7facc0.glb",
+    "tier": "一级素材"
+  },
+  "prop-sockwish": {
+    "image": "media/13ee8f963b7aa0c4c0bdb12d9f21e1483fa7fb3b4e7b911d969d757eb230d42d.jpg",
+    "joints": 0,
+    "meshes": 21,
+    "model": "media/b082045404c62e8b217d5f987c37d9687141783a99da30b16c6a4660845616bf.glb",
+    "tier": "一级素材"
+  },
+  "prop-sofa": {
+    "image": "media/017e0aa74c744aaa06a82e331178c45dc891a579730ba3f33ad20f9e4bc46e56.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/68d5f022e1d465fe81d5365478b1d112ecff8b2c6f112d23924d574a5fe5d907.glb",
+    "tier": "场景素材"
+  },
+  "prop-steeldoor": {
+    "image": "media/ff53c4fbe5169e4645fcb7a95ac58c8dc4f0f97eee10eda8c13454e893f29bba.jpg",
+    "joints": 0,
+    "meshes": 13,
+    "model": "media/29e840b647f48f4e336dee7e43f49e4fe84ff35d9c2eea689e67911cce666a88.glb",
+    "tier": "场景素材"
+  },
+  "prop-stocking": {
+    "image": "media/cf707af785e9c668f31e9d4785f8c7bb036bd3f6c44fbae90c3d22ceaea613c2.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/19cc4d266a1e4c9a0112256f18099b5bffc29504eeb93515a61d0bcf03c83c20.glb",
+    "tier": "一级素材"
+  },
+  "prop-stool": {
+    "image": "media/3f2a32ba24d2524d99579d78e9e5b7b5ff29f0a1b70bf03bde521972949f432a.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/f74be6ab642f74b5d93412959be4bd470a5d128a57fb4f96adcdd1661fa0758f.glb",
+    "tier": "场景素材"
+  },
+  "prop-track": {
+    "image": "media/d5d1784376a7d2adf33c599c22d04b7a7fd588ce49c7ae80e966392889d88896.jpg",
+    "joints": 0,
+    "meshes": 74,
+    "model": "media/c648f95091f85b74b26892c35f4ce82ef16d05c52486fcd4ad19a7c4315e61ff.glb",
+    "tier": "场景素材"
+  },
+  "prop-train": {
+    "image": "media/bd07dff6e3945c8f2fc154ecebb81eefddedde3346b841a0e8e4bf4d73e30e8b.jpg",
+    "joints": 0,
+    "meshes": 55,
+    "model": "media/7d768ab2c14c5abb01f3dd44833476f530860ccaf9fb8b7c3ee963138a162766.glb",
+    "tier": "一级素材"
+  },
+  "prop-treeline": {
+    "image": "media/abf89680f1b4728c3e730477739444b0cab17d8681bda8cdfc096d35e1ecc7df.jpg",
+    "joints": 0,
+    "meshes": 6,
+    "model": "media/81db7043a976fadda30bcd0b4ccb6e95997d79b134c6ece3560f2434dfb33383.glb",
+    "tier": "场景素材"
+  },
+  "prop-wagon": {
+    "image": "media/3b0b11584e2fc0166ab58bd3a5981c510f0e2ee7b2ef55d782fcd71f85aad4d8.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/5ef9d7cc57a5d186830f155bf7744c2e7c86be050f7779a19d55fe36dffe9170.glb",
+    "tier": "一级素材"
+  },
+  "prop-wind": {
+    "image": "media/1b5c2fdd642ffcc4c65e46a4bb6baf91821fb2df1a347d9c8ee590fa9065a97e.jpg",
+    "joints": 0,
+    "meshes": 2,
+    "model": "media/b8ab5afd618d25a2ff14d34ee1a14b67f8095a1afa6dcd55b751e9506455ed26.glb",
+    "tier": "一级素材"
+  },
+  "prop-wish": {
+    "image": "media/de488785b52c09a454f72c8578d853ebdab47315cd157691299b921c5efee67c.jpg",
+    "joints": 0,
+    "meshes": 8,
+    "model": "media/41a1d8deb25626e69b20f3a9e243dcbcaf6fa461204977edd8c79b5ca36c2a05.glb",
+    "tier": "一级素材"
+  },
+  "reindeer": {
+    "blend": true,
+    "image": "media/7ea78a3ba01f8e5110e4480c32f785b0bd7b72b3d6cdef8d429dfaa8f3ca0922.jpg",
+    "joints": 0,
+    "meshes": 1,
+    "model": "media/c9a361a591e992a0cfdcf217fdd7ba66fb9bf30f62a3277566a3a59dd73501e0.glb",
+    "tier": "人物"
+  },
+  "santa": {
+    "blend": true,
+    "image": "media/def00733fdc1e036ccbf73baf9d5446d6b02cd6160909019d326a9aa0b662626.jpg",
+    "joints": 65,
+    "meshes": 55,
+    "model": "media/f0cca10dcb65e847c5b78a3276a0c7a3a8969d3d3b2432c0e75657a8df17061c.glb",
+    "tier": "人物"
+  }
+}

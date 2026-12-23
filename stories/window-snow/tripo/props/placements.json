@@ -1,0 +1,263 @@
+{
+  "prop-bell": {
+    "adapt": "bell",
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "638e5c3981266cf2ac47e0c558bf7ff7733b6baf77263995aca61249fa8cb3c5"
+  },
+  "prop-bike": {
+    "after": "bike",
+    "sha256": "20865caea5d1ae2037b3a128bbc6a2aeb562540e6c8826afa4273b46cf8d02c0"
+  },
+  "prop-book": {
+    "after": "book",
+    "sha256": "ae3c2536136dcac1d25ce652b7acdee7b5e4ff5b819acad2f480c5f7540d84fd"
+  },
+  "prop-bow": {
+    "sha256": "d394093361369a47db90e7a39b044935c68bc045145a9a54fec6e84513756001"
+  },
+  "prop-carton": {
+    "adapt": "carton",
+    "fit": "local",
+    "sha256": "1f401a3b788818cbf93efbf84cbd8fb317f703f5602db1bca8aa21219c304f52"
+  },
+  "prop-cat": {
+    "fit": "local",
+    "offset": [
+      0,
+      0.0006,
+      -0.031
+    ],
+    "scale": [
+      0.408,
+      0.408,
+      0.408
+    ],
+    "sha256": "3d995ebc1e2daa2f47771257c90e8d7ece0dff7a36e12f1a74c86209a3d134a0"
+  },
+  "prop-chair": {
+    "sha256": "e03f5eb0e0e959dad3881d485456d298f0ff5c47f2e992cde57fdf8a3aae5b43"
+  },
+  "prop-clip": {
+    "adapt": "clip",
+    "fit": "local",
+    "sha256": "6b3a7c18aad2715864a0ac8c453cf9e0212270e8c7ca0834b7ec9e31fb29db72"
+  },
+  "prop-cloud": {
+    "sha256": "3fb677c96797a8fd672319d76ac626e7323170648165698c796880b2c05e155b"
+  },
+  "prop-computer": {
+    "sha256": "3f7dbf8b5ad2d5506a7f4bfce32c5fed2b905f410a2eb42b266b45338a246dd9"
+  },
+  "prop-crayons": {
+    "scale": [
+      1,
+      0.768,
+      1
+    ],
+    "sha256": "e6622255fe7b3b969c9c90c7753908761755790fe5473c96094f60d4cd635694"
+  },
+  "prop-cup": {
+    "sha256": "11ca6c16eff4e5c85f9185534112b7515394e0d62a7d1d4aed777a0b476aed9d"
+  },
+  "prop-desk": {
+    "adapt": "desk",
+    "sha256": "5c6814a20e2e6c53b6f7aa4d092b47488a53460e735cf82074f37430d08a2be2"
+  },
+  "prop-eraser": {
+    "adapt": "eraser",
+    "sha256": "298626248c5c76d8fad5b7344f4155408bf99af042d5b79db8ee74dc3594f206"
+  },
+  "prop-frame": {
+    "adapt": "frame",
+    "fit": "local",
+    "sha256": "0996aae16efc64a3712ec6bf02c3f9eb80f0f69d10341f9b69ae85875802aca0"
+  },
+  "prop-globelamp": {
+    "adapt": "globelamp",
+    "scale": [
+      1,
+      1,
+      1.25
+    ],
+    "sha256": "0a6c87ee0ec38d90202d404c693e72ea096da279014cd3a7b6f70cea8d94cac8"
+  },
+  "prop-glove": {
+    "adapt": "glove",
+    "sha256": "3dad8617e5dd15eff6f536cb1968cb82f7cbf2e0b2a72926fb967e9fc9faf456"
+  },
+  "prop-house": {
+    "adapt": "house",
+    "sha256": "d85895d20a12e0776f0c4d82c28777944d9042d6cedc812e5bdfe6b18e55c80b"
+  },
+  "prop-key": {
+    "after": "key",
+    "fit": "local",
+    "offset": [
+      0.319,
+      -0.016,
+      -0.009
+    ],
+    "scale": [
+      1.018,
+      1.23,
+      0.929
+    ],
+    "sha256": "54f7bf6900e2dc1efc29d701909b2780117eb542c84151fc3182c744008ad2b6"
+  },
+  "prop-ladder": {
+    "adapt": "ladder",
+    "sha256": "96f46a7a137454e3fbb8e5b91fdcb17084acff157cdf577604b6b166fdc225ca"
+  },
+  "prop-lamp": {
+    "adapt": "lamp",
+    "sha256": "847a7e567508cbea71ecb0b1070f68d669015325c15574bd1e15a62247ae833d"
+  },
+  "prop-letters": {
+    "adapt": "letters",
+    "fit": "local",
+    "sha256": "24dd473226ca3821d8f5e7477b9a01e6df0e6fb8de28d3c001eced4ec44bb15b"
+  },
+  "prop-light": {
+    "adapt": "light",
+    "offset": [
+      0.005,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "scale": [
+      1.04,
+      1,
+      1.18
+    ],
+    "sha256": "74634a67cc4282258e81a5ebfa0c559ffc5571130232854b504a3d3e05c55850"
+  },
+  "prop-lodge": {
+    "adapt": "lodge",
+    "fit": "local",
+    "rotation": [
+      0,
+      -23,
+      0
+    ],
+    "sha256": "74a19695eba222fca407b6d5f1c7ebd159f096f46a494cf480dbe1cb74e700a2"
+  },
+  "prop-mailbox": {
+    "sha256": "c552c18be165f5406264ed3bd362d0a02c5cb1a199987ac8158a90c0fd8f2750"
+  },
+  "prop-meal": {
+    "sha256": "a996ce323289260c8e8f88624669d50b6f38e205afee318e926710ebcdc61f20"
+  },
+  "prop-mirror": {
+    "adapt": "mirror",
+    "sha256": "9c074524a364e92bcf7327eec762b9aef79af81245b1f294b91203c1dd14ec87"
+  },
+  "prop-onions": {
+    "sha256": "c8208a43e2e63150adb8ee4aeda81731fe249b8deaedb22b86f1bafcd1953127"
+  },
+  "prop-paper": {
+    "after": "paper",
+    "scale": [
+      1,
+      0.982,
+      1
+    ],
+    "sha256": "648ecc8bb0f205e08d7673651214d91a4dea96d9cb0a5502b2ba3160c149616d"
+  },
+  "prop-parcel": {
+    "sha256": "9817144388becdea561a9af4187fc4a77b17e15c9fbaa2617693e4d49007fdb3"
+  },
+  "prop-pen": {
+    "adapt": "pen",
+    "sha256": "9bd9691ca8b08fac06eeda430da1cc4e3a0a1bf3bae57e272cc46903bb6e2203"
+  },
+  "prop-pencilcase": {
+    "sha256": "6ab5eeab0ea5cf67d60f4beda8468f0c297b28548f67bdd276d8951ab6759487"
+  },
+  "prop-plant": {
+    "sha256": "c0299067d44da7530514bca60e25c14c717d0b01e1d142d6b798070e0fd42d8c"
+  },
+  "prop-rack_beard": {
+    "sha256": "a2785e50bf79c48742f65a7570304de7f2faee4717433420968523bdfc9b79ad"
+  },
+  "prop-rack_boots": {
+    "adapt": "pair",
+    "sha256": "1c5494706c261f02a0c99b724789c42af12b01fd78b2bcedb2946616aa91f503"
+  },
+  "prop-rack_coat": {
+    "sha256": "6ef8b612a5cd635e2beafd74b2aa870cf75fe6996fb981eebbc6351415bc60aa"
+  },
+  "prop-rack_gloves": {
+    "adapt": "pair",
+    "sha256": "0984ef70f11209ff14a66676ea70170c5eb501f6e8c80e09b112bf5d801358a6"
+  },
+  "prop-rack_hat": {
+    "sha256": "6863f11c279a481749c3ad2f1a78871133d02fafdffca92eb404c14b6e7ae87a"
+  },
+  "prop-rack_pants": {
+    "sha256": "f8d68e9a51e1367a2a11536deb49526e3bbc56613a904c6bbbddb4d70baec2c6"
+  },
+  "prop-rack_wig": {
+    "sha256": "0e2e460259e497bce84c1b0a9e53b2f226d94a8a608f7df05739559bc41e6a4e"
+  },
+  "prop-repairshop": {
+    "sha256": "0a8c7641e962343144f72d04c42c2314622f95ce12787f934ea7d863d3f7238a"
+  },
+  "prop-roadster": {
+    "adapt": "roadster",
+    "rotation": [
+      0,
+      -180,
+      0
+    ],
+    "sha256": "32aded638ab5566d2302ac27379bb661debaa46b2161cedec7b0ca4ba0c258bc"
+  },
+  "prop-satchel": {
+    "sha256": "5cfa83bb26724f993771646027f4beafc5eb182313e4a948dba7d996ea77dd23"
+  },
+  "prop-scarf": {
+    "sha256": "7cb395763ae14b544b026af8be211926848bd1abe490cb42f17311ea4e577459"
+  },
+  "prop-sink": {
+    "sha256": "0d440c0971ddbabcaf04207250d84c0fc116740565d5b340d214509e80f4a300"
+  },
+  "prop-sleigh": {
+    "sha256": "e32c7a17352c8f8aeb74373d0272e9a7c9f1d9b0c40769910eee96fb126c7349"
+  },
+  "prop-sofa": {
+    "sha256": "64f8ad75f1094144ebc01bf7c36a8aee8415c3ae1aadc98c90d0fda1d7edfb13"
+  },
+  "prop-stocking": {
+    "scale": [
+      1.099,
+      1,
+      1.171
+    ],
+    "sha256": "f6e05e595e1ba55743011941c87179d366aff6f5724ab1b2876ebbcbb8351134"
+  },
+  "prop-stool": {
+    "adapt": "stool",
+    "sha256": "0881a6f786a64f04752c87c81090f82f539a26c471db7ce0d9b02a06e8d36b12"
+  },
+  "prop-train": {
+    "adapt": "train",
+    "fit": "local",
+    "sha256": "81b71a02036d8c9d0dc0f9e947f021a4c9f62fccfc7f965b2ca252239cb89e0a"
+  },
+  "prop-wagon": {
+    "adapt": "wagon",
+    "sha256": "6cfeb293ba2df9073c00f94c3d5c90bbda4d67db126ba21a97885e0c3f1fd889"
+  },
+  "prop-wind": {
+    "adapt": "wind",
+    "sha256": "faaaf5712c5597df790655ac9765e9a6b3c91a5045018f47e4466cb34b5e58b5"
+  }
+}

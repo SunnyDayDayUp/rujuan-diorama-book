@@ -1,0 +1,3977 @@
+{
+  "prop-bell": {
+    "bounds": [
+      [
+        -0.174,
+        -0.196259,
+        -0.402017
+      ],
+      [
+        0.174,
+        0.358725,
+        0.224
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "bell",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "638e5c3981266cf2ac47e0c558bf7ff7733b6baf77263995aca61249fa8cb3c5"
+    },
+    "mode": "tripo",
+    "node": "Edit_Bell",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-bell.glb",
+    "rawSha256": "638e5c3981266cf2ac47e0c558bf7ff7733b6baf77263995aca61249fa8cb3c5",
+    "scale": [
+      0.561405,
+      0.554984,
+      0.567238
+    ],
+    "sha256": "4e217d99d465b6bf01991ec389a01e339d1afdcd2774bf83ff8ed09e43ec82de",
+    "source": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+    "sourceBounds": [
+      [
+        -0.174,
+        -0.196259,
+        -0.402017
+      ],
+      [
+        0.174,
+        0.358725,
+        0.224
+      ]
+    ],
+    "sourceScene": "p05a",
+    "transform": {
+      "translation": [
+        -1.7329999208450317,
+        1.8860000371932983,
+        1.8240000009536743
+      ]
+    }
+  },
+  "prop-bike": {
+    "bounds": [
+      [
+        -0.384918,
+        -0.008918,
+        -0.0665
+      ],
+      [
+        0.384918,
+        0.4765,
+        0.0665
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "after": "bike",
+      "sha256": "20865caea5d1ae2037b3a128bbc6a2aeb562540e6c8826afa4273b46cf8d02c0"
+    },
+    "mode": "tripo",
+    "node": "Edit_Bike",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-bike.glb",
+    "rawSha256": "20865caea5d1ae2037b3a128bbc6a2aeb562540e6c8826afa4273b46cf8d02c0",
+    "scale": [
+      0.769836,
+      0.699419,
+      0.516796
+    ],
+    "sha256": "c6e34f5450f328ea564dcfd4488547e8f5ed9db3642864c2ba0c5e23862d4a18",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -0.384918,
+        -0.008918,
+        -0.0665
+      ],
+      [
+        0.384918,
+        0.4765,
+        0.0665
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {
+      "translation": [
+        -1.784999966621399,
+        0.032999999821186066,
+        0.5640000104904175
+      ]
+    }
+  },
+  "prop-blackboard": {
+    "bounds": [
+      [
+        -2.72,
+        -1.411927,
+        -0.134073
+      ],
+      [
+        2.734782,
+        1.414597,
+        0.477708
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Blackboard",
+    "nodes": 52,
+    "sha256": "341e5f56de187259d61750c10592f2805a5d98719f8d59b21c8a1353573b3c88",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -2.72,
+        -1.411927,
+        -0.134073
+      ],
+      [
+        2.734782,
+        1.414597,
+        0.477708
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "rotation": [
+        0.0,
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "scale": [
+        1.5099999904632568,
+        1.5099999904632568,
+        1.5099999904632568
+      ],
+      "translation": [
+        -3.638000011444092,
+        1.034000039100647,
+        -13.350000381469727
+      ]
+    }
+  },
+  "prop-bluepen": {
+    "bounds": [
+      [
+        -0.051,
+        -0.0,
+        -0.056386
+      ],
+      [
+        0.069,
+        0.9225,
+        0.051
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_BluePen",
+    "nodes": 9,
+    "sha256": "6bcad80708fc3b04ea0d602840cd6aae3d143f22c8540902440e5051c5573af1",
+    "source": "media/86c9862259df3130bdc9261ba6abca75f7df96cfced13776d3d9dcc19d1a3908.glb",
+    "sourceBounds": [
+      [
+        -0.051,
+        -0.0,
+        -0.056386
+      ],
+      [
+        0.069,
+        0.9225,
+        0.051
+      ]
+    ],
+    "sourceScene": "p03c-write",
+    "transform": {
+      "rotation": [
+        0.06429051607847214,
+        0.048855967819690704,
+        0.3990405201911926,
+        0.9133709669113159
+      ],
+      "scale": [
+        0.8180000185966492,
+        0.8179999589920044,
+        0.8180000185966492
+      ],
+      "translation": [
+        -0.5989999771118164,
+        1.7130000591278076,
+        0.5019999742507935
+      ]
+    }
+  },
+  "prop-book": {
+    "bounds": [
+      [
+        -1.175442,
+        -0.022751,
+        -0.808
+      ],
+      [
+        1.130945,
+        0.391,
+        0.837
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "after": "book",
+      "sha256": "ae3c2536136dcac1d25ce652b7acdee7b5e4ff5b819acad2f480c5f7540d84fd"
+    },
+    "mode": "tripo",
+    "node": "Edit_Book",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-book.glb",
+    "rawSha256": "ae3c2536136dcac1d25ce652b7acdee7b5e4ff5b819acad2f480c5f7540d84fd",
+    "scale": [
+      2.306387,
+      1.761095,
+      2.334894
+    ],
+    "sha256": "766ec670d79644f04f8af1a7e59143f4af16cc1dfd285bb49918d288cc59ae76",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -1.175442,
+        -0.022751,
+        -0.808
+      ],
+      [
+        1.130945,
+        0.391,
+        0.837
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {}
+  },
+  "prop-bow": {
+    "bounds": [
+      [
+        -1.872012,
+        0.203456,
+        0.348
+      ],
+      [
+        1.871989,
+        1.383804,
+        0.703
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "d394093361369a47db90e7a39b044935c68bc045145a9a54fec6e84513756001"
+    },
+    "mode": "tripo",
+    "node": "Edit_Bow",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-bow.glb",
+    "rawSha256": "d394093361369a47db90e7a39b044935c68bc045145a9a54fec6e84513756001",
+    "scale": [
+      3.744001,
+      2.846037,
+      3.972218
+    ],
+    "sha256": "02e9b01fccfe769893ada2cd337133a8d54ca5309f7b2df07162b973d2bc733f",
+    "source": "media/25cff8db8eb3f74f812436dd8ac53442923bb0e9c87126cd7384dc082e34be0d.glb",
+    "sourceBounds": [
+      [
+        -1.872012,
+        0.203456,
+        0.348
+      ],
+      [
+        1.871989,
+        1.383804,
+        0.703
+      ]
+    ],
+    "sourceScene": "s00",
+    "transform": {}
+  },
+  "prop-card": {
+    "bounds": [
+      [
+        -1.03106,
+        -0.07,
+        -1.45685
+      ],
+      [
+        1.026389,
+        0.028043,
+        1.462003
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Card",
+    "nodes": 150,
+    "sha256": "608b69f289c478fb5f436e193d6d106b7e2b8dd830df455ee98643c8d486f196",
+    "source": "media/6f204ca1f6708f34ead05b7e9556eba74dcec323db3e83fd0795256f1cf5cfce.glb",
+    "sourceBounds": [
+      [
+        -1.03106,
+        -0.0195,
+        -1.45685
+      ],
+      [
+        1.026389,
+        0.026,
+        1.462003
+      ]
+    ],
+    "sourceScene": "p07b",
+    "transform": {}
+  },
+  "prop-carton": {
+    "bounds": [
+      [
+        -1.609953,
+        -0.020058,
+        -1.167982
+      ],
+      [
+        1.596163,
+        1.523011,
+        0.841477
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "carton",
+      "fit": "local",
+      "sha256": "1f401a3b788818cbf93efbf84cbd8fb317f703f5602db1bca8aa21219c304f52"
+    },
+    "mode": "tripo",
+    "node": "Edit_Carton",
+    "nodes": 25,
+    "raw": "tripo/raw/prop-carton.glb",
+    "rawSha256": "1f401a3b788818cbf93efbf84cbd8fb317f703f5602db1bca8aa21219c304f52",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sha256": "e661626bc7e2a3a0a9955e9cf1a9fc591c1b19fe2c86d7659ceba9a59a794efc",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -1.609953,
+        -0.020058,
+        -1.167982
+      ],
+      [
+        1.596163,
+        1.523011,
+        0.841477
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {
+      "rotation": [
+        0,
+        -0.08589403331279755,
+        0,
+        0.9963042736053467
+      ],
+      "translation": [
+        2.7230000495910645,
+        0,
+        -1.1380000114440918
+      ]
+    }
+  },
+  "prop-cat": {
+    "bounds": [
+      [
+        -0.204,
+        0.0006,
+        -0.154802
+      ],
+      [
+        0.204,
+        0.284263,
+        0.092802
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "fit": "local",
+      "offset": [
+        0,
+        0.0006,
+        -0.031
+      ],
+      "scale": [
+        0.408,
+        0.408,
+        0.408
+      ],
+      "sha256": "3d995ebc1e2daa2f47771257c90e8d7ece0dff7a36e12f1a74c86209a3d134a0"
+    },
+    "mode": "tripo",
+    "node": "Edit_Cat",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-cat.glb",
+    "rawSha256": "3d995ebc1e2daa2f47771257c90e8d7ece0dff7a36e12f1a74c86209a3d134a0",
+    "scale": [
+      0.408,
+      0.408,
+      0.408
+    ],
+    "sha256": "16e66e320a992402e8c05c842dd523f559176b410eea93897131c77bdad64204",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -0.11004,
+        -0.016707,
+        -0.201
+      ],
+      [
+        0.16699,
+        0.355268,
+        0.246552
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {
+      "rotation": [
+        0,
+        0.4960120618343353,
+        0,
+        0.8683156371116638
+      ],
+      "translation": [
+        -3.4709999561309814,
+        1.8609999418258667,
+        0.18400000035762787
+      ]
+    }
+  },
+  "prop-chair": {
+    "bounds": [
+      [
+        -0.868494,
+        -1.025,
+        -0.667711
+      ],
+      [
+        0.857538,
+        1.477845,
+        0.646745
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "e03f5eb0e0e959dad3881d485456d298f0ff5c47f2e992cde57fdf8a3aae5b43"
+    },
+    "mode": "tripo",
+    "node": "Edit_Chair",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-chair.glb",
+    "rawSha256": "e03f5eb0e0e959dad3881d485456d298f0ff5c47f2e992cde57fdf8a3aae5b43",
+    "scale": [
+      2.508143,
+      2.502845,
+      2.685125
+    ],
+    "sha256": "e97088b4d0c1c32d9ff0f9be95802ebf03eab82d1630d519edbf2d1a529e245e",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -0.868494,
+        -1.025,
+        -0.667711
+      ],
+      [
+        0.857538,
+        1.477845,
+        0.646745
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "rotation": [
+        0,
+        0.14152325689792633,
+        0,
+        0.9899349212646484
+      ],
+      "translation": [
+        -1.7339999675750732,
+        -0.7039999961853027,
+        -1.218999981880188
+      ]
+    }
+  },
+  "prop-clip": {
+    "bounds": [
+      [
+        -0.294494,
+        -0.035723,
+        -0.129843
+      ],
+      [
+        0.378365,
+        0.086773,
+        0.228033
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "clip",
+      "fit": "local",
+      "sha256": "6b3a7c18aad2715864a0ac8c453cf9e0212270e8c7ca0834b7ec9e31fb29db72"
+    },
+    "mode": "tripo",
+    "node": "Edit_Clip",
+    "nodes": 6,
+    "raw": "tripo/raw/prop-clip.glb",
+    "rawSha256": "6b3a7c18aad2715864a0ac8c453cf9e0212270e8c7ca0834b7ec9e31fb29db72",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sha256": "7abb3a08d6f4f59fdf83e37b7216f026ef365c0605dde172d62e5a38e3fb88dd",
+    "source": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+    "sourceBounds": [
+      [
+        -0.294494,
+        -0.035723,
+        -0.129843
+      ],
+      [
+        0.378365,
+        0.081481,
+        0.228033
+      ]
+    ],
+    "sourceScene": "p05b1",
+    "transform": {
+      "rotation": [
+        0,
+        0.2274906486272812,
+        0,
+        0.9737802743911743
+      ],
+      "translation": [
+        1.1230000257492065,
+        0.023000000044703484,
+        1.4329999685287476
+      ]
+    }
+  },
+  "prop-cloud": {
+    "bounds": [
+      [
+        -0.729015,
+        -0.232967,
+        -0.562206
+      ],
+      [
+        0.715996,
+        0.646539,
+        0.574496
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "3fb677c96797a8fd672319d76ac626e7323170648165698c796880b2c05e155b"
+    },
+    "mode": "tripo",
+    "node": "Edit_Cloud",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-cloud.glb",
+    "rawSha256": "3fb677c96797a8fd672319d76ac626e7323170648165698c796880b2c05e155b",
+    "scale": [
+      1.445011,
+      1.182684,
+      1.214538
+    ],
+    "sha256": "39c857bd1ab35504d67cd16a82e1719e3e69b8f95a66d691af896e3548df3683",
+    "source": "media/f1ca0066ac6a148108addb06c8b03e1c588b91c04c1d805dcd79558f29e9d3dd.glb",
+    "sourceBounds": [
+      [
+        -0.729015,
+        -0.232967,
+        -0.562206
+      ],
+      [
+        0.715996,
+        0.646539,
+        0.574496
+      ]
+    ],
+    "sourceScene": "p05b2",
+    "transform": {
+      "translation": [
+        -2.072999954223633,
+        0.8489999771118164,
+        -0.1509999930858612
+      ]
+    }
+  },
+  "prop-computer": {
+    "bounds": [
+      [
+        0.339857,
+        -0.014272,
+        -2.587248
+      ],
+      [
+        3.349008,
+        2.04152,
+        -0.521769
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "3f7dbf8b5ad2d5506a7f4bfce32c5fed2b905f410a2eb42b266b45338a246dd9"
+    },
+    "mode": "tripo",
+    "node": "Edit_Computer",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-computer.glb",
+    "rawSha256": "3f7dbf8b5ad2d5506a7f4bfce32c5fed2b905f410a2eb42b266b45338a246dd9",
+    "scale": [
+      3.009151,
+      2.764453,
+      2.442498
+    ],
+    "sha256": "f58e0f32b674a34994882403ff20693cd6b305b8199e0b7033c10abff55426bc",
+    "source": "media/312cb36657fb56cc6fbb105296ac1ed91d7894fb7e23cd5258fe0d1340744860.glb",
+    "sourceBounds": [
+      [
+        0.339857,
+        -0.014272,
+        -2.587248
+      ],
+      [
+        3.349008,
+        2.04152,
+        -0.521769
+      ]
+    ],
+    "sourceScene": "s04",
+    "transform": {}
+  },
+  "prop-contract": {
+    "bounds": [
+      [
+        -1.609931,
+        -0.280271,
+        -1.150218
+      ],
+      [
+        1.564272,
+        0.168753,
+        1.142408
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Contract",
+    "nodes": 12,
+    "sha256": "1d6e23578c5cd0fee57008972957734f2d0df377ebac52aa62a655c020337c9a",
+    "source": "media/4f5992af18ebca6f2780aac016ca87e0d678291d52ce7c08b20aad9359c1461c.glb",
+    "sourceBounds": [
+      [
+        -1.609931,
+        -0.280271,
+        -1.150218
+      ],
+      [
+        1.564272,
+        0.168753,
+        1.142408
+      ]
+    ],
+    "sourceScene": "p04b",
+    "transform": {
+      "rotation": [
+        0.575931966304779,
+        0.03985591605305672,
+        0.00799597054719925,
+        0.8164864182472229
+      ],
+      "translation": [
+        0.16599999368190765,
+        1.930999994277954,
+        0.6209999918937683
+      ]
+    }
+  },
+  "prop-crayons": {
+    "bounds": [
+      [
+        -0.455542,
+        -0.011913,
+        -0.391822
+      ],
+      [
+        0.452698,
+        0.222604,
+        0.520287
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "scale": [
+        1,
+        0.768,
+        1
+      ],
+      "sha256": "e6622255fe7b3b969c9c90c7753908761755790fe5473c96094f60d4cd635694"
+    },
+    "mode": "tripo",
+    "node": "Edit_Crayons",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-crayons.glb",
+    "rawSha256": "e6622255fe7b3b969c9c90c7753908761755790fe5473c96094f60d4cd635694",
+    "scale": [
+      0.967089,
+      1.233988,
+      0.912109
+    ],
+    "sha256": "5b15101397de1d72287773e771b5e5e80d198b9c105737be6fe0104ece9c7d7a",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -0.455542,
+        -0.011913,
+        -0.391822
+      ],
+      [
+        0.452698,
+        0.293448,
+        0.520287
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "rotation": [
+        0,
+        -0.15438009798526764,
+        0,
+        0.9880115389823914
+      ],
+      "translation": [
+        2.555999994277954,
+        0,
+        0.6480000019073486
+      ]
+    }
+  },
+  "prop-cup": {
+    "bounds": [
+      [
+        2.015016,
+        -0.019435,
+        -0.06606
+      ],
+      [
+        2.710705,
+        0.520043,
+        0.50055
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "11ca6c16eff4e5c85f9185534112b7515394e0d62a7d1d4aed777a0b476aed9d"
+    },
+    "mode": "tripo",
+    "node": "Edit_Cup",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-cup.glb",
+    "rawSha256": "11ca6c16eff4e5c85f9185534112b7515394e0d62a7d1d4aed777a0b476aed9d",
+    "scale": [
+      0.695689,
+      0.715114,
+      0.716086
+    ],
+    "sha256": "6b768f15056f9fc88d8233c8587687de2bd98c35ff9cc58b4ff3cfb3a27b7f86",
+    "source": "media/25cff8db8eb3f74f812436dd8ac53442923bb0e9c87126cd7384dc082e34be0d.glb",
+    "sourceBounds": [
+      [
+        2.015016,
+        -0.019435,
+        -0.06606
+      ],
+      [
+        2.710705,
+        0.520043,
+        0.50055
+      ]
+    ],
+    "sourceScene": "s00",
+    "transform": {}
+  },
+  "prop-curledwish": {
+    "bounds": [
+      [
+        -1.024,
+        -0.000996,
+        -0.753084
+      ],
+      [
+        1.024,
+        0.626855,
+        0.617968
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_CurledWish",
+    "nodes": 6,
+    "sha256": "9dc441d8f9c6905c52f6dd5bdc4dc03b727652346776fd2ce61bb5592d116a07",
+    "source": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+    "sourceBounds": [
+      [
+        -1.024,
+        -0.01908,
+        -0.753084
+      ],
+      [
+        1.024,
+        0.626855,
+        0.617968
+      ]
+    ],
+    "sourceScene": "p05b1",
+    "transform": {
+      "rotation": [
+        0,
+        0.0993359163403511,
+        0,
+        0.9950540661811829
+      ],
+      "translation": [
+        -0.4480000138282776,
+        0.01899999938905239,
+        1.9170000553131104
+      ]
+    }
+  },
+  "prop-cutout": {
+    "bounds": [
+      [
+        -0.252276,
+        -0.289362,
+        -0.013248
+      ],
+      [
+        0.252266,
+        0.289134,
+        0.014462
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Cutout",
+    "nodes": 92,
+    "sha256": "f6248ea596a0660b5b2b39dd867020058c802ce3ada22e2145485fae864d4f45",
+    "source": "media/236b142a4c022306d5bfec71734ed043fdb7f940e5c69cd745e3a11c70e108b7.glb",
+    "sourceBounds": [
+      [
+        -0.252276,
+        -0.289362,
+        -0.013248
+      ],
+      [
+        0.252266,
+        0.289134,
+        0.013248
+      ]
+    ],
+    "sourceScene": "p01c",
+    "transform": {
+      "rotation": [
+        0.10285080969333649,
+        0.09453561902046204,
+        0.011887725442647934,
+        0.9901229739189148
+      ],
+      "translation": [
+        -0.16300000250339508,
+        0.8870000243186951,
+        0.421999990940094
+      ]
+    }
+  },
+  "prop-desk": {
+    "bounds": [
+      [
+        -1.6755,
+        -1.745431,
+        -1.325
+      ],
+      [
+        1.6755,
+        0.003,
+        1.336287
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "desk",
+      "sha256": "5c6814a20e2e6c53b6f7aa4d092b47488a53460e735cf82074f37430d08a2be2"
+    },
+    "mode": "tripo",
+    "node": "Edit_Desk",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-desk.glb",
+    "rawSha256": "5c6814a20e2e6c53b6f7aa4d092b47488a53460e735cf82074f37430d08a2be2",
+    "scale": [
+      3.351,
+      3.241905,
+      3.868216
+    ],
+    "sha256": "d9668cf9551fff78fc6ee4026ab921a233b016687d36f690e6396c7068d255ee",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -1.6755,
+        -1.745431,
+        -1.325
+      ],
+      [
+        1.6755,
+        0.003,
+        1.336287
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "translation": [
+        -2.01200008392334,
+        0,
+        0.828000009059906
+      ]
+    }
+  },
+  "prop-eraser": {
+    "bounds": [
+      [
+        -1.3683,
+        -0.006797,
+        0.891555
+      ],
+      [
+        -0.744669,
+        0.167845,
+        1.12895
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "eraser",
+      "sha256": "298626248c5c76d8fad5b7344f4155408bf99af042d5b79db8ee74dc3594f206"
+    },
+    "mode": "tripo",
+    "node": "Edit_Eraser",
+    "nodes": 8,
+    "raw": "tripo/raw/prop-eraser.glb",
+    "rawSha256": "298626248c5c76d8fad5b7344f4155408bf99af042d5b79db8ee74dc3594f206",
+    "scale": [
+      0.618682,
+      0.610939,
+      0.520401
+    ],
+    "sha256": "21315a92edb235f2b6168da858f33ea0fdac4da15ecaeb6172dcb91f853618ac",
+    "source": "media/3e6f92294e4b30b66958f629a53b65b3da76a1a4fd62cc2d51bc1595314d6852.glb",
+    "sourceBounds": [
+      [
+        -1.3683,
+        -0.006797,
+        0.891555
+      ],
+      [
+        -0.744669,
+        0.167845,
+        1.12895
+      ]
+    ],
+    "sourceScene": "s02",
+    "transform": {}
+  },
+  "prop-exercise": {
+    "bounds": [
+      [
+        -1.03106,
+        -0.014,
+        -1.45685
+      ],
+      [
+        1.026389,
+        0.025043,
+        1.462003
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Exercise",
+    "nodes": 14,
+    "sha256": "8943872dd9510b46a59f29249826d8fe5d39b38c1846295a116d796bfe5b90d6",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -1.03106,
+        -0.014,
+        -1.45685
+      ],
+      [
+        1.026389,
+        0.021639,
+        1.462003
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "rotation": [
+        0,
+        0.9999279975891113,
+        0,
+        0.01199975237250328
+      ],
+      "scale": [
+        0.7950000166893005,
+        0.7950000166893005,
+        0.7950000166893005
+      ],
+      "translation": [
+        1.093000054359436,
+        0.017000000923871994,
+        1.0609999895095825
+      ]
+    }
+  },
+  "prop-fire": {
+    "bounds": [
+      [
+        -0.584,
+        -0.007362,
+        -0.584
+      ],
+      [
+        0.584,
+        1.481982,
+        0.584
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Fire",
+    "nodes": 27,
+    "sha256": "291dc705e1c6d414ce2d897f242a658e7fc0bfbcdf414f307f36f4e5069ea0e3",
+    "source": "media/f1ca0066ac6a148108addb06c8b03e1c588b91c04c1d805dcd79558f29e9d3dd.glb",
+    "sourceBounds": [
+      [
+        -0.584,
+        -0.007362,
+        -0.584
+      ],
+      [
+        0.584,
+        1.481982,
+        0.584
+      ]
+    ],
+    "sourceScene": "p05b2",
+    "transform": {
+      "translation": [
+        2.0789999961853027,
+        0.4569999873638153,
+        -0.1509999930858612
+      ]
+    }
+  },
+  "prop-floralquilt": {
+    "bounds": [
+      [
+        -0.38544,
+        -0.226788,
+        -0.080193
+      ],
+      [
+        0.389728,
+        0.231716,
+        0.099523
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_FloralQuilt",
+    "nodes": 60,
+    "sha256": "1c15a8c6e3121291cf719370a0f29a3e1c157dd56d119ca7467a34255a3c3ea1",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -0.38544,
+        -0.226788,
+        -0.080193
+      ],
+      [
+        0.389728,
+        0.231716,
+        0.097
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {
+      "rotation": [
+        -9.099638555198908e-05,
+        0.006499317474663258,
+        -0.01399924699217081,
+        0.9998809099197388
+      ],
+      "translation": [
+        0,
+        -0.1960000991821289,
+        0.4230000078678131
+      ]
+    }
+  },
+  "prop-flurry": {
+    "bounds": [
+      [
+        -3.645491,
+        0.221304,
+        -4.456177
+      ],
+      [
+        3.344965,
+        4.729522,
+        -0.67155
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Flurry",
+    "nodes": 4,
+    "sha256": "d01dcb2caaed9e145666abd4a121af2142f33e3129f747e057824e659c6ca4f5",
+    "source": "media/7ef2555a0a4c39aec9aba10b3cdb5076bfa04599d146f53bc9a697720ef3f347.glb",
+    "sourceBounds": [
+      [
+        -3.645491,
+        0.221304,
+        -4.456177
+      ],
+      [
+        3.344965,
+        4.729522,
+        -0.67155
+      ]
+    ],
+    "sourceScene": "p03a",
+    "transform": {}
+  },
+  "prop-frame": {
+    "bounds": [
+      [
+        -2.565599,
+        -0.24761,
+        -0.269693
+      ],
+      [
+        2.557,
+        3.663779,
+        0.453
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "frame",
+      "fit": "local",
+      "sha256": "0996aae16efc64a3712ec6bf02c3f9eb80f0f69d10341f9b69ae85875802aca0"
+    },
+    "mode": "tripo",
+    "node": "Edit_Frame",
+    "nodes": 55,
+    "raw": "tripo/raw/prop-frame.glb",
+    "rawSha256": "0996aae16efc64a3712ec6bf02c3f9eb80f0f69d10341f9b69ae85875802aca0",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sha256": "8d0740f0f505dc4e1f85a419d247b60fba698ae8667885c8fceccaadd4a94fe2",
+    "source": "media/236b142a4c022306d5bfec71734ed043fdb7f940e5c69cd745e3a11c70e108b7.glb",
+    "sourceBounds": [
+      [
+        -2.565599,
+        -0.24761,
+        -0.269693
+      ],
+      [
+        2.557,
+        3.663779,
+        0.453
+      ]
+    ],
+    "sourceScene": "p01c",
+    "transform": {}
+  },
+  "prop-globelamp": {
+    "bounds": [
+      [
+        -0.306,
+        0.0105,
+        -0.3825
+      ],
+      [
+        1.01089,
+        3.366882,
+        0.3825
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "globelamp",
+      "scale": [
+        1,
+        1,
+        1.25
+      ],
+      "sha256": "0a6c87ee0ec38d90202d404c693e72ea096da279014cd3a7b6f70cea8d94cac8"
+    },
+    "mode": "tripo",
+    "node": "Edit_GlobeLamp",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-globelamp.glb",
+    "rawSha256": "0a6c87ee0ec38d90202d404c693e72ea096da279014cd3a7b6f70cea8d94cac8",
+    "scale": [
+      3.34744,
+      3.356382,
+      2.274936
+    ],
+    "sha256": "4ecfe593d7c4ee6979ff8f075df659f74ac29b05ee76f32ad32d89cede8db161",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -0.306,
+        0.0105,
+        -0.306
+      ],
+      [
+        1.01089,
+        3.366882,
+        0.306
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {
+      "translation": [
+        -1.0729999542236328,
+        0,
+        -3.9210000038146973
+      ]
+    }
+  },
+  "prop-glove": {
+    "bounds": [
+      [
+        -1.89694,
+        -0.220037,
+        1.775493
+      ],
+      [
+        -0.923378,
+        0.840184,
+        2.18642
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "glove",
+      "sha256": "3dad8617e5dd15eff6f536cb1968cb82f7cbf2e0b2a72926fb967e9fc9faf456"
+    },
+    "mode": "tripo",
+    "node": "Edit_Glove",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-glove.glb",
+    "rawSha256": "3dad8617e5dd15eff6f536cb1968cb82f7cbf2e0b2a72926fb967e9fc9faf456",
+    "scale": [
+      0.993296,
+      1.104442,
+      0.828886
+    ],
+    "sha256": "9356ab2cc8b59d61eb6b78fdf94f6c8742bb38c154285745af9c122037b11649",
+    "source": "media/6f1d86d6fa16b95b4fb9b268925bcaf8b35923b500b6d6a20b97bacca7a4988b.glb",
+    "sourceBounds": [
+      [
+        -1.89694,
+        -0.220037,
+        1.775493
+      ],
+      [
+        -0.923378,
+        0.840184,
+        2.18642
+      ]
+    ],
+    "sourceScene": "s10",
+    "transform": {}
+  },
+  "prop-goldenpath": {
+    "bounds": [
+      [
+        -4.000359,
+        -1.036,
+        -15.37198
+      ],
+      [
+        13.0,
+        2.180597,
+        1.836
+      ]
+    ],
+    "externalChildren": [
+      "Edit_Cloud",
+      "Edit_Cloud.001",
+      "Edit_Cloud.002",
+      "Edit_Cloud.003",
+      "Edit_Cloud.004",
+      "Edit_Cloud.005",
+      "Edit_Cloud.006",
+      "Edit_Cloud.007",
+      "Edit_Cloud.008",
+      "Edit_Cloud.009",
+      "Edit_Cloud.010",
+      "Edit_Cloud.011",
+      "Edit_Cloud.012",
+      "Edit_Cloud.013",
+      "Edit_Cloud.014",
+      "Edit_Cloud.015",
+      "Edit_Cloud.016",
+      "Edit_Cloud.017",
+      "Edit_Cloud.018",
+      "Edit_Cloud.019",
+      "Edit_Cloud.020",
+      "Edit_Cloud.021",
+      "Edit_Cloud.022",
+      "Edit_Cloud.023",
+      "Edit_Cloud.024",
+      "Edit_Cloud.025",
+      "Edit_Cloud.026",
+      "Edit_Cloud.027",
+      "Edit_Cloud.028",
+      "Edit_Cloud.029",
+      "Edit_Cloud.030",
+      "Edit_Cloud.031",
+      "Edit_Cloud.032",
+      "Edit_Cloud.033",
+      "Edit_Cloud.034",
+      "Edit_Cloud.035",
+      "Edit_Cloud.036",
+      "Edit_Cloud.037",
+      "Edit_Cloud.038",
+      "Edit_Cloud.039",
+      "Edit_Cloud.040",
+      "Edit_Cloud.041",
+      "Edit_Cloud.042",
+      "Edit_Cloud.043",
+      "Edit_Cloud.044",
+      "Edit_Cloud.045",
+      "Edit_Cloud.046",
+      "Edit_Cloud.047",
+      "Edit_Cloud.048",
+      "Edit_Cloud.049",
+      "Edit_Cloud.050",
+      "Edit_Cloud.051",
+      "Edit_Cloud.052",
+      "Edit_Cloud.053",
+      "Edit_Cloud.054",
+      "Edit_Cloud.055",
+      "Edit_Cloud.056",
+      "Edit_Cloud.057",
+      "Edit_Cloud.058",
+      "Edit_Cloud.059",
+      "Edit_Cloud.060",
+      "Edit_Cloud.061",
+      "Edit_Cloud.062",
+      "Edit_Cloud.063",
+      "Edit_Cloud.064",
+      "Edit_Cloud.065",
+      "Edit_Cloud.066",
+      "Edit_Cloud.067",
+      "Edit_Cloud.068",
+      "Edit_Cloud.069",
+      "Edit_Cloud.070",
+      "Edit_Cloud.071",
+      "Edit_Cloud.072",
+      "Edit_Cloud.073",
+      "Edit_Cloud.074",
+      "Edit_Cloud.075",
+      "Edit_Cloud.076",
+      "Edit_Cloud.077",
+      "Edit_Cloud.078",
+      "Edit_Cloud.079",
+      "Edit_Cloud.080",
+      "Edit_Cloud.081",
+      "Edit_Cloud.082",
+      "Edit_Cloud.083",
+      "Edit_Cloud.084",
+      "Edit_Cloud.085"
+    ],
+    "mode": "detail",
+    "node": "Edit_GoldenPath",
+    "nodes": 587,
+    "sha256": "e65d684e880b24410801717f96f7288f011c9075d11d0e66ddb55fa5ce18097f",
+    "source": "media/4e89aa35ec7e875f108ae5fbd6a97b074f4e541cff1ebc5429f21bd172bf6739.glb",
+    "sourceBounds": [
+      [
+        -4.000359,
+        -1.036,
+        -15.37198
+      ],
+      [
+        13.0,
+        2.180597,
+        1.836
+      ]
+    ],
+    "sourceScene": "p04c",
+    "transform": {}
+  },
+  "prop-house": {
+    "bounds": [
+      [
+        -2.15679,
+        -0.031841,
+        -2.364811
+      ],
+      [
+        2.4535,
+        5.256838,
+        0.423192
+      ]
+    ],
+    "externalChildren": [
+      "Edit_Cutout",
+      "Edit_FloralQuilt",
+      "Edit_Plant",
+      "Edit_Plant.001",
+      "Edit_Plant.002",
+      "Edit_Plant.003",
+      "Edit_Plant.004",
+      "Edit_Plant.005"
+    ],
+    "fitting": {
+      "adapt": "house",
+      "sha256": "d85895d20a12e0776f0c4d82c28777944d9042d6cedc812e5bdfe6b18e55c80b"
+    },
+    "mode": "tripo",
+    "node": "Edit_House",
+    "nodes": 21,
+    "raw": "tripo/raw/prop-house.glb",
+    "rawSha256": "d85895d20a12e0776f0c4d82c28777944d9042d6cedc812e5bdfe6b18e55c80b",
+    "scale": [
+      5.555269,
+      5.288679,
+      5.698433
+    ],
+    "sha256": "cf4fa6cc160f9b8aa75cc9b535571d7f769cffa6cff93d59500eb68ffa769349",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -2.15679,
+        -0.031841,
+        -2.364811
+      ],
+      [
+        2.4535,
+        5.256838,
+        0.423192
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {}
+  },
+  "prop-invitation": {
+    "bounds": [
+      [
+        -1.02148,
+        -0.051931,
+        -0.602157
+      ],
+      [
+        1.021389,
+        0.150509,
+        0.59125
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Invitation",
+    "nodes": 17,
+    "sha256": "26413c4d09302a14c31892f20e37f284795f4bf7abe73c672952b6fdc817d454",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -1.011339,
+        -0.051931,
+        -0.602157
+      ],
+      [
+        1.007896,
+        0.147244,
+        0.59125
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {
+      "rotation": [
+        0,
+        0.07343384623527527,
+        0,
+        0.9973000884056091
+      ],
+      "scale": [
+        0.9129999876022339,
+        0.9129999876022339,
+        0.9129999876022339
+      ],
+      "translation": [
+        -1.3919999599456787,
+        0.0560000017285347,
+        1.687000036239624
+      ]
+    }
+  },
+  "prop-key": {
+    "bounds": [
+      [
+        -0.19,
+        -0.016,
+        -0.191962
+      ],
+      [
+        0.828,
+        0.120385,
+        0.52022
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "after": "key",
+      "fit": "local",
+      "offset": [
+        0.319,
+        -0.016,
+        -0.009
+      ],
+      "scale": [
+        1.018,
+        1.23,
+        0.929
+      ],
+      "sha256": "54f7bf6900e2dc1efc29d701909b2780117eb542c84151fc3182c744008ad2b6"
+    },
+    "mode": "tripo",
+    "node": "Edit_Key",
+    "nodes": 13,
+    "raw": "tripo/raw/prop-key.glb",
+    "rawSha256": "54f7bf6900e2dc1efc29d701909b2780117eb542c84151fc3182c744008ad2b6",
+    "scale": [
+      1.018,
+      1.23,
+      0.929
+    ],
+    "sha256": "1912bdcf4268d2c1872aca433abcb6813f9c450f6942ece0041f5a8f022c519a",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -0.18986,
+        -0.022,
+        -0.183008
+      ],
+      [
+        0.828,
+        0.120385,
+        0.52022
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {
+      "rotation": [
+        0.13511578738689423,
+        -0.5473875999450684,
+        -0.19792264699935913,
+        0.8018337488174438
+      ],
+      "translation": [
+        0.9610001444816589,
+        0.40100008249282837,
+        0.6620002388954163
+      ]
+    }
+  },
+  "prop-ladder": {
+    "bounds": [
+      [
+        -0.166,
+        -0.0155,
+        -0.032
+      ],
+      [
+        0.166,
+        1.5875,
+        0.032
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "ladder",
+      "sha256": "96f46a7a137454e3fbb8e5b91fdcb17084acff157cdf577604b6b166fdc225ca"
+    },
+    "mode": "tripo",
+    "node": "Edit_Ladder",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-ladder.glb",
+    "rawSha256": "96f46a7a137454e3fbb8e5b91fdcb17084acff157cdf577604b6b166fdc225ca",
+    "scale": [
+      1.053665,
+      1.464973,
+      0.729703
+    ],
+    "sha256": "5661990834e93e0c3b23c675aefadd64799a68ac0a9bf50e51d26491106e3fec",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -0.166,
+        -0.0155,
+        -0.032
+      ],
+      [
+        0.166,
+        1.5875,
+        0.032
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {
+      "rotation": [
+        0.1067168116569519,
+        -0.004110628738999367,
+        -0.038270361721515656,
+        0.9935442805290222
+      ],
+      "translation": [
+        -4.01200008392334,
+        0.020999999716877937,
+        0.6110000014305115
+      ]
+    }
+  },
+  "prop-lamp": {
+    "bounds": [
+      [
+        -0.571455,
+        -0.020366,
+        -0.572037
+      ],
+      [
+        0.571455,
+        1.800252,
+        0.572037
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "lamp",
+      "sha256": "847a7e567508cbea71ecb0b1070f68d669015325c15574bd1e15a62247ae833d"
+    },
+    "mode": "tripo",
+    "node": "Edit_Lamp",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-lamp.glb",
+    "rawSha256": "847a7e567508cbea71ecb0b1070f68d669015325c15574bd1e15a62247ae833d",
+    "scale": [
+      1.846872,
+      1.820618,
+      1.888615
+    ],
+    "sha256": "45d77a63bbee582417e0c262ca246f65877daaf40dd1295a8bf9fec437207780",
+    "source": "media/007dbfcb28be9dbc569c968f1ef9e1daf72d246a847bcf50d103ac3f7ba5b6be.glb",
+    "sourceBounds": [
+      [
+        -0.571455,
+        -0.020366,
+        -0.572037
+      ],
+      [
+        0.571455,
+        1.800252,
+        0.572037
+      ]
+    ],
+    "sourceScene": "p02b",
+    "transform": {
+      "scale": [
+        0.9229999780654907,
+        0.9229999780654907,
+        0.9229999780654907
+      ],
+      "translation": [
+        -3.1530001163482666,
+        0.2630000114440918,
+        0.3140000104904175
+      ]
+    }
+  },
+  "prop-letter": {
+    "bounds": [
+      [
+        -1.073128,
+        -0.039186,
+        -0.401456
+      ],
+      [
+        1.073128,
+        0.089364,
+        1.052596
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Letter",
+    "nodes": 4,
+    "sha256": "0fabc44af0321f40ae0cb111dc4227be1358a4c042a712365daf7e67d8ca5d1f",
+    "source": "media/3e6f92294e4b30b66958f629a53b65b3da76a1a4fd62cc2d51bc1595314d6852.glb",
+    "sourceBounds": [
+      [
+        -1.073128,
+        -0.039186,
+        -0.401456
+      ],
+      [
+        1.073128,
+        0.089364,
+        1.052596
+      ]
+    ],
+    "sourceScene": "s02",
+    "transform": {}
+  },
+  "prop-letters": {
+    "bounds": [
+      [
+        -0.615,
+        -0.001076,
+        -0.471555
+      ],
+      [
+        0.615,
+        1.473749,
+        0.493022
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "letters",
+      "fit": "local",
+      "sha256": "24dd473226ca3821d8f5e7477b9a01e6df0e6fb8de28d3c001eced4ec44bb15b"
+    },
+    "mode": "tripo",
+    "node": "Edit_Letters",
+    "nodes": 13,
+    "raw": "tripo/raw/prop-letters.glb",
+    "rawSha256": "24dd473226ca3821d8f5e7477b9a01e6df0e6fb8de28d3c001eced4ec44bb15b",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sha256": "9a00c3ef9cee75157e3c6ca6144c5c401fc7b1bb062d71cf02768b02e0c3d546",
+    "source": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+    "sourceBounds": [
+      [
+        -0.689694,
+        -0.019359,
+        -0.486168
+      ],
+      [
+        0.689758,
+        1.582974,
+        0.59088
+      ]
+    ],
+    "sourceScene": "p05b1",
+    "transform": {
+      "rotation": [
+        0,
+        -0.08439947664737701,
+        0,
+        0.9964320063591003
+      ],
+      "scale": [
+        1.1239999532699585,
+        1.1239999532699585,
+        1.1239999532699585
+      ],
+      "translation": [
+        -2.1559998989105225,
+        0,
+        -1.8580000400543213
+      ]
+    }
+  },
+  "prop-light": {
+    "bounds": [
+      [
+        -0.11598,
+        -0.007401,
+        -0.20532
+      ],
+      [
+        0.61098,
+        2.535057,
+        0.20532
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "light",
+      "offset": [
+        0.005,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "scale": [
+        1.04,
+        1,
+        1.18
+      ],
+      "sha256": "74634a67cc4282258e81a5ebfa0c559ffc5571130232854b504a3d3e05c55850"
+    },
+    "mode": "tripo",
+    "node": "Edit_Light",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-light.glb",
+    "rawSha256": "74634a67cc4282258e81a5ebfa0c559ffc5571130232854b504a3d3e05c55850",
+    "scale": [
+      1.954145,
+      2.542458,
+      1.838608
+    ],
+    "sha256": "dc808fb09f0f3639c2869e384d632a48fb9099cd24754af709219a537612cbe5",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -0.107,
+        -0.007401,
+        -0.174
+      ],
+      [
+        0.592,
+        2.535057,
+        0.174
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {
+      "translation": [
+        2.693000078201294,
+        0.014000000432133675,
+        0.5809999704360962
+      ]
+    }
+  },
+  "prop-lodge": {
+    "bounds": [
+      [
+        -2.926038,
+        -0.175817,
+        -1.905233
+      ],
+      [
+        2.30967,
+        5.622987,
+        2.374385
+      ]
+    ],
+    "externalChildren": [
+      "Edit_Bell",
+      "Edit_Parcel.002",
+      "Edit_Parcel.003",
+      "Edit_Parcel.004",
+      "Edit_Parcel.005",
+      "Edit_Parcel.006",
+      "Edit_Parcel.007"
+    ],
+    "fitting": {
+      "adapt": "lodge",
+      "fit": "local",
+      "rotation": [
+        0,
+        -23,
+        0
+      ],
+      "sha256": "74a19695eba222fca407b6d5f1c7ebd159f096f46a494cf480dbe1cb74e700a2"
+    },
+    "mode": "tripo",
+    "node": "Edit_Lodge",
+    "nodes": 446,
+    "raw": "tripo/raw/prop-lodge.glb",
+    "rawSha256": "74a19695eba222fca407b6d5f1c7ebd159f096f46a494cf480dbe1cb74e700a2",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sha256": "88e5774b8cec6230fe7169d7a2abf32258736de761aca10e2c62cb45f1470ddc",
+    "source": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+    "sourceBounds": [
+      [
+        -2.926038,
+        -0.175817,
+        -1.905233
+      ],
+      [
+        2.395213,
+        5.57945,
+        2.374385
+      ]
+    ],
+    "sourceScene": "p05a",
+    "transform": {
+      "rotation": [
+        0,
+        -0.07542828470468521,
+        0,
+        0.997151255607605
+      ],
+      "scale": [
+        1.284000039100647,
+        1.284000039100647,
+        1.284000039100647
+      ],
+      "translation": [
+        3.7920000553131104,
+        0.009999999776482582,
+        -1.9930000305175781
+      ]
+    }
+  },
+  "prop-mailbox": {
+    "bounds": [
+      [
+        2.961444,
+        -0.013048,
+        0.333444
+      ],
+      [
+        3.388556,
+        0.949917,
+        0.765027
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "c552c18be165f5406264ed3bd362d0a02c5cb1a199987ac8158a90c0fd8f2750"
+    },
+    "mode": "tripo",
+    "node": "Edit_Mailbox",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-mailbox.glb",
+    "rawSha256": "c552c18be165f5406264ed3bd362d0a02c5cb1a199987ac8158a90c0fd8f2750",
+    "scale": [
+      0.820857,
+      0.962965,
+      0.822598
+    ],
+    "sha256": "0db688f5721f578b9655650b1fca1986407a2472889d8d1dd38a1dfd5d1417bd",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        2.961444,
+        -0.013048,
+        0.333444
+      ],
+      [
+        3.388556,
+        0.949917,
+        0.765027
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {}
+  },
+  "prop-meal": {
+    "bounds": [
+      [
+        -0.431126,
+        -0.106511,
+        -0.439848
+      ],
+      [
+        0.556126,
+        0.583833,
+        0.427638
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "a996ce323289260c8e8f88624669d50b6f38e205afee318e926710ebcdc61f20"
+    },
+    "mode": "tripo",
+    "node": "Edit_Meal",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-meal.glb",
+    "rawSha256": "a996ce323289260c8e8f88624669d50b6f38e205afee318e926710ebcdc61f20",
+    "scale": [
+      1.259255,
+      0.690344,
+      1.306572
+    ],
+    "sha256": "fa8feb5f045c5fcd7819f1d5c972f4570dd228411989f07debd41b0c19d0cca5",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -0.431126,
+        -0.106511,
+        -0.439848
+      ],
+      [
+        0.556126,
+        0.583833,
+        0.427638
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {
+      "translation": [
+        3.484999895095825,
+        0,
+        -2.7079999446868896
+      ]
+    }
+  },
+  "prop-mirror": {
+    "bounds": [
+      [
+        -1.96783,
+        -0.067,
+        -0.976906
+      ],
+      [
+        1.952605,
+        5.685455,
+        -0.148
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "mirror",
+      "sha256": "9c074524a364e92bcf7327eec762b9aef79af81245b1f294b91203c1dd14ec87"
+    },
+    "mode": "tripo",
+    "node": "Edit_Mirror",
+    "nodes": 41,
+    "raw": "tripo/raw/prop-mirror.glb",
+    "rawSha256": "9c074524a364e92bcf7327eec762b9aef79af81245b1f294b91203c1dd14ec87",
+    "scale": [
+      5.476375,
+      5.985731,
+      5.980664
+    ],
+    "sha256": "c6d076f8f8469565aab646193f839885212a37508d35b09ce097bdf99e0a282b",
+    "source": "media/d9565a65f56ffaefb14e4664bedd46d4df1c957c1b63aa12af8333358770ab95.glb",
+    "sourceBounds": [
+      [
+        -1.96783,
+        -0.061709,
+        -0.976906
+      ],
+      [
+        1.952605,
+        5.685455,
+        -0.20044
+      ]
+    ],
+    "sourceScene": "p05b4",
+    "transform": {}
+  },
+  "prop-mist": {
+    "bounds": [
+      [
+        -2.0245,
+        0.205156,
+        0.933839
+      ],
+      [
+        2.0245,
+        3.285,
+        0.949984
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Mist",
+    "nodes": 4,
+    "sha256": "891466d8fc84c7cf252a67e2cb941f46fd6dd0573a04b3fb59d657e3446cdf47",
+    "source": "media/35c5f0a616e6b8f62ca086ae49a689a90937b55f9c67dee46c1c7315653be493.glb",
+    "sourceBounds": [
+      [
+        -2.0245,
+        0.209,
+        0.939
+      ],
+      [
+        2.0245,
+        3.285,
+        0.939
+      ]
+    ],
+    "sourceScene": "p06b1",
+    "transform": {}
+  },
+  "prop-onions": {
+    "bounds": [
+      [
+        -0.876315,
+        -0.056751,
+        -0.398
+      ],
+      [
+        0.875684,
+        0.465442,
+        0.398
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "c8208a43e2e63150adb8ee4aeda81731fe249b8deaedb22b86f1bafcd1953127"
+    },
+    "mode": "tripo",
+    "node": "Edit_Onions",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-onions.glb",
+    "rawSha256": "c8208a43e2e63150adb8ee4aeda81731fe249b8deaedb22b86f1bafcd1953127",
+    "scale": [
+      1.751999,
+      2.075345,
+      0.966765
+    ],
+    "sha256": "0476d74959a1c85c95850420303109946b28a925d792c5c67f05f25210e3d013",
+    "source": "media/236b142a4c022306d5bfec71734ed043fdb7f940e5c69cd745e3a11c70e108b7.glb",
+    "sourceBounds": [
+      [
+        -0.876315,
+        -0.056751,
+        -0.398
+      ],
+      [
+        0.875684,
+        0.465442,
+        0.398
+      ]
+    ],
+    "sourceScene": "p01c",
+    "transform": {
+      "rotation": [
+        0,
+        0.08140981197357178,
+        0,
+        0.996680736541748
+      ],
+      "scale": [
+        1.0829999446868896,
+        1.0829999446868896,
+        1.0829999446868896
+      ],
+      "translation": [
+        1.5470000505447388,
+        0.017999999225139618,
+        1.1490000486373901
+      ]
+    }
+  },
+  "prop-openmail": {
+    "bounds": [
+      [
+        -1.02148,
+        -0.051931,
+        -1.132863
+      ],
+      [
+        1.021389,
+        0.139576,
+        0.59125
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_OpenMail",
+    "nodes": 26,
+    "sha256": "8980f68da3116982587cbf608c58b5f062c14d47e7e185b2b380540691a6bb7a",
+    "source": "media/bca8ba5432a4c3b8f7f8d04ec1803919355779dd8937bfeb5a34ddf84c579206.glb",
+    "sourceBounds": [
+      [
+        -1.011339,
+        -0.051931,
+        -1.129372
+      ],
+      [
+        1.0063,
+        0.142644,
+        0.59125
+      ]
+    ],
+    "sourceScene": "p07a",
+    "transform": {
+      "rotation": [
+        0.03206810727715492,
+        0.25214922428131104,
+        0.12201929092407227,
+        0.9594288468360901
+      ],
+      "scale": [
+        0.9129999876022339,
+        0.9130000472068787,
+        0.9129999876022339
+      ],
+      "translation": [
+        -0.8849999904632568,
+        0.38100001215934753,
+        0.9879999756813049
+      ]
+    }
+  },
+  "prop-paper": {
+    "bounds": [
+      [
+        -0.590315,
+        -0.033331,
+        -0.602292
+      ],
+      [
+        0.609519,
+        0.580489,
+        0.624736
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "after": "paper",
+      "scale": [
+        1,
+        0.982,
+        1
+      ],
+      "sha256": "648ecc8bb0f205e08d7673651214d91a4dea96d9cb0a5502b2ba3160c149616d"
+    },
+    "mode": "tripo",
+    "node": "Edit_Paper",
+    "nodes": 6,
+    "raw": "tripo/raw/prop-paper.glb",
+    "rawSha256": "648ecc8bb0f205e08d7673651214d91a4dea96d9cb0a5502b2ba3160c149616d",
+    "scale": [
+      1.199834,
+      1.109349,
+      1.464638
+    ],
+    "sha256": "0e6a6790ee475b3f873878485931f4a058762c224733cf89c5bf6f89a8b24d13",
+    "source": "media/f1ca0066ac6a148108addb06c8b03e1c588b91c04c1d805dcd79558f29e9d3dd.glb",
+    "sourceBounds": [
+      [
+        -0.590315,
+        -0.033331,
+        -0.602292
+      ],
+      [
+        0.609519,
+        0.564745,
+        0.624736
+      ]
+    ],
+    "sourceScene": "p05b2",
+    "transform": {
+      "translation": [
+        -0.6769999861717224,
+        0.48899999260902405,
+        -0.1509999930858612
+      ]
+    }
+  },
+  "prop-parcel": {
+    "bounds": [
+      [
+        -0.557484,
+        -0.013156,
+        -0.497123
+      ],
+      [
+        0.557484,
+        1.052785,
+        0.497123
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "9817144388becdea561a9af4187fc4a77b17e15c9fbaa2617693e4d49007fdb3"
+    },
+    "mode": "tripo",
+    "node": "Edit_Parcel",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-parcel.glb",
+    "rawSha256": "9817144388becdea561a9af4187fc4a77b17e15c9fbaa2617693e4d49007fdb3",
+    "scale": [
+      1.114968,
+      1.099772,
+      1.080722
+    ],
+    "sha256": "1e32b3f799dfd6dbad5605c7d5c495d2c2350709f76cfc49176c0ee3dc0e654d",
+    "source": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+    "sourceBounds": [
+      [
+        -0.557484,
+        -0.013156,
+        -0.497123
+      ],
+      [
+        0.557484,
+        1.052785,
+        0.497123
+      ]
+    ],
+    "sourceScene": "p05a",
+    "transform": {
+      "scale": [
+        0.5479999780654907,
+        0.5479999780654907,
+        0.5479999780654907
+      ],
+      "translation": [
+        -3.2170000076293945,
+        1.2979999780654907,
+        1.0140000581741333
+      ]
+    }
+  },
+  "prop-patchwork": {
+    "bounds": [
+      [
+        -2.390419,
+        -1.338649,
+        -0.452924
+      ],
+      [
+        2.638123,
+        0.660102,
+        2.966482
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Patchwork",
+    "nodes": 165,
+    "sha256": "ac209eea224926b81f86e20621d318f899996e03a71f940ac31212d9f0772a97",
+    "source": "media/007dbfcb28be9dbc569c968f1ef9e1daf72d246a847bcf50d103ac3f7ba5b6be.glb",
+    "sourceBounds": [
+      [
+        -2.390419,
+        -1.338649,
+        -0.452924
+      ],
+      [
+        2.638123,
+        0.651558,
+        2.966482
+      ]
+    ],
+    "sourceScene": "p02b",
+    "transform": {}
+  },
+  "prop-pen": {
+    "bounds": [
+      [
+        -0.067433,
+        0.0015,
+        -0.06615
+      ],
+      [
+        0.059,
+        1.06,
+        0.067778
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "pen",
+      "sha256": "9bd9691ca8b08fac06eeda430da1cc4e3a0a1bf3bae57e272cc46903bb6e2203"
+    },
+    "mode": "tripo",
+    "node": "Edit_Pen",
+    "nodes": 5,
+    "raw": "tripo/raw/prop-pen.glb",
+    "rawSha256": "9bd9691ca8b08fac06eeda430da1cc4e3a0a1bf3bae57e272cc46903bb6e2203",
+    "scale": [
+      0.867065,
+      0.992421,
+      0.852061
+    ],
+    "sha256": "8811d500a834f0210ad7709d519e94b460abb8a43d4446c90042aef6f9ee5a36",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -0.067433,
+        0.0015,
+        -0.06615
+      ],
+      [
+        0.059,
+        1.06,
+        0.067778
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "rotation": [
+        0.05853326991200447,
+        -0.009985964745283127,
+        0.22564516961574554,
+        0.9723982810974121
+      ],
+      "translation": [
+        0.9789999723434448,
+        0.04399999976158142,
+        0.36800000071525574
+      ]
+    }
+  },
+  "prop-pencilcase": {
+    "bounds": [
+      [
+        -0.720611,
+        -0.214606,
+        -0.349197
+      ],
+      [
+        0.724713,
+        0.219145,
+        0.360537
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "6ab5eeab0ea5cf67d60f4beda8468f0c297b28548f67bdd276d8951ab6759487"
+    },
+    "mode": "tripo",
+    "node": "Edit_PencilCase",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-pencilcase.glb",
+    "rawSha256": "6ab5eeab0ea5cf67d60f4beda8468f0c297b28548f67bdd276d8951ab6759487",
+    "scale": [
+      1.445324,
+      1.52846,
+      1.539354
+    ],
+    "sha256": "2769aa947b36b6ed1c02991259b71ceb338fbc4cc5bae9d76a2dadddab9c0006",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -0.720611,
+        -0.214606,
+        -0.349197
+      ],
+      [
+        0.724713,
+        0.219145,
+        0.360537
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "rotation": [
+        0,
+        0.06146124377846718,
+        0,
+        0.9981094598770142
+      ],
+      "translation": [
+        -2.4760000705718994,
+        0.19599999487400055,
+        0.7559999823570251
+      ]
+    }
+  },
+  "prop-plant": {
+    "bounds": [
+      [
+        -1.409083,
+        4.758538,
+        -0.333068
+      ],
+      [
+        -1.1859,
+        5.098289,
+        -0.096238
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "c0299067d44da7530514bca60e25c14c717d0b01e1d142d6b798070e0fd42d8c"
+    },
+    "mode": "tripo",
+    "node": "Edit_Plant",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-plant.glb",
+    "rawSha256": "c0299067d44da7530514bca60e25c14c717d0b01e1d142d6b798070e0fd42d8c",
+    "scale": [
+      0.27685,
+      0.339751,
+      0.287381
+    ],
+    "sha256": "c9a387747bf8bed38a1b75ad772e95e60db1622730b43c37d290d06fee2ba5a7",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -1.409083,
+        4.758538,
+        -0.333068
+      ],
+      [
+        -1.1859,
+        5.098289,
+        -0.096238
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {}
+  },
+  "prop-plate": {
+    "bounds": [
+      [
+        -0.636,
+        0.0015,
+        -0.636
+      ],
+      [
+        0.63597,
+        0.281,
+        0.636
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Plate",
+    "nodes": 7,
+    "sha256": "5e9bb803db58cc432984a3a059e12dc05867b861efc5dc532d7941b722d9fbba",
+    "source": "media/f1ca0066ac6a148108addb06c8b03e1c588b91c04c1d805dcd79558f29e9d3dd.glb",
+    "sourceBounds": [
+      [
+        -0.636,
+        0.0015,
+        -0.636
+      ],
+      [
+        0.63597,
+        0.281,
+        0.636
+      ]
+    ],
+    "sourceScene": "p05b2",
+    "transform": {
+      "translation": [
+        -1.3799999952316284,
+        0.01600000075995922,
+        1.4229999780654907
+      ]
+    }
+  },
+  "prop-postmark": {
+    "bounds": [
+      [
+        -0.951002,
+        -0.0055,
+        -0.363947
+      ],
+      [
+        0.263,
+        0.041,
+        0.301
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Postmark",
+    "nodes": 122,
+    "sha256": "5889bd28c44484fa8a90e8845f86fdb6560dcbc12486f9d3f540a2a57cf416c0",
+    "source": "media/bca8ba5432a4c3b8f7f8d04ec1803919355779dd8937bfeb5a34ddf84c579206.glb",
+    "sourceBounds": [
+      [
+        -0.951002,
+        -0.0055,
+        -0.363947
+      ],
+      [
+        0.257378,
+        0.041,
+        0.289
+      ]
+    ],
+    "sourceScene": "p07a",
+    "transform": {
+      "translation": [
+        0.5669997334480286,
+        0.0289999358355999,
+        -1.0439999103546143
+      ]
+    }
+  },
+  "prop-rack_beard": {
+    "bounds": [
+      [
+        -0.829882,
+        -0.769594,
+        0.086
+      ],
+      [
+        0.835658,
+        0.527408,
+        1.057238
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "a2785e50bf79c48742f65a7570304de7f2faee4717433420968523bdfc9b79ad"
+    },
+    "mode": "tripo",
+    "node": "Edit_Rack_beard",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-rack_beard.glb",
+    "rawSha256": "a2785e50bf79c48742f65a7570304de7f2faee4717433420968523bdfc9b79ad",
+    "scale": [
+      1.66554,
+      1.63651,
+      1.317391
+    ],
+    "sha256": "8f0c3af5b692032c81bb222f6eb957035cef3df2563b4d4b8d55b044ea413061",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -0.829882,
+        -0.769594,
+        0.086
+      ],
+      [
+        0.835658,
+        0.527408,
+        1.057238
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        0.6809999942779541,
+        0.6809999942779541,
+        0.6809999942779541
+      ],
+      "translation": [
+        -3.2100000381469727,
+        2.0380001068115234,
+        -0.12600000202655792
+      ]
+    }
+  },
+  "prop-rack_boots": {
+    "bounds": [
+      [
+        -0.764233,
+        -0.362765,
+        -0.374028
+      ],
+      [
+        0.764056,
+        0.368298,
+        0.685761
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "pair",
+      "sha256": "1c5494706c261f02a0c99b724789c42af12b01fd78b2bcedb2946616aa91f503"
+    },
+    "mode": "tripo",
+    "node": "Edit_Rack_boots",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-rack_boots.glb",
+    "rawSha256": "1c5494706c261f02a0c99b724789c42af12b01fd78b2bcedb2946616aa91f503",
+    "scale": [
+      1.528289,
+      1.364285,
+      1.710024
+    ],
+    "sha256": "df811c47aef3af178f69cc1a6ee1c522e8a6bd5885da07f81fe1ef177a140563",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -0.764233,
+        -0.362765,
+        -0.374028
+      ],
+      [
+        0.764056,
+        0.368298,
+        0.685761
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        1.0219999551773071,
+        1.0219999551773071,
+        1.0219999551773071
+      ],
+      "translation": [
+        3.2100000381469727,
+        0.5569999814033508,
+        -0.12600000202655792
+      ]
+    }
+  },
+  "prop-rack_coat": {
+    "bounds": [
+      [
+        -1.217494,
+        -1.15765,
+        -0.672146
+      ],
+      [
+        1.217495,
+        0.957586,
+        0.7255
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "6ef8b612a5cd635e2beafd74b2aa870cf75fe6996fb981eebbc6351415bc60aa"
+    },
+    "mode": "tripo",
+    "node": "Edit_Rack_coat",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-rack_coat.glb",
+    "rawSha256": "6ef8b612a5cd635e2beafd74b2aa870cf75fe6996fb981eebbc6351415bc60aa",
+    "scale": [
+      2.434989,
+      2.625655,
+      1.926879
+    ],
+    "sha256": "3be5338007d55a8edb414c154a5d77110e234a9be51ae11562251c2c3ce12a9a",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -1.217494,
+        -1.15765,
+        -0.672146
+      ],
+      [
+        1.217495,
+        0.957586,
+        0.7255
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        0.6790000200271606,
+        0.6790000200271606,
+        0.6790000200271606
+      ],
+      "translation": [
+        3.2100000381469727,
+        3.2019999027252197,
+        -0.12600000202655792
+      ]
+    }
+  },
+  "prop-rack_glasses": {
+    "bounds": [
+      [
+        -0.8858,
+        -0.26388,
+        -0.048
+      ],
+      [
+        0.885801,
+        0.20388,
+        0.825
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Rack_glasses",
+    "nodes": 83,
+    "sha256": "d0f9a1a2b1282f655f8ef6ec403afdba915f70bf6442c81b63770f32445afd66",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -0.8858,
+        -0.26388,
+        -0.048
+      ],
+      [
+        0.885801,
+        0.20388,
+        0.825
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        1.034000039100647,
+        1.034000039100647,
+        1.034000039100647
+      ],
+      "translation": [
+        -3.2100000381469727,
+        3.2049999237060547,
+        -0.12600000202655792
+      ]
+    }
+  },
+  "prop-rack_gloves": {
+    "bounds": [
+      [
+        -0.686705,
+        -0.471946,
+        -0.125937
+      ],
+      [
+        0.692622,
+        0.341482,
+        0.363425
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "pair",
+      "sha256": "0984ef70f11209ff14a66676ea70170c5eb501f6e8c80e09b112bf5d801358a6"
+    },
+    "mode": "tripo",
+    "node": "Edit_Rack_gloves",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-rack_gloves.glb",
+    "rawSha256": "0984ef70f11209ff14a66676ea70170c5eb501f6e8c80e09b112bf5d801358a6",
+    "scale": [
+      1.379327,
+      1.388323,
+      1.300204
+    ],
+    "sha256": "3f6394933c89e0637e62634e26a1bc21841a7eca9cc83b19ceb03807e39ebc78",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -0.686705,
+        -0.471946,
+        -0.125937
+      ],
+      [
+        0.692622,
+        0.341482,
+        0.363425
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        0.9359999895095825,
+        0.9359999895095825,
+        0.9359999895095825
+      ],
+      "translation": [
+        -3.2100000381469727,
+        0.5839999914169312,
+        -0.12600000202655792
+      ]
+    }
+  },
+  "prop-rack_hat": {
+    "bounds": [
+      [
+        -1.080832,
+        -0.607901,
+        -0.998662
+      ],
+      [
+        1.299624,
+        0.587057,
+        0.992883
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "6863f11c279a481749c3ad2f1a78871133d02fafdffca92eb404c14b6e7ae87a"
+    },
+    "mode": "tripo",
+    "node": "Edit_Rack_hat",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-rack_hat.glb",
+    "rawSha256": "6863f11c279a481749c3ad2f1a78871133d02fafdffca92eb404c14b6e7ae87a",
+    "scale": [
+      2.380456,
+      2.421695,
+      2.133342
+    ],
+    "sha256": "6d2770d4dc75015db0ca2b560a001dc798b7375f63a13ddec03dd2be4d63fecd",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -1.080832,
+        -0.607901,
+        -0.998662
+      ],
+      [
+        1.299624,
+        0.587057,
+        0.992883
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        0.6700000166893005,
+        0.6700000166893005,
+        0.6700000166893005
+      ],
+      "translation": [
+        -3.2100000381469727,
+        4.236000061035156,
+        -0.12600000202655792
+      ]
+    }
+  },
+  "prop-rack_pants": {
+    "bounds": [
+      [
+        -0.728656,
+        -0.646196,
+        -0.400627
+      ],
+      [
+        0.720083,
+        0.672354,
+        0.369
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "f8d68e9a51e1367a2a11536deb49526e3bbc56613a904c6bbbddb4d70baec2c6"
+    },
+    "mode": "tripo",
+    "node": "Edit_Rack_pants",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-rack_pants.glb",
+    "rawSha256": "f8d68e9a51e1367a2a11536deb49526e3bbc56613a904c6bbbddb4d70baec2c6",
+    "scale": [
+      1.448739,
+      1.454168,
+      1.330264
+    ],
+    "sha256": "2eb333d0df6df47ca02b20be21a8cb3f388d212c12c8b9078119e448d3c67735",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -0.728656,
+        -0.646196,
+        -0.400627
+      ],
+      [
+        0.720083,
+        0.672354,
+        0.369
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        0.8450000286102295,
+        0.8450000286102295,
+        0.8450000286102295
+      ],
+      "translation": [
+        3.2100000381469727,
+        1.7660000324249268,
+        -0.12600000202655792
+      ]
+    }
+  },
+  "prop-rack_wig": {
+    "bounds": [
+      [
+        -1.088991,
+        -0.803883,
+        -0.992438
+      ],
+      [
+        1.078029,
+        0.696499,
+        0.877086
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "0e2e460259e497bce84c1b0a9e53b2f226d94a8a608f7df05739559bc41e6a4e"
+    },
+    "mode": "tripo",
+    "node": "Edit_Rack_wig",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-rack_wig.glb",
+    "rawSha256": "0e2e460259e497bce84c1b0a9e53b2f226d94a8a608f7df05739559bc41e6a4e",
+    "scale": [
+      2.16702,
+      2.01049,
+      2.242334
+    ],
+    "sha256": "c345a21ad34a3d41cd7b7c327747b24a26f8aa411a29ddc086497dc87f6fb634",
+    "source": "media/a48c8fdb9794cc3a8fff39442241381f71e12340f103b3035c047860929a02e4.glb",
+    "sourceBounds": [
+      [
+        -1.088991,
+        -0.803883,
+        -0.992438
+      ],
+      [
+        1.078029,
+        0.696499,
+        0.877086
+      ]
+    ],
+    "sourceScene": "s07b",
+    "transform": {
+      "scale": [
+        0.7200000286102295,
+        0.7200000286102295,
+        0.7200000286102295
+      ],
+      "translation": [
+        3.2100000381469727,
+        4.567999839782715,
+        0.13199999928474426
+      ]
+    }
+  },
+  "prop-repairshop": {
+    "bounds": [
+      [
+        -1.052557,
+        -0.037145,
+        -0.366829
+      ],
+      [
+        1.050525,
+        1.933246,
+        0.892
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "0a8c7641e962343144f72d04c42c2314622f95ce12787f934ea7d863d3f7238a"
+    },
+    "mode": "tripo",
+    "node": "Edit_RepairShop",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-repairshop.glb",
+    "rawSha256": "0a8c7641e962343144f72d04c42c2314622f95ce12787f934ea7d863d3f7238a",
+    "scale": [
+      2.119772,
+      1.970391,
+      2.251354
+    ],
+    "sha256": "e82cd1c6b8e7c237634b94ecce08c707bc6a194c99c743ca6c42051ba1cb8797",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -1.052557,
+        -0.037145,
+        -0.366829
+      ],
+      [
+        1.050525,
+        1.933246,
+        0.892
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {
+      "translation": [
+        -2.9519999027252197,
+        0,
+        0
+      ]
+    }
+  },
+  "prop-roadster": {
+    "bounds": [
+      [
+        -0.52519,
+        0.000202,
+        -1.609797
+      ],
+      [
+        0.515,
+        1.749815,
+        1.609798
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "roadster",
+      "rotation": [
+        0,
+        -180,
+        0
+      ],
+      "sha256": "32aded638ab5566d2302ac27379bb661debaa46b2161cedec7b0ca4ba0c258bc"
+    },
+    "mode": "tripo",
+    "node": "Edit_Roadster",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-roadster.glb",
+    "rawSha256": "32aded638ab5566d2302ac27379bb661debaa46b2161cedec7b0ca4ba0c258bc",
+    "scale": [
+      3.007849,
+      3.437748,
+      3.219595
+    ],
+    "sha256": "e023643a57439d28ed7280aa60b95d41104bf189279749bb8e1cbccca2a9156c",
+    "source": "media/547b5482468cd18071900180b497d0b8bea8983cb2e98222d2ed70b63b015439.glb",
+    "sourceBounds": [
+      [
+        -0.52519,
+        0.000202,
+        -1.609797
+      ],
+      [
+        0.515,
+        1.749815,
+        1.609798
+      ]
+    ],
+    "sourceScene": "p06a",
+    "transform": {}
+  },
+  "prop-satchel": {
+    "bounds": [
+      [
+        -0.878006,
+        0.57175,
+        -0.762001
+      ],
+      [
+        0.525001,
+        1.91662,
+        0.556999
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "5cfa83bb26724f993771646027f4beafc5eb182313e4a948dba7d996ea77dd23"
+    },
+    "mode": "tripo",
+    "node": "Edit_Satchel",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-satchel.glb",
+    "rawSha256": "5cfa83bb26724f993771646027f4beafc5eb182313e4a948dba7d996ea77dd23",
+    "scale": [
+      1.462734,
+      1.34487,
+      1.614169
+    ],
+    "sha256": "0f3e1291d7aec77b136977fb2c9c68918aef4cbdf548027fa1f905d8fae64ce9",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -0.878006,
+        0.57175,
+        -0.762001
+      ],
+      [
+        0.525001,
+        1.91662,
+        0.556999
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {}
+  },
+  "prop-scarf": {
+    "bounds": [
+      [
+        -0.734245,
+        -0.578278,
+        -0.680541
+      ],
+      [
+        1.338751,
+        0.356656,
+        0.612372
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "7cb395763ae14b544b026af8be211926848bd1abe490cb42f17311ea4e577459"
+    },
+    "mode": "tripo",
+    "node": "Edit_Scarf",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-scarf.glb",
+    "rawSha256": "7cb395763ae14b544b026af8be211926848bd1abe490cb42f17311ea4e577459",
+    "scale": [
+      2.072996,
+      2.193921,
+      1.822828
+    ],
+    "sha256": "461623886170d3f51fa1b17ad0f12f57d698e05e8df563f9ea319b0a12ecc68e",
+    "source": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+    "sourceBounds": [
+      [
+        -0.734245,
+        -0.578278,
+        -0.680541
+      ],
+      [
+        1.338751,
+        0.356656,
+        0.612372
+      ]
+    ],
+    "sourceScene": "p01a",
+    "transform": {
+      "translation": [
+        1.0870000123977661,
+        0.9289500713348389,
+        -0.9020000100135803
+      ]
+    }
+  },
+  "prop-seal": {
+    "bounds": [
+      [
+        -0.315947,
+        0.000394,
+        -0.31971
+      ],
+      [
+        0.323031,
+        0.096847,
+        0.31148
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Seal",
+    "nodes": 4,
+    "sha256": "4e0921121785b262ebb630a02d8d59f892036e1bbcfda0bea7750d6bdb3291ce",
+    "source": "media/4f5992af18ebca6f2780aac016ca87e0d678291d52ce7c08b20aad9359c1461c.glb",
+    "sourceBounds": [
+      [
+        -0.312,
+        -0.008,
+        -0.312
+      ],
+      [
+        0.312,
+        0.098,
+        0.312
+      ]
+    ],
+    "sourceScene": "p04b",
+    "transform": {
+      "translation": [
+        -0.06300000101327896,
+        0.06400000303983688,
+        1.6749999523162842
+      ]
+    }
+  },
+  "prop-sink": {
+    "bounds": [
+      [
+        -1.625799,
+        -1.232057,
+        -0.893381
+      ],
+      [
+        1.625194,
+        2.5087,
+        0.96
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "0d440c0971ddbabcaf04207250d84c0fc116740565d5b340d214509e80f4a300"
+    },
+    "mode": "tripo",
+    "node": "Edit_Sink",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-sink.glb",
+    "rawSha256": "0d440c0971ddbabcaf04207250d84c0fc116740565d5b340d214509e80f4a300",
+    "scale": [
+      3.875174,
+      3.740757,
+      3.758375
+    ],
+    "sha256": "9bd62a4c86fd51b6031c4f4e63f33d8a107f9f4981252ffeaaa6e12cc4950d53",
+    "source": "media/0ee9e5558ea7cd726c0f621ad9d9ad0c0b897a05ded37c6187bbe98ea840a562.glb",
+    "sourceBounds": [
+      [
+        -1.625799,
+        -1.232057,
+        -0.893381
+      ],
+      [
+        1.625194,
+        2.5087,
+        0.96
+      ]
+    ],
+    "sourceScene": "p02a",
+    "transform": {
+      "translation": [
+        3.693000078201294,
+        0.16300000250339508,
+        -3.4130001068115234
+      ]
+    }
+  },
+  "prop-sleigh": {
+    "bounds": [
+      [
+        -1.330175,
+        0.015977,
+        -0.483022
+      ],
+      [
+        1.42535,
+        1.537434,
+        0.539546
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "e32c7a17352c8f8aeb74373d0272e9a7c9f1d9b0c40769910eee96fb126c7349"
+    },
+    "mode": "tripo",
+    "node": "Edit_Sleigh",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-sleigh.glb",
+    "rawSha256": "e32c7a17352c8f8aeb74373d0272e9a7c9f1d9b0c40769910eee96fb126c7349",
+    "scale": [
+      2.755525,
+      2.877806,
+      2.796954
+    ],
+    "sha256": "fd8ccc6de827677e5331bdef79e5e0b1a2277d967f76afe16f08f0c14b3a96b6",
+    "source": "media/e5302eba1a6e78b728f3da92f33d9e6f0fd2e0e093bed867b2d3273295ca10d5.glb",
+    "sourceBounds": [
+      [
+        -1.330175,
+        0.015977,
+        -0.483022
+      ],
+      [
+        1.42535,
+        1.537434,
+        0.539546
+      ]
+    ],
+    "sourceScene": "p05a",
+    "transform": {}
+  },
+  "prop-snow": {
+    "bounds": [
+      [
+        -1.109648,
+        0.715225,
+        0.401939
+      ],
+      [
+        1.109606,
+        3.259769,
+        0.594454
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Snow",
+    "nodes": 99,
+    "sha256": "fe69e8b6c57491f4816ca2c17c733a110633102ecaade7c5d9ce034e4a7facc0",
+    "source": "media/34da38d7e73cef8d7f94db133e4775b98101a98493b3a4b056ecd5527233e3c3.glb",
+    "sourceBounds": [
+      [
+        -1.109648,
+        0.715225,
+        0.401939
+      ],
+      [
+        1.109606,
+        3.259769,
+        0.594454
+      ]
+    ],
+    "sourceScene": "s07",
+    "transform": {}
+  },
+  "prop-sockwish": {
+    "bounds": [
+      [
+        -1.01062,
+        -1.115125,
+        -0.527633
+      ],
+      [
+        0.239122,
+        0.630208,
+        0.333403
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_SockWish",
+    "nodes": 23,
+    "sha256": "b082045404c62e8b217d5f987c37d9687141783a99da30b16c6a4660845616bf",
+    "source": "media/007dbfcb28be9dbc569c968f1ef9e1daf72d246a847bcf50d103ac3f7ba5b6be.glb",
+    "sourceBounds": [
+      [
+        -1.01062,
+        -1.115125,
+        -0.527633
+      ],
+      [
+        0.239122,
+        0.630208,
+        0.333403
+      ]
+    ],
+    "sourceScene": "p02b",
+    "transform": {
+      "rotation": [
+        -0.0065348464995622635,
+        0.06612890958786011,
+        -0.0981234684586525,
+        0.9929533004760742
+      ],
+      "translation": [
+        0.4269999861717224,
+        1.069000005722046,
+        0.5910000205039978
+      ]
+    }
+  },
+  "prop-sofa": {
+    "bounds": [
+      [
+        -1.571944,
+        0.0045,
+        -1.019902
+      ],
+      [
+        1.472499,
+        1.924052,
+        0.911618
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "sha256": "64f8ad75f1094144ebc01bf7c36a8aee8415c3ae1aadc98c90d0fda1d7edfb13"
+    },
+    "mode": "tripo",
+    "node": "Edit_Sofa",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-sofa.glb",
+    "rawSha256": "64f8ad75f1094144ebc01bf7c36a8aee8415c3ae1aadc98c90d0fda1d7edfb13",
+    "scale": [
+      3.044443,
+      3.36399,
+      3.939748
+    ],
+    "sha256": "68d5f022e1d465fe81d5365478b1d112ecff8b2c6f112d23924d574a5fe5d907",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -1.571944,
+        0.0045,
+        -1.019902
+      ],
+      [
+        1.472499,
+        1.924052,
+        0.911618
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {
+      "rotation": [
+        0,
+        -0.13211263716220856,
+        0,
+        0.9912347197532654
+      ],
+      "scale": [
+        1.2399998903274536,
+        1,
+        1
+      ],
+      "translation": [
+        -0.8899999856948853,
+        0,
+        -3.115000009536743
+      ]
+    }
+  },
+  "prop-steeldoor": {
+    "bounds": [
+      [
+        -2.654723,
+        -0.031551,
+        -0.13277
+      ],
+      [
+        2.938471,
+        6.081937,
+        0.291313
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_SteelDoor",
+    "nodes": 14,
+    "sha256": "29e840b647f48f4e336dee7e43f49e4fe84ff35d9c2eea689e67911cce666a88",
+    "source": "media/f8f3962906ea79a0376ceee8fda6c3edeec7da0502f070cd0c12e23c0cf26c5a.glb",
+    "sourceBounds": [
+      [
+        -2.654723,
+        -0.031551,
+        -0.13277
+      ],
+      [
+        2.938471,
+        6.081937,
+        0.291313
+      ]
+    ],
+    "sourceScene": "p04a",
+    "transform": {
+      "rotation": [
+        0,
+        0.4960120618343353,
+        0,
+        0.8683156371116638
+      ],
+      "translation": [
+        -3.01200008392334,
+        0,
+        1.8259999752044678
+      ]
+    }
+  },
+  "prop-stocking": {
+    "bounds": [
+      [
+        -0.528821,
+        -0.522687,
+        -0.262899
+      ],
+      [
+        0.350487,
+        0.902,
+        0.285898
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "scale": [
+        1.099,
+        1,
+        1.171
+      ],
+      "sha256": "f6e05e595e1ba55743011941c87179d366aff6f5724ab1b2876ebbcbb8351134"
+    },
+    "mode": "tripo",
+    "node": "Edit_Stocking",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-stocking.glb",
+    "rawSha256": "f6e05e595e1ba55743011941c87179d366aff6f5724ab1b2876ebbcbb8351134",
+    "scale": [
+      1.033915,
+      1.424687,
+      0.9594
+    ],
+    "sha256": "19cc4d266a1e4c9a0112256f18099b5bffc29504eeb93515a61d0bcf03c83c20",
+    "source": "media/0ee9e5558ea7cd726c0f621ad9d9ad0c0b897a05ded37c6187bbe98ea840a562.glb",
+    "sourceBounds": [
+      [
+        -0.489216,
+        -0.522687,
+        -0.222829
+      ],
+      [
+        0.310882,
+        0.902,
+        0.245828
+      ]
+    ],
+    "sourceScene": "p02a",
+    "transform": {
+      "rotation": [
+        0.001319357892498374,
+        -0.01895299181342125,
+        -0.06943152844905853,
+        0.9974057674407959
+      ],
+      "scale": [
+        0.5830000638961792,
+        0.5829999446868896,
+        0.5830000042915344
+      ],
+      "translation": [
+        -2.321000099182129,
+        1.437999963760376,
+        -1.6410000324249268
+      ]
+    }
+  },
+  "prop-stool": {
+    "bounds": [
+      [
+        -1.345629,
+        0.054852,
+        -0.54367
+      ],
+      [
+        -0.068028,
+        1.033995,
+        0.329848
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "stool",
+      "sha256": "0881a6f786a64f04752c87c81090f82f539a26c471db7ce0d9b02a06e8d36b12"
+    },
+    "mode": "tripo",
+    "node": "Edit_Stool",
+    "nodes": 3,
+    "raw": "tripo/raw/prop-stool.glb",
+    "rawSha256": "0881a6f786a64f04752c87c81090f82f539a26c471db7ce0d9b02a06e8d36b12",
+    "scale": [
+      1.277601,
+      1.228164,
+      1.090999
+    ],
+    "sha256": "f74be6ab642f74b5d93412959be4bd470a5d128a57fb4f96adcdd1661fa0758f",
+    "source": "media/d381ae9667c4fc27a03166b7713be80a02acfd97154c6bd9bf8a02a927cdf98d.glb",
+    "sourceBounds": [
+      [
+        -1.345629,
+        0.054852,
+        -0.54367
+      ],
+      [
+        -0.068028,
+        1.033995,
+        0.329848
+      ]
+    ],
+    "sourceScene": "s09",
+    "transform": {}
+  },
+  "prop-track": {
+    "bounds": [
+      [
+        -5.9945,
+        -0.021384,
+        -0.474
+      ],
+      [
+        5.9945,
+        0.06,
+        0.474
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Track",
+    "nodes": 75,
+    "sha256": "c648f95091f85b74b26892c35f4ce82ef16d05c52486fcd4ad19a7c4315e61ff",
+    "source": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+    "sourceBounds": [
+      [
+        -5.9945,
+        -0.021384,
+        -0.474
+      ],
+      [
+        5.9945,
+        0.06,
+        0.474
+      ]
+    ],
+    "sourceScene": "p05b1",
+    "transform": {
+      "rotation": [
+        0,
+        -0.0319945402443409,
+        0,
+        0.9994880557060242
+      ],
+      "scale": [
+        0.7960000038146973,
+        0.7960000038146973,
+        0.7960000038146973
+      ],
+      "translation": [
+        0,
+        0,
+        -0.6779999732971191
+      ]
+    }
+  },
+  "prop-train": {
+    "bounds": [
+      [
+        -1.186598,
+        0.06,
+        -0.466574
+      ],
+      [
+        2.771131,
+        2.234116,
+        0.466574
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "train",
+      "fit": "local",
+      "sha256": "81b71a02036d8c9d0dc0f9e947f021a4c9f62fccfc7f965b2ca252239cb89e0a"
+    },
+    "mode": "tripo",
+    "node": "Edit_Train",
+    "nodes": 58,
+    "raw": "tripo/raw/prop-train.glb",
+    "rawSha256": "81b71a02036d8c9d0dc0f9e947f021a4c9f62fccfc7f965b2ca252239cb89e0a",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sha256": "7d768ab2c14c5abb01f3dd44833476f530860ccaf9fb8b7c3ee963138a162766",
+    "source": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+    "sourceBounds": [
+      [
+        -1.280427,
+        0.055617,
+        -0.511
+      ],
+      [
+        2.784925,
+        2.234116,
+        0.519
+      ]
+    ],
+    "sourceScene": "p05b1",
+    "transform": {}
+  },
+  "prop-treeline": {
+    "bounds": [
+      [
+        -7.648389,
+        -0.067912,
+        -6.298703
+      ],
+      [
+        -2.652383,
+        5.580049,
+        2.157444
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_TreeLine",
+    "nodes": 10,
+    "sha256": "81db7043a976fadda30bcd0b4ccb6e95997d79b134c6ece3560f2434dfb33383",
+    "source": "media/25773a0b939f90b657da04fc3dbbb746725845c93e870688494939fbacee6910.glb",
+    "sourceBounds": [
+      [
+        -7.648389,
+        -0.067912,
+        -6.298703
+      ],
+      [
+        -2.652383,
+        5.580049,
+        2.157444
+      ]
+    ],
+    "sourceScene": "p01b",
+    "transform": {}
+  },
+  "prop-wagon": {
+    "bounds": [
+      [
+        -0.993,
+        -0.264172,
+        -0.515
+      ],
+      [
+        0.708977,
+        0.521318,
+        0.515
+      ]
+    ],
+    "externalChildren": [
+      "Edit_Glove",
+      "Edit_Glove.001"
+    ],
+    "fitting": {
+      "adapt": "wagon",
+      "sha256": "6cfeb293ba2df9073c00f94c3d5c90bbda4d67db126ba21a97885e0c3f1fd889"
+    },
+    "mode": "tripo",
+    "node": "Edit_Wagon",
+    "nodes": 5,
+    "raw": "tripo/raw/prop-wagon.glb",
+    "rawSha256": "6cfeb293ba2df9073c00f94c3d5c90bbda4d67db126ba21a97885e0c3f1fd889",
+    "scale": [
+      1.701609,
+      1.850293,
+      1.731355
+    ],
+    "sha256": "5ef9d7cc57a5d186830f155bf7744c2e7c86be050f7779a19d55fe36dffe9170",
+    "source": "media/5c99827a438373850b07cc78a2670f0ac11288e1676b30d652bb345792a69d63.glb",
+    "sourceBounds": [
+      [
+        -0.993,
+        -0.264172,
+        -0.515
+      ],
+      [
+        0.708609,
+        0.494448,
+        0.515
+      ]
+    ],
+    "sourceScene": "p05b1",
+    "transform": {
+      "translation": [
+        1.794000267982483,
+        0.3189999461174011,
+        0
+      ]
+    }
+  },
+  "prop-wind": {
+    "bounds": [
+      [
+        -0.472,
+        0.015,
+        -0.472
+      ],
+      [
+        0.472,
+        1.586,
+        0.472
+      ]
+    ],
+    "externalChildren": [],
+    "fitting": {
+      "adapt": "wind",
+      "sha256": "faaaf5712c5597df790655ac9765e9a6b3c91a5045018f47e4466cb34b5e58b5"
+    },
+    "mode": "tripo",
+    "node": "Edit_Wind",
+    "nodes": 4,
+    "raw": "tripo/raw/prop-wind.glb",
+    "rawSha256": "faaaf5712c5597df790655ac9765e9a6b3c91a5045018f47e4466cb34b5e58b5",
+    "scale": [
+      1.434341,
+      1.571,
+      1.505841
+    ],
+    "sha256": "b8ab5afd618d25a2ff14d34ee1a14b67f8095a1afa6dcd55b751e9506455ed26",
+    "source": "media/f1ca0066ac6a148108addb06c8b03e1c588b91c04c1d805dcd79558f29e9d3dd.glb",
+    "sourceBounds": [
+      [
+        -0.472,
+        0.015,
+        -0.472
+      ],
+      [
+        0.472,
+        1.586,
+        0.472
+      ]
+    ],
+    "sourceScene": "p05b2",
+    "transform": {
+      "translation": [
+        0.722000002861023,
+        0.49399998784065247,
+        -0.1509999930858612
+      ]
+    }
+  },
+  "prop-wish": {
+    "bounds": [
+      [
+        -1.056241,
+        -0.036716,
+        -0.508318
+      ],
+      [
+        1.071447,
+        0.040658,
+        0.515489
+      ]
+    ],
+    "externalChildren": [],
+    "mode": "detail",
+    "node": "Edit_Wish",
+    "nodes": 10,
+    "sha256": "41a1d8deb25626e69b20f3a9e243dcbcaf6fa461204977edd8c79b5ca36c2a05",
+    "source": "media/0ee9e5558ea7cd726c0f621ad9d9ad0c0b897a05ded37c6187bbe98ea840a562.glb",
+    "sourceBounds": [
+      [
+        -1.0515,
+        -0.036716,
+        -0.508318
+      ],
+      [
+        1.071447,
+        0.040658,
+        0.515489
+      ]
+    ],
+    "sourceScene": "p02a",
+    "transform": {
+      "rotation": [
+        0,
+        -0.09834082424640656,
+        0,
+        0.9951528906822205
+      ],
+      "translation": [
+        0.1679999977350235,
+        0.026000000536441803,
+        0.3840000033378601
+      ]
+    }
+  }
+}

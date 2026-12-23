@@ -1,0 +1,63 @@
+{
+  "p01b": {
+    "Edit_Satchel": {
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "translation": [
+        -0.353,
+        0,
+        -0.205
+      ]
+    },
+    "Edit_Cat": {
+      "translation": [
+        0,
+        0.02435,
+        0.03
+      ]
+    }
+  },
+  "p03c": {
+    "Edit_Satchel": {
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "translation": [
+        -0.353,
+        0,
+        -0.205
+      ]
+    }
+  },
+  "p03c-write": {
+    "Edit_Satchel": {
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "translation": [
+        -0.353,
+        0,
+        -0.205
+      ]
+    }
+  },
+  "p06a": {
+    "Edit_Cat": {
+      "translation": [
+        0,
+        0.01132,
+        0.03
+      ]
+    }
+  }
+}

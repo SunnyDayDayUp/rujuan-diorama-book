@@ -1,0 +1,1209 @@
+{
+  "summary": {
+    "sangetsuki": {
+      "MiB": {
+        "median": 21.91,
+        "peak": 98.09,
+        "at": "riverside"
+      },
+      "primitives": {
+        "median": 131,
+        "peak": 1051,
+        "at": "golden-years"
+      },
+      "triangles": {
+        "median": 798982,
+        "peak": 1488792,
+        "at": "golden-years"
+      },
+      "uniqueTriangles": {
+        "median": 798982,
+        "peak": 1488792,
+        "at": "golden-years"
+      },
+      "rgbaMiB": {
+        "median": 1.56,
+        "peak": 13.06,
+        "at": "golden-years"
+      },
+      "capped2048MiB": {
+        "median": 1.56,
+        "peak": 13.06,
+        "at": "golden-years"
+      },
+      "capped1024MiB": {
+        "median": 1.56,
+        "peak": 13.06,
+        "at": "golden-years"
+      }
+    },
+    "snowAPK": {
+      "MiB": {
+        "median": 35.55,
+        "peak": 80.62,
+        "at": "cloud"
+      },
+      "primitives": {
+        "median": 502.5,
+        "peak": 1477,
+        "at": "roof"
+      },
+      "triangles": {
+        "median": 896142.5,
+        "peak": 2334759,
+        "at": "cloud"
+      },
+      "uniqueTriangles": {
+        "median": 889040.0,
+        "peak": 2334759,
+        "at": "cloud"
+      },
+      "rgbaMiB": {
+        "median": 13.850000000000001,
+        "peak": 21.38,
+        "at": "roof"
+      },
+      "capped2048MiB": {
+        "median": 13.850000000000001,
+        "peak": 21.38,
+        "at": "roof"
+      },
+      "capped1024MiB": {
+        "median": 12.120000000000001,
+        "peak": 19.65,
+        "at": "roof"
+      }
+    },
+    "newShots": {
+      "MiB": {
+        "median": 19.99,
+        "peak": 36.72,
+        "at": "p01b"
+      },
+      "primitives": {
+        "median": 812,
+        "peak": 2606,
+        "at": "p05b3"
+      },
+      "triangles": {
+        "median": 538219,
+        "peak": 1414491,
+        "at": "p05a"
+      },
+      "uniqueTriangles": {
+        "median": 347035,
+        "peak": 660344,
+        "at": "p01b"
+      },
+      "rgbaMiB": {
+        "median": 141.18,
+        "peak": 292.96,
+        "at": "p01b"
+      },
+      "capped2048MiB": {
+        "median": 102.96,
+        "peak": 196.96,
+        "at": "p01b"
+      },
+      "capped1024MiB": {
+        "median": 31.2,
+        "peak": 51.23,
+        "at": "p01b"
+      }
+    }
+  },
+  "sangetsuki": {
+    "dictation": {
+      "bytes": 13366360,
+      "MiB": 12.75,
+      "nodes": 260,
+      "primitives": 131,
+      "triangles": 467308,
+      "uniqueTriangles": 467308,
+      "images": 2,
+      "rgbaMiB": 1.5,
+      "capped2048MiB": 1.5,
+      "capped1024MiB": 1.5,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "translation": 38,
+        "rotation": 38,
+        "scale": 60
+      },
+      "sha256": "6c87ad4f2b49af57ed5342e77775992a09ea356fecc2d1ae27583ef65be568fa"
+    },
+    "eastbound": {
+      "bytes": 66419740,
+      "MiB": 63.34,
+      "nodes": 432,
+      "primitives": 213,
+      "triangles": 1103731,
+      "uniqueTriangles": 1103731,
+      "images": 3,
+      "rgbaMiB": 5.5,
+      "capped2048MiB": 5.5,
+      "capped1024MiB": 5.5,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "rotation": 17,
+        "translation": 12,
+        "scale": 10
+      },
+      "sha256": "35d53a723ed3e2a13e39b2adf2e81c8d2d3b82e8c5233ec7a936ac4e6e9dbb3a"
+    },
+    "farewell": {
+      "bytes": 22642072,
+      "MiB": 21.59,
+      "nodes": 666,
+      "primitives": 450,
+      "triangles": 1056432,
+      "uniqueTriangles": 1056432,
+      "images": 2,
+      "rgbaMiB": 1.5,
+      "capped2048MiB": 1.5,
+      "capped1024MiB": 1.5,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "translation": 96,
+        "rotation": 96,
+        "scale": 398
+      },
+      "sha256": "1c2ee65b3c3207d3342f5fab47664986fc098e9dbd939861beb185f2eac529a4"
+    },
+    "golden-years": {
+      "bytes": 96005132,
+      "MiB": 91.56,
+      "nodes": 1756,
+      "primitives": 1051,
+      "triangles": 1488792,
+      "uniqueTriangles": 1488792,
+      "images": 5,
+      "rgbaMiB": 13.06,
+      "capped2048MiB": 13.06,
+      "capped1024MiB": 13.06,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "translation": 349,
+        "rotation": 349,
+        "scale": 591
+      },
+      "sha256": "65709e3712afcbac58d4a20e75e6b90cb430fc44645cd3088f7dfcc09849cd13"
+    },
+    "night-eyes": {
+      "bytes": 69331784,
+      "MiB": 66.12,
+      "nodes": 34,
+      "primitives": 16,
+      "triangles": 798982,
+      "uniqueTriangles": 798982,
+      "images": 4,
+      "rgbaMiB": 2.11,
+      "capped2048MiB": 2.11,
+      "capped1024MiB": 2.11,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "scale": 2,
+        "translation": 1
+      },
+      "sha256": "a0f86e22a799a0f383212a4f549014d7b1f6d6c201f623476e3d7ca3b1ad374b"
+    },
+    "night-road": {
+      "bytes": 22978992,
+      "MiB": 21.91,
+      "nodes": 518,
+      "primitives": 392,
+      "triangles": 1115552,
+      "uniqueTriangles": 1115552,
+      "images": 3,
+      "rgbaMiB": 1.56,
+      "capped2048MiB": 1.56,
+      "capped1024MiB": 1.56,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "translation": 5,
+        "rotation": 5,
+        "scale": 325
+      },
+      "sha256": "43ff97b7ef2c8dddea53bb36509e1867932fad63f8ec074302b398b1e4e57d20"
+    },
+    "old-friend": {
+      "bytes": 12849504,
+      "MiB": 12.25,
+      "nodes": 243,
+      "primitives": 116,
+      "triangles": 460482,
+      "uniqueTriangles": 460482,
+      "images": 2,
+      "rgbaMiB": 1.5,
+      "capped2048MiB": 1.5,
+      "capped1024MiB": 1.5,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "rotation": 21,
+        "scale": 6,
+        "translation": 1
+      },
+      "sha256": "0565aa27d695074281f64ce20325214a49e33dfad460356abecaadd0f1e38800"
+    },
+    "pearl": {
+      "bytes": 12992852,
+      "MiB": 12.39,
+      "nodes": 248,
+      "primitives": 120,
+      "triangles": 457032,
+      "uniqueTriangles": 457032,
+      "images": 2,
+      "rgbaMiB": 1.5,
+      "capped2048MiB": 1.5,
+      "capped1024MiB": 1.5,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "rotation": 6,
+        "translation": 1,
+        "scale": 10
+      },
+      "sha256": "25ab3d5685b6046935caf316d9f8d47bdeb4f436b8e3ebc69ab9e40975a6d804"
+    },
+    "riverside": {
+      "bytes": 102852720,
+      "MiB": 98.09,
+      "nodes": 162,
+      "primitives": 80,
+      "triangles": 1133364,
+      "uniqueTriangles": 1133364,
+      "images": 4,
+      "rgbaMiB": 2.5,
+      "capped2048MiB": 2.5,
+      "capped1024MiB": 2.5,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "rotation": 16,
+        "translation": 23,
+        "scale": 11
+      },
+      "sha256": "4c09f24d71df6019fab60a0d673b32495a0dabc2dd9032b0f90eba4fe283454b"
+    },
+    "rustle": {
+      "bytes": 13040884,
+      "MiB": 12.44,
+      "nodes": 239,
+      "primitives": 115,
+      "triangles": 458332,
+      "uniqueTriangles": 458332,
+      "images": 2,
+      "rgbaMiB": 1.5,
+      "capped2048MiB": 1.5,
+      "capped1024MiB": 1.5,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "translation": 41,
+        "rotation": 41,
+        "scale": 50
+      },
+      "sha256": "06888a0de1962118579336205d95d73425d78fbf6d7d422887988fa61096abc3"
+    },
+    "unsent": {
+      "bytes": 52921404,
+      "MiB": 50.47,
+      "nodes": 613,
+      "primitives": 301,
+      "triangles": 505990,
+      "uniqueTriangles": 505990,
+      "images": 3,
+      "rgbaMiB": 4.25,
+      "capped2048MiB": 4.25,
+      "capped1024MiB": 4.25,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [
+        "Scene"
+      ],
+      "channels": {
+        "translation": 72,
+        "rotation": 72,
+        "scale": 72
+      },
+      "sha256": "ac7ad234b01dbb0ec941197c250da6556584fd29e197d9d1e8baf47a8d3b84b2"
+    }
+  },
+  "snowAPK": {
+    "roof": {
+      "bytes": 43260488,
+      "MiB": 41.26,
+      "nodes": 1134,
+      "primitives": 1477,
+      "triangles": 1247991,
+      "uniqueTriangles": 1124608,
+      "images": 13,
+      "rgbaMiB": 21.38,
+      "capped2048MiB": 21.38,
+      "capped1024MiB": 19.65,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "da721cb1511c40fd5c53266db318761fa0dc0493f9c04898f56c5d9226a068d0"
+    },
+    "sock": {
+      "bytes": 25560488,
+      "MiB": 24.38,
+      "nodes": 33,
+      "primitives": 326,
+      "triangles": 653472,
+      "uniqueTriangles": 653472,
+      "images": 7,
+      "rgbaMiB": 12.88,
+      "capped2048MiB": 12.88,
+      "capped1024MiB": 11.15,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "fc4096e5e5ffde28b31e3276ee5007afac26b788c2b280dda613d6db6229832e"
+    },
+    "post": {
+      "bytes": 46944932,
+      "MiB": 44.77,
+      "nodes": 59,
+      "primitives": 541,
+      "triangles": 1165297,
+      "uniqueTriangles": 1165297,
+      "images": 11,
+      "rgbaMiB": 16.45,
+      "capped2048MiB": 16.45,
+      "capped1024MiB": 14.72,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "0d1e0b386bfee161245ae4add668eff3e3d76f0b072e612dd8e7af4d53fb7feb"
+    },
+    "seal": {
+      "bytes": 24260064,
+      "MiB": 23.14,
+      "nodes": 26,
+      "primitives": 464,
+      "triangles": 647994,
+      "uniqueTriangles": 647994,
+      "images": 4,
+      "rgbaMiB": 10.32,
+      "capped2048MiB": 10.32,
+      "capped1024MiB": 8.59,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "e4ce494d0d8aa791b20c00d95e0152b3c9d5cc3473bd44d9ca55ad642444d88e"
+    },
+    "cloud": {
+      "bytes": 84534976,
+      "MiB": 80.62,
+      "nodes": 91,
+      "primitives": 938,
+      "triangles": 2334759,
+      "uniqueTriangles": 2334759,
+      "images": 6,
+      "rgbaMiB": 14.82,
+      "capped2048MiB": 14.82,
+      "capped1024MiB": 13.09,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "3f843de407161db6addc14e99aff4409bc86b952e0393b76ac0380f0ec1f4a0f"
+    },
+    "window": {
+      "bytes": 48826124,
+      "MiB": 46.56,
+      "nodes": 72,
+      "primitives": 660,
+      "triangles": 1138813,
+      "uniqueTriangles": 1138813,
+      "images": 9,
+      "rgbaMiB": 17.38,
+      "capped2048MiB": 17.38,
+      "capped1024MiB": 15.65,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "86dab49582c845f448c0bdd3201949320b909c340aee65956a70acc0d7f4a79d"
+    },
+    "reply": {
+      "bytes": 14426912,
+      "MiB": 13.76,
+      "nodes": 24,
+      "primitives": 332,
+      "triangles": 291632,
+      "uniqueTriangles": 291632,
+      "images": 4,
+      "rgbaMiB": 7.96,
+      "capped2048MiB": 7.96,
+      "capped1024MiB": 6.23,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "17a3ff0a63d27efbaf170c69bce0cfd13c2fca5983c7484363c1c6765a327a10"
+    },
+    "tree-extra": {
+      "bytes": 31290724,
+      "MiB": 29.84,
+      "nodes": 22,
+      "primitives": 173,
+      "triangles": 420387,
+      "uniqueTriangles": 420387,
+      "images": 4,
+      "rgbaMiB": 10.32,
+      "capped2048MiB": 10.32,
+      "capped1024MiB": 8.59,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "57ad6ca76b146498b1176a13a10b2037df2ad06910df3ac072b94f5fba42eb98"
+    }
+  },
+  "newShots": {
+    "p01a": {
+      "bytes": 30896760,
+      "MiB": 29.47,
+      "nodes": 405,
+      "primitives": 191,
+      "triangles": 713983,
+      "uniqueTriangles": 539694,
+      "images": 12,
+      "rgbaMiB": 231.96,
+      "capped2048MiB": 135.96,
+      "capped1024MiB": 38.23,
+      "images4K": 2,
+      "skinnedNodes": 36,
+      "clips": [
+        "Whisper"
+      ],
+      "channels": {
+        "translation": 13,
+        "rotation": 7,
+        "scale": 4,
+        "weights": 1
+      },
+      "sha256": "849b4b67f5c04e063293ba4b63f14ac4958c884eda6823233f992e11fc82acb4"
+    },
+    "p01b": {
+      "bytes": 38506636,
+      "MiB": 36.72,
+      "nodes": 1352,
+      "primitives": 1166,
+      "triangles": 987997,
+      "uniqueTriangles": 660344,
+      "images": 13,
+      "rgbaMiB": 292.96,
+      "capped2048MiB": 196.96,
+      "capped1024MiB": 51.23,
+      "images4K": 2,
+      "skinnedNodes": 42,
+      "clips": [],
+      "channels": {},
+      "sha256": "82a04db2cbd04e1153fc4724a5e931c7ee8d7c8f680b8d431637a3fe49c67672"
+    },
+    "p01c": {
+      "bytes": 26280432,
+      "MiB": 25.06,
+      "nodes": 1021,
+      "primitives": 832,
+      "triangles": 563301,
+      "uniqueTriangles": 398777,
+      "images": 11,
+      "rgbaMiB": 215.52,
+      "capped2048MiB": 119.52,
+      "capped1024MiB": 33.79,
+      "images4K": 2,
+      "skinnedNodes": 38,
+      "clips": [],
+      "channels": {},
+      "sha256": "419ffc5eb226c6cd2d28dc7fba54cb4a13cc014f1a1442684c8b8cc0243902b0"
+    },
+    "p02a": {
+      "bytes": 23343248,
+      "MiB": 22.26,
+      "nodes": 919,
+      "primitives": 795,
+      "triangles": 548278,
+      "uniqueTriangles": 397463,
+      "images": 11,
+      "rgbaMiB": 167.52,
+      "capped2048MiB": 119.52,
+      "capped1024MiB": 33.79,
+      "images4K": 1,
+      "skinnedNodes": 37,
+      "clips": [],
+      "channels": {},
+      "sha256": "d4f8aabd7f47822ccaf647ff9301217c40a255f718ce888169c906ee2a2ea4f6"
+    },
+    "p02b": {
+      "bytes": 26259720,
+      "MiB": 25.04,
+      "nodes": 591,
+      "primitives": 423,
+      "triangles": 484873,
+      "uniqueTriangles": 444450,
+      "images": 8,
+      "rgbaMiB": 185.93,
+      "capped2048MiB": 89.93,
+      "capped1024MiB": 28.2,
+      "images4K": 2,
+      "skinnedNodes": 38,
+      "clips": [],
+      "channels": {},
+      "sha256": "e9c393186bcb14d95c4731215c6b171f28232fa3532c0e8124eba71432fa0373"
+    },
+    "p03a": {
+      "bytes": 19271936,
+      "MiB": 18.38,
+      "nodes": 838,
+      "primitives": 724,
+      "triangles": 506513,
+      "uniqueTriangles": 327462,
+      "images": 8,
+      "rgbaMiB": 119.52,
+      "capped2048MiB": 71.52,
+      "capped1024MiB": 21.79,
+      "images4K": 1,
+      "skinnedNodes": 37,
+      "clips": [],
+      "channels": {},
+      "sha256": "3e3e9c1099cec7e0ffad349aa485596f0ec0586b06c5d878c09cabe7a9b8bc3e"
+    },
+    "p03b": {
+      "bytes": 18981656,
+      "MiB": 18.1,
+      "nodes": 691,
+      "primitives": 591,
+      "triangles": 420474,
+      "uniqueTriangles": 307249,
+      "images": 8,
+      "rgbaMiB": 122.49,
+      "capped2048MiB": 74.49,
+      "capped1024MiB": 24.76,
+      "images4K": 1,
+      "skinnedNodes": 37,
+      "clips": [],
+      "channels": {},
+      "sha256": "e818d0a21510eb8cf1ded68e2ec246d44e03e9993f231a7963d9e02e204870ef"
+    },
+    "p03c": {
+      "bytes": 24162500,
+      "MiB": 23.04,
+      "nodes": 993,
+      "primitives": 805,
+      "triangles": 536666,
+      "uniqueTriangles": 359533,
+      "images": 9,
+      "rgbaMiB": 183.96,
+      "capped2048MiB": 87.96,
+      "capped1024MiB": 26.23,
+      "images4K": 2,
+      "skinnedNodes": 39,
+      "clips": [],
+      "channels": {},
+      "sha256": "bd02ded5d0c0d51577d69d28f1b5c9c8c964a42bc84d66a9fb6442fa9a388a59"
+    },
+    "p03c-write": {
+      "bytes": 24146756,
+      "MiB": 23.03,
+      "nodes": 1001,
+      "primitives": 812,
+      "triangles": 536239,
+      "uniqueTriangles": 358950,
+      "images": 9,
+      "rgbaMiB": 183.96,
+      "capped2048MiB": 87.96,
+      "capped1024MiB": 26.23,
+      "images4K": 2,
+      "skinnedNodes": 39,
+      "clips": [],
+      "channels": {},
+      "sha256": "8f63a10aae393567e08ff9b8d83bdbf8cac3039ce353d7c2c7418bb9086e523e"
+    },
+    "p04a": {
+      "bytes": 21088960,
+      "MiB": 20.11,
+      "nodes": 846,
+      "primitives": 740,
+      "triangles": 400208,
+      "uniqueTriangles": 374688,
+      "images": 8,
+      "rgbaMiB": 164.96,
+      "capped2048MiB": 116.96,
+      "capped1024MiB": 31.23,
+      "images4K": 1,
+      "skinnedNodes": 72,
+      "clips": [],
+      "channels": {},
+      "sha256": "5e1b7207ba118a62a7e8f9b39dbd312ca3e69f777a1f067d452c42ac787e3886"
+    },
+    "p04b": {
+      "bytes": 14949012,
+      "MiB": 14.26,
+      "nodes": 767,
+      "primitives": 724,
+      "triangles": 356672,
+      "uniqueTriangles": 306764,
+      "images": 8,
+      "rgbaMiB": 104.93,
+      "capped2048MiB": 104.93,
+      "capped1024MiB": 31.2,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "4746f99f838eb25011977f43b1cecdfbb4662cd718e4ad0a2477d07fd173b02c"
+    },
+    "p04c": {
+      "bytes": 17024620,
+      "MiB": 16.24,
+      "nodes": 1478,
+      "primitives": 1092,
+      "triangles": 1256814,
+      "uniqueTriangles": 347035,
+      "images": 9,
+      "rgbaMiB": 120.93,
+      "capped2048MiB": 120.93,
+      "capped1024MiB": 35.2,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "070397294e3de0de34334b817e72f127c47f6a616d3ce9bc3aa927eb60706889"
+    },
+    "p05a": {
+      "bytes": 28562860,
+      "MiB": 27.24,
+      "nodes": 1677,
+      "primitives": 1144,
+      "triangles": 1414491,
+      "uniqueTriangles": 477065,
+      "images": 11,
+      "rgbaMiB": 278.96,
+      "capped2048MiB": 134.96,
+      "capped1024MiB": 37.23,
+      "images4K": 3,
+      "skinnedNodes": 52,
+      "clips": [
+        "FeltIdle"
+      ],
+      "channels": {
+        "weights": 5
+      },
+      "sha256": "51f1e07fc3f3a070abd1bd3a89618b8a89538c8a6af6d6a55874b65b626c4dff"
+    },
+    "p05b1": {
+      "bytes": 17210264,
+      "MiB": 16.41,
+      "nodes": 2288,
+      "primitives": 2216,
+      "triangles": 710900,
+      "uniqueTriangles": 251850,
+      "images": 12,
+      "rgbaMiB": 111.43,
+      "capped2048MiB": 111.43,
+      "capped1024MiB": 37.7,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "2230bff4428c8817c331f871e59412b6632db1bcd9b95c0c32dbf793030c452c"
+    },
+    "p05b2": {
+      "bytes": 19533936,
+      "MiB": 18.63,
+      "nodes": 2305,
+      "primitives": 2237,
+      "triangles": 567387,
+      "uniqueTriangles": 311315,
+      "images": 13,
+      "rgbaMiB": 127.43,
+      "capped2048MiB": 127.43,
+      "capped1024MiB": 41.7,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "149e4364e5724ec7968983d6bd9cf98237f4b9e6f6f19587e0e31d221c3e0106"
+    },
+    "p05b3": {
+      "bytes": 16023324,
+      "MiB": 15.28,
+      "nodes": 2659,
+      "primitives": 2606,
+      "triangles": 549905,
+      "uniqueTriangles": 243069,
+      "images": 10,
+      "rgbaMiB": 79.43,
+      "capped2048MiB": 79.43,
+      "capped1024MiB": 29.7,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "3c5680e5686f549bd9ff53e9ab4c6e6c2dd1732536693d91fbf5d00ac081fc20"
+    },
+    "p05b4": {
+      "bytes": 24582204,
+      "MiB": 23.44,
+      "nodes": 1250,
+      "primitives": 1144,
+      "triangles": 738083,
+      "uniqueTriangles": 429158,
+      "images": 10,
+      "rgbaMiB": 196.96,
+      "capped2048MiB": 148.96,
+      "capped1024MiB": 39.23,
+      "images4K": 1,
+      "skinnedNodes": 72,
+      "clips": [],
+      "channels": {},
+      "sha256": "93ec688612b1df8964edf2b23038e3de396aa46d9acb3d906e6f39a202df0d0d"
+    },
+    "p05b5": {
+      "bytes": 13785536,
+      "MiB": 13.15,
+      "nodes": 1176,
+      "primitives": 1098,
+      "triangles": 538219,
+      "uniqueTriangles": 222734,
+      "images": 4,
+      "rgbaMiB": 88.93,
+      "capped2048MiB": 40.93,
+      "capped1024MiB": 15.2,
+      "images4K": 1,
+      "skinnedNodes": 55,
+      "clips": [],
+      "channels": {},
+      "sha256": "1d4054b93a929e2fad53d2659a02e7878f41e78c0050ea36025677a3ec103e84"
+    },
+    "p06a": {
+      "bytes": 23189032,
+      "MiB": 22.11,
+      "nodes": 1105,
+      "primitives": 1059,
+      "triangles": 648765,
+      "uniqueTriangles": 367788,
+      "images": 10,
+      "rgbaMiB": 196.96,
+      "capped2048MiB": 148.96,
+      "capped1024MiB": 39.23,
+      "images4K": 1,
+      "skinnedNodes": 0,
+      "clips": [
+        "FeltIdle"
+      ],
+      "channels": {
+        "weights": 1
+      },
+      "sha256": "d330c39215e28f6aebd649194fdeb07707f026ed756c527f5decdfbf2ddf9539"
+    },
+    "p06b1": {
+      "bytes": 10680240,
+      "MiB": 10.19,
+      "nodes": 648,
+      "primitives": 608,
+      "triangles": 264150,
+      "uniqueTriangles": 156994,
+      "images": 7,
+      "rgbaMiB": 75.18,
+      "capped2048MiB": 75.18,
+      "capped1024MiB": 25.45,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "497cc6bd979c9a2c7dc633a65e1d425a3a24fa89c55bfaf2f71f8865e4cef4a4"
+    },
+    "p06b2": {
+      "bytes": 20959552,
+      "MiB": 19.99,
+      "nodes": 702,
+      "primitives": 601,
+      "triangles": 429763,
+      "uniqueTriangles": 307902,
+      "images": 10,
+      "rgbaMiB": 141.18,
+      "capped2048MiB": 93.18,
+      "capped1024MiB": 31.45,
+      "images4K": 1,
+      "skinnedNodes": 37,
+      "clips": [],
+      "channels": {},
+      "sha256": "6379c17e605572133be01d15e57950a5f6ee1cb3a5436b60360d378dd1fa3fd5"
+    },
+    "p06b3": {
+      "bytes": 19633220,
+      "MiB": 18.72,
+      "nodes": 1045,
+      "primitives": 934,
+      "triangles": 518516,
+      "uniqueTriangles": 324424,
+      "images": 8,
+      "rgbaMiB": 134.52,
+      "capped2048MiB": 86.52,
+      "capped1024MiB": 24.79,
+      "images4K": 1,
+      "skinnedNodes": 37,
+      "clips": [],
+      "channels": {},
+      "sha256": "9f5a2f0dfc17b1b38cb0034f749568f04bec5bb8398a3fd26a51c99fd111c424"
+    },
+    "p06c1": {
+      "bytes": 26234036,
+      "MiB": 25.02,
+      "nodes": 651,
+      "primitives": 482,
+      "triangles": 532423,
+      "uniqueTriangles": 447872,
+      "images": 8,
+      "rgbaMiB": 167.52,
+      "capped2048MiB": 71.52,
+      "capped1024MiB": 21.79,
+      "images4K": 2,
+      "skinnedNodes": 92,
+      "clips": [],
+      "channels": {},
+      "sha256": "1e448f9c1f2c200e893e07220ae401d8e58e858907c529191a132f22efc6130d"
+    },
+    "p07a": {
+      "bytes": 13083668,
+      "MiB": 12.48,
+      "nodes": 821,
+      "primitives": 780,
+      "triangles": 298117,
+      "uniqueTriangles": 254057,
+      "images": 7,
+      "rgbaMiB": 100.96,
+      "capped2048MiB": 100.96,
+      "capped1024MiB": 27.23,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "20a12041b57fc7a57fa71c547a80b58c58dbc4ce7168a0c9c1046edf60311dbd"
+    },
+    "p07b": {
+      "bytes": 14484164,
+      "MiB": 13.81,
+      "nodes": 818,
+      "primitives": 782,
+      "triangles": 301206,
+      "uniqueTriangles": 257146,
+      "images": 9,
+      "rgbaMiB": 102.96,
+      "capped2048MiB": 102.96,
+      "capped1024MiB": 29.23,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "724f5bee936a5b6da60ab0e28cf1bae2466c424532e01fad3c9cbadf20584532"
+    },
+    "p07c": {
+      "bytes": 15268080,
+      "MiB": 14.56,
+      "nodes": 2065,
+      "primitives": 2025,
+      "triangles": 567802,
+      "uniqueTriangles": 268554,
+      "images": 9,
+      "rgbaMiB": 102.96,
+      "capped2048MiB": 102.96,
+      "capped1024MiB": 29.23,
+      "images4K": 0,
+      "skinnedNodes": 0,
+      "clips": [],
+      "channels": {},
+      "sha256": "a779b098cdecdfe118a25ebcb6b7679bd137aa2ea447a802417d1ded2c16a1ae"
+    },
+    "p07d": {
+      "bytes": 36625360,
+      "MiB": 34.93,
+      "nodes": 1471,
+      "primitives": 1367,
+      "triangles": 715362,
+      "uniqueTriangles": 558994,
+      "images": 9,
+      "rgbaMiB": 180.96,
+      "capped2048MiB": 132.96,
+      "capped1024MiB": 35.23,
+      "images4K": 1,
+      "skinnedNodes": 72,
+      "clips": [],
+      "channels": {},
+      "sha256": "93c7432520aeeab9a2827234f464874b8fbcea398903f91f1f436d7f1f8c81f0"
+    }
+  },
+  "pages": {
+    "roof": [
+      "p01a",
+      "p01b",
+      "p01c"
+    ],
+    "sock": [
+      "p02a",
+      "p02b"
+    ],
+    "post": [
+      "p03a",
+      "p03b",
+      "p03c",
+      "p03c-write"
+    ],
+    "seal": [
+      "p04a",
+      "p04b",
+      "p04c"
+    ],
+    "cloud": [
+      "p05a",
+      "p05b1",
+      "p05b2",
+      "p05b3",
+      "p05b4",
+      "p05b5"
+    ],
+    "window": [
+      "p06a",
+      "p06b1",
+      "p06b2",
+      "p06b3",
+      "p06c1"
+    ],
+    "reply": [
+      "p07a",
+      "p07b",
+      "p07c"
+    ],
+    "tree-extra": [
+      "p07d"
+    ]
+  },
+  "castInShot": {
+    "p01a": [
+      "child",
+      "deskmate"
+    ],
+    "p01b": [
+      "child",
+      "deskmate"
+    ],
+    "p01c": [
+      "child",
+      "mother"
+    ],
+    "p02a": [
+      "child"
+    ],
+    "p02b": [
+      "child",
+      "mother"
+    ],
+    "p03a": [
+      "child"
+    ],
+    "p03b": [
+      "child"
+    ],
+    "p03c": [
+      "child",
+      "mother"
+    ],
+    "p03c-write": [
+      "child",
+      "mother"
+    ],
+    "p04a": [
+      "adult"
+    ],
+    "p04b": [],
+    "p04c": [],
+    "p05a": [
+      "courier",
+      "reindeer",
+      "santa"
+    ],
+    "p05b1": [],
+    "p05b2": [],
+    "p05b3": [],
+    "p05b4": [
+      "adult"
+    ],
+    "p05b5": [
+      "santa"
+    ],
+    "p06a": [
+      "cyclist"
+    ],
+    "p06b1": [],
+    "p06b2": [
+      "child"
+    ],
+    "p06b3": [
+      "child"
+    ],
+    "p06c1": [
+      "child",
+      "santa"
+    ],
+    "p07a": [],
+    "p07b": [],
+    "p07c": [],
+    "p07d": [
+      "adult"
+    ]
+  },
+  "combinedRgbaMiB": {
+    "roof": {
+      "8192": 522.52,
+      "2048": 378.52,
+      "1024": 100.79,
+      "512": 29.37
+    },
+    "sock": {
+      "8192": 251.49,
+      "2048": 155.49,
+      "1024": 45.76,
+      "512": 13.36
+    },
+    "post": {
+      "8192": 255.05,
+      "2048": 159.05,
+      "1024": 49.33,
+      "512": 16.93
+    },
+    "seal": {
+      "8192": 184.93,
+      "2048": 136.93,
+      "1024": 39.2,
+      "512": 9.8
+    },
+    "cloud": {
+      "8192": 607.43,
+      "2048": 415.43,
+      "1024": 113.7,
+      "512": 30.8
+    },
+    "window": {
+      "8192": 431.99,
+      "2048": 287.99,
+      "1024": 82.26,
+      "512": 23.36
+    },
+    "reply": {
+      "8192": 102.96,
+      "2048": 102.96,
+      "1024": 29.23,
+      "512": 8.81
+    },
+    "tree-extra": {
+      "8192": 180.96,
+      "2048": 132.96,
+      "1024": 35.23,
+      "512": 8.81
+    }
+  },
+  "castInPackagedSpreads": [],
+  "hilltop": {
+    "bytes": 48539376,
+    "MiB": 46.29,
+    "nodes": 473,
+    "primitives": 448,
+    "triangles": 2512583,
+    "uniqueTriangles": 589216,
+    "images": 20,
+    "rgbaMiB": 135.05,
+    "capped2048MiB": 111.05,
+    "capped1024MiB": 72.8,
+    "images4K": 1,
+    "skinnedNodes": 1,
+    "clips": [
+      "LookBack"
+    ],
+    "channels": {
+      "translation": 25,
+      "rotation": 25,
+      "scale": 2
+    },
+    "sha256": "51f566ca131f94d2c05f43915d1de787b2d261612043cc461a54cb9ed925515d"
+  },
+  "morphProbe": {
+    "p01a": {
+      "curves": 1,
+      "steps": 10,
+      "samples": 49,
+      "scaleTracks": 10,
+      "MiB": 32.1,
+      "allFramesMatched": true
+    },
+    "p05a": {
+      "curves": 5,
+      "steps": 7,
+      "samples": 73,
+      "scaleTracks": 35,
+      "MiB": 38.65,
+      "allFramesMatched": true
+    },
+    "p06a": {
+      "curves": 1,
+      "steps": 7,
+      "samples": 73,
+      "scaleTracks": 7,
+      "MiB": 23.89,
+      "allFramesMatched": true
+    }
+  },
+  "apk": {
+    "abi": [
+      "arm64-v8a"
+    ],
+    "bytes": 596160363,
+    "sha256": "069c59e4f96e9b88e75a974dcf837a669570ac5c0fc36c3f15bd961b1f43fbfb"
+  }
+}
