@@ -1,0 +1,13 @@
+{
+  "title": "圈圈羊毛纹理",
+  "kind": "texture",
+  "note": "1K 高度和 OpenGL 法线。预览使用肤色毛毡。",
+  "files": [
+    "wool_boucle_disp_1k.jpg",
+    "wool_boucle_nor_gl_1k.jpg"
+  ],
+  "preview": "preview.jpg",
+  "rank": 17,
+  "credit": "Wool Boucle · Rico Cilliers / colormass · Poly Haven · CC0",
+  "source": "https://polyhaven.com/a/wool_boucle"
+}

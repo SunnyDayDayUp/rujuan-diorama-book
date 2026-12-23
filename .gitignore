@@ -1,0 +1,46 @@
+__pycache__/
+.history/
+book.tmp
+studio/node_modules/
+studio/web/viewer.bundle.js
+studio/dist/
+*.blend1
+
+studio/web/four-scenes/player.js
+studio/web/night-road/player.js
+studio/web/unsent/player.js
+studio/web/eastbound/player.js
+
+# Local files and reproducible exports
+.DS_Store
+.env
+.env.*
+.pico-env.json
+*.keystore
+*.jks
+*.pem
+*.p12
+*.apk
+*.aab
+studio/output/
+stories/*/audio/voice/*/*.zip
+
+# Vibe Lab local publishing assets and state
+/assets/
+/.gradle/
+/.kotlin/
+/build/
+/local.properties
+.vibelab/
+/.idea/
+studio/web/window-snow/player.js
+
+# Rebuild local macOS rehearsal voices with pipeline/prepare_local_voices.py
+/stories/window-snow/voice/*.wav
+/stories/window-snow/snow-reader/voice/*.wav
+/stories/window-snow/workshop/assets/v[0-5].wav
+/stories/paper-boat/reader/narration/*.m4a
+
+# The handoff includes the existing rehearsal audio.
+!stories/window-snow/**/*.wav
+!stories/window-snow/**/*.m4a

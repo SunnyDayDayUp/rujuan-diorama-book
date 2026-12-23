@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一扇窗的雪 · 原画与两版渲染</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#193b37;font:14px/1.62 system-ui,"PingFang SC",sans-serif}
+header{background:linear-gradient(120deg,#122b2c,#23524b);color:#fff9e9;padding:26px 3vw 24px}
+h1,h2{font-family:"Songti SC",serif;margin:0}h1{font-size:clamp(28px,3vw,42px);letter-spacing:3px}h2{font-size:22px}
+.kicker{color:#e7c796;letter-spacing:2px;font-size:13px}.mean{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 9px}
+.mean div{background:#ffffff0e;border:1px solid #ffffff26;border-radius:6px;padding:7px 13px;font-variant-numeric:tabular-nums}
+.mean b{color:#ffdeb2}small{color:#c2d6d0}main{padding:0 3vw 40px}a,button{cursor:pointer;outline-offset:3px;font:inherit;color:inherit}
+a,button:not(.image){border:1px solid #ced7d0;background:#fffdfa;color:#20534b;padding:4px 9px;border-radius:5px;font-size:13px;text-decoration:none}
+a:hover,button:not(.image):hover,button[aria-pressed=true]{background:#245347;color:white}
+nav{padding:12px 3vw;background:#fffdf8ee;backdrop-filter:blur(9px);display:flex;gap:5px;flex-wrap:wrap;position:sticky;top:0;z-index:5;border-bottom:1px solid #dad8cc}
+article{scroll-margin-top:115px;padding:22px 0 19px;border-bottom:1px solid #d0d2c8}
+.title,.frames,figcaption{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.title span{color:#8d5336;white-space:nowrap;font-size:13px}.frames{align-items:stretch;margin-top:10px}
+figure{min-width:0;flex:1;margin:0;background:#142724;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+figcaption{font-size:14px;color:#fff3d9;background:#203d38;min-height:36px;padding:6px 12px;flex-wrap:wrap}
+.image{display:block;width:100%;padding:0;background:none;border:none;cursor:zoom-in;flex:1}
+img{display:block;object-fit:contain;width:100%}.image img{height:20.5vw}.gray img{filter:grayscale(1)}
+p{margin:10px 0 0;color:#556660}
+dialog{padding:13px;border:none;border-radius:9px;color:#efeadb;background:#122522;max-width:96vw}
+dialog img{width:min(1300px,91vw);height:78dvh;cursor:zoom-out}dialog::backdrop{background:#0f1f20dd}
+dialog .title{padding:10px 0 0}
+@media(max-width:1060px){nav{position:static}article{scroll-margin-top:0}figcaption{display:block}figcaption small{display:block}}
+@media(max-width:760px){.frames{flex-direction:column}.image img{height:auto}.title{flex-wrap:wrap}.mean div{font-size:12px}nav a{padding:3px 6px}}
+</style>
+<header><div class="kicker">入卷　·　圣诞特别篇　／　七跨页　·　@@N@@ 组场景　·　@@P@@ 个角色</div><h1>一扇窗的雪</h1>
+<div class="mean">@@MEAN@@</div>
+<small>场景等权平均，含补写旧稿。每张缩至 96 × 64，计算 RGB 加权亮度、HSV 饱和度和亮度低于 10% 的面积占比。点击图片放大，按左右键看相邻画面。</small></header>
+<nav aria-label="跳到画面"><button aria-pressed="false" id="gray">灰度查看</button>@@MENU@@</nav>
+<main>@@ROWS@@</main>
+<dialog><img alt=""><div class="title"><button id="prev">← 上一张</button><b></b><button id="next">下一张 →</button><button id="close">关闭</button></div></dialog>
+<script>
+const q=s=>document.querySelector(s),dialog=q('dialog'),frames=[...document.querySelectorAll('figure img')];
+let index=0;
+function view(i){
+  index=(i+frames.length)%frames.length;
+  const src=frames[index];
+  q('dialog img').src=src.src;
+  q('dialog img').alt=q('dialog b').textContent=src.alt;
+  if(!dialog.open)dialog.showModal();
+}
+frames.forEach((img,n)=>img.closest('button').onclick=()=>view(n));
+q('#gray').onclick=e=>e.currentTarget.setAttribute('aria-pressed',document.body.classList.toggle('gray'));
+q('#next').onclick=()=>view(index+1);
+q('#prev').onclick=()=>view(index-1);
+q('#close').onclick=q('dialog img').onclick=()=>dialog.close();
+dialog.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();view(index+(e.key==='ArrowRight'?1:-1))}};
+</script></html>

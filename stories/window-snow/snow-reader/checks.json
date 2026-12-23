@@ -1,0 +1,526 @@
+{
+  "title": "一扇窗的雪",
+  "sha256": "069c59e4f96e9b88e75a974dcf837a669570ac5c0fc36c3f15bd961b1f43fbfb",
+  "pages": 7,
+  "seconds": 403,
+  "cuts": 27,
+  "bonus": "tree-extra",
+  "tracks": 364,
+  "glbs": 27,
+  "captions": 56,
+  "branches": 6,
+  "build": "debug -PsnowBook=true",
+  "package": "com.rujuan.reader.snow",
+  "source": "book.json + edition.json + workshop/assets",
+  "approved": false,
+  "defaultMuted": true,
+  "apkBytes": 596160363,
+  "unitTests": {
+    "InteractionTest": 13,
+    "SnowTimelineTest": 6,
+    "WorkshopStateTest": 7
+  },
+  "stills": 67,
+  "environment": "PICO 6.3 emulator / Spatial SDK 6.3.4",
+  "method": "pico-cli interact act · 应用实际公布的控件",
+  "runs": [
+    {
+      "route": "全景工坊 · 点头 · 六角星",
+      "sha256": "0c7b7c720f79c2c7c162a7e1fa6730e09376757eaca3b77fb2f51b3a8db8e611",
+      "result": "七页、彩蛋和合书完成。点击回书柜后出现异常退出，随后修复。",
+      "runSeconds": 580.0,
+      "controls": 56,
+      "actions": [
+        {
+          "seconds": 1.1,
+          "action": "展开《一扇"
+        },
+        {
+          "seconds": 33.9,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 50.2,
+          "action": "擦掉"
+        },
+        {
+          "seconds": 68.0,
+          "action": "放进"
+        },
+        {
+          "seconds": 85.5,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 113.6,
+          "action": "接住"
+        },
+        {
+          "seconds": 136.9,
+          "action": "投进"
+        },
+        {
+          "seconds": 143.1,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 158.8,
+          "action": "捡起"
+        },
+        {
+          "seconds": 202.9,
+          "action": "红印"
+        },
+        {
+          "seconds": 211.0,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 224.1,
+          "action": "走进云"
+        },
+        {
+          "seconds": 233.4,
+          "action": "进小屋"
+        },
+        {
+          "seconds": 241.7,
+          "action": "读卷边白信"
+        },
+        {
+          "seconds": 247.0,
+          "action": "夹好信"
+        },
+        {
+          "seconds": 253.3,
+          "action": "云"
+        },
+        {
+          "seconds": 256.3,
+          "action": "冷风"
+        },
+        {
+          "seconds": 260.7,
+          "action": "白纸"
+        },
+        {
+          "seconds": 266.9,
+          "action": "折成三角"
+        },
+        {
+          "seconds": 273.2,
+          "action": "六角星"
+        },
+        {
+          "seconds": 276.3,
+          "action": "展开"
+        },
+        {
+          "seconds": 284.6,
+          "action": "去镜前"
+        },
+        {
+          "seconds": 290.9,
+          "action": "选衣服"
+        },
+        {
+          "seconds": 294.1,
+          "action": "白假发"
+        },
+        {
+          "seconds": 297.3,
+          "action": "红裤"
+        },
+        {
+          "seconds": 300.4,
+          "action": "红衣"
+        },
+        {
+          "seconds": 303.4,
+          "action": "靴子"
+        },
+        {
+          "seconds": 307.7,
+          "action": "白胡子"
+        },
+        {
+          "seconds": 310.8,
+          "action": "圆眼镜"
+        },
+        {
+          "seconds": 313.8,
+          "action": "红帽"
+        },
+        {
+          "seconds": 316.9,
+          "action": "红手套"
+        },
+        {
+          "seconds": 321.1,
+          "action": "举起手"
+        },
+        {
+          "seconds": 326.6,
+          "action": "翻转手掌"
+        },
+        {
+          "seconds": 331.9,
+          "action": "出发"
+        },
+        {
+          "seconds": 339.1,
+          "action": "去四楼窗外"
+        },
+        {
+          "seconds": 359.3,
+          "action": "敲窗"
+        },
+        {
+          "seconds": 362.3,
+          "action": "敲窗"
+        },
+        {
+          "seconds": 365.4,
+          "action": "敲窗"
+        },
+        {
+          "seconds": 368.5,
+          "action": "让到窗边"
+        },
+        {
+          "seconds": 387.9,
+          "action": "转动半块"
+        },
+        {
+          "seconds": 409.7,
+          "action": "点头"
+        },
+        {
+          "seconds": 427.6,
+          "action": "托住"
+        },
+        {
+          "seconds": 441.1,
+          "action": "六角星"
+        },
+        {
+          "seconds": 450.5,
+          "action": "递给"
+        },
+        {
+          "seconds": 467.0,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 476.9,
+          "action": "翻开贺卡"
+        },
+        {
+          "seconds": 509.5,
+          "action": "最喜欢"
+        },
+        {
+          "seconds": 532.5,
+          "action": "歪树"
+        },
+        {
+          "seconds": 535.7,
+          "action": "拉出树枝"
+        },
+        {
+          "seconds": 545.6,
+          "action": "按一下树干"
+        },
+        {
+          "seconds": 548.7,
+          "action": "再按一下"
+        },
+        {
+          "seconds": 551.7,
+          "action": "垫上"
+        },
+        {
+          "seconds": 554.8,
+          "action": "按稳"
+        },
+        {
+          "seconds": 563.0,
+          "action": "收回树"
+        },
+        {
+          "seconds": 569.2,
+          "action": "合书"
+        },
+        {
+          "seconds": 573.4,
+          "action": "回书柜"
+        }
+      ]
+    },
+    {
+      "route": "书柜与静音控件",
+      "sha256": "4b5c18dd4c72ad954669473701ee749dbc06d5a08c4c3330747a691a92f609af",
+      "result": "回到书柜，再次取书。暂停后切换旁白再静音，两张静音截图完全相同。",
+      "runSeconds": 62.7,
+      "controls": 11,
+      "actions": [
+        {
+          "seconds": 1.1,
+          "action": "回书柜"
+        },
+        {
+          "seconds": 6.8,
+          "action": "一扇窗"
+        },
+        {
+          "seconds": 10.0,
+          "action": "翻开《一扇"
+        },
+        {
+          "seconds": 20.2,
+          "action": "暂停"
+        },
+        {
+          "seconds": 24.3,
+          "action": "开启旁白"
+        },
+        {
+          "seconds": 28.4,
+          "action": "静音并显示"
+        },
+        {
+          "seconds": 32.6,
+          "action": "继续"
+        },
+        {
+          "seconds": 35.7,
+          "action": "重播"
+        },
+        {
+          "seconds": 51.9,
+          "action": "放大"
+        },
+        {
+          "seconds": 56.0,
+          "action": "缩小"
+        },
+        {
+          "seconds": 59.1,
+          "action": "合书"
+        }
+      ]
+    },
+    {
+      "route": "微缩排演 · 摇头 · 六角星",
+      "sha256": "4b5c18dd4c72ad954669473701ee749dbc06d5a08c4c3330747a691a92f609af",
+      "result": "七页、彩蛋、合书、回书柜和再取书完成。复查了第三及第六页的红线小书。",
+      "runSeconds": 525.7,
+      "controls": 35,
+      "actions": [
+        {
+          "seconds": 1.0,
+          "action": "展开《一扇"
+        },
+        {
+          "seconds": 38.6,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 49.1,
+          "action": "擦掉"
+        },
+        {
+          "seconds": 62.5,
+          "action": "放进"
+        },
+        {
+          "seconds": 79.1,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 111.2,
+          "action": "接住"
+        },
+        {
+          "seconds": 133.8,
+          "action": "投进"
+        },
+        {
+          "seconds": 139.9,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 151.2,
+          "action": "捡起"
+        },
+        {
+          "seconds": 191.9,
+          "action": "红印"
+        },
+        {
+          "seconds": 201.3,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 210.7,
+          "action": "看微缩演示"
+        },
+        {
+          "seconds": 314.8,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 330.7,
+          "action": "敲窗"
+        },
+        {
+          "seconds": 333.8,
+          "action": "敲窗"
+        },
+        {
+          "seconds": 336.9,
+          "action": "敲窗"
+        },
+        {
+          "seconds": 339.9,
+          "action": "让到窗边"
+        },
+        {
+          "seconds": 358.7,
+          "action": "转动半块"
+        },
+        {
+          "seconds": 380.5,
+          "action": "摇头"
+        },
+        {
+          "seconds": 398.3,
+          "action": "托住"
+        },
+        {
+          "seconds": 407.3,
+          "action": "六角星"
+        },
+        {
+          "seconds": 412.2,
+          "action": "递给"
+        },
+        {
+          "seconds": 429.5,
+          "action": "翻到下一页"
+        },
+        {
+          "seconds": 435.7,
+          "action": "翻开贺卡"
+        },
+        {
+          "seconds": 460.7,
+          "action": "最喜欢"
+        },
+        {
+          "seconds": 481.8,
+          "action": "歪树"
+        },
+        {
+          "seconds": 484.9,
+          "action": "拉出树枝"
+        },
+        {
+          "seconds": 491.2,
+          "action": "按一下树干"
+        },
+        {
+          "seconds": 494.2,
+          "action": "再按一下"
+        },
+        {
+          "seconds": 497.3,
+          "action": "垫上"
+        },
+        {
+          "seconds": 500.4,
+          "action": "按稳"
+        },
+        {
+          "seconds": 508.6,
+          "action": "收回树"
+        },
+        {
+          "seconds": 511.7,
+          "action": "合书"
+        },
+        {
+          "seconds": 515.8,
+          "action": "回书柜"
+        },
+        {
+          "seconds": 521.0,
+          "action": "一扇窗"
+        }
+      ]
+    },
+    {
+      "route": "微缩工坊玻璃材质",
+      "sha256": "069c59e4f96e9b88e75a974dcf837a669570ac5c0fc36c3f15bd961b1f43fbfb",
+      "result": "包内只有 cloud.glb 的内容变化。复测微缩火焰、冷风瓶和冰粒，然后返回书柜再取书。",
+      "runSeconds": 94.2,
+      "controls": 9,
+      "actions": [
+        {
+          "seconds": 1.2,
+          "action": "展开《一扇"
+        },
+        {
+          "seconds": 8.4,
+          "action": "下一页"
+        },
+        {
+          "seconds": 11.5,
+          "action": "下一页"
+        },
+        {
+          "seconds": 14.6,
+          "action": "下一页"
+        },
+        {
+          "seconds": 17.8,
+          "action": "下一页"
+        },
+        {
+          "seconds": 27.2,
+          "action": "看微缩演示"
+        },
+        {
+          "seconds": 81.1,
+          "action": "合书"
+        },
+        {
+          "seconds": 84.3,
+          "action": "回书柜"
+        },
+        {
+          "seconds": 89.6,
+          "action": "一扇窗"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "将微缩工坊的玻璃材质转换为与全景一致的透明混合材质",
+    "缩小红线小书，增加深色衬页和松树图案，调整夹雪动作",
+    "阅读器销毁时仅清理任务和房间特效，不再移动已移除的工具栏"
+  ],
+  "otherChecks": [
+    "误放火后取回",
+    "月牙换成六支松针",
+    "等待五秒自动保密",
+    "重读时上一轮月牙回到孩子手里"
+  ],
+  "exclusions": [
+    "实体设备帧率和舒适度",
+    "真实手势命中率",
+    "人工美术验收",
+    "正式录音",
+    "上架"
+  ]
+}

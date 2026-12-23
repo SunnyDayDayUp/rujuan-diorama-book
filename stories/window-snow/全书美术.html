@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一扇窗的雪　·　全书美术</title>
+<style>
+:root{--ink:#193c36;--red:#a24a34;--paper:#f7f3e9;--rule:#ded7c7;--serif:"Songti SC","STSong",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC",sans-serif}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:600}
+a{color:inherit;text-underline-offset:5px}button{color:inherit;font:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #e3a15e;outline-offset:3px}
+header{background:#102e29;color:#fffbeb}
+.hero{display:grid;grid-template-columns:45fr 55fr;align-items:center;max-width:1540px;margin:auto}
+.hero>div{padding:clamp(34px,5.8vw,92px)}
+.hero img{width:100%;display:block;object-fit:cover;min-height:100%;mask-image:linear-gradient(to right,transparent,#000 21%)}
+.eyebrow{font-size:13px;letter-spacing:.24em;color:#eac18e}
+h1{font-size:clamp(38px,5.4vw,87px);letter-spacing:.07em;line-height:1.4;margin:20px 0}
+.hero p{font-family:var(--serif);font-size:clamp(16px,1.4vw,22px);line-height:1.8}
+nav{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--rule);background:var(--paper);white-space:nowrap;overflow-x:auto;padding:15px max(5vw,(100vw - 1360px)/2);scrollbar-width:none}
+nav a{text-decoration:none;font-size:14px}
+nav a:hover,nav button:hover{color:var(--red)}
+nav a:first-child{font-weight:600}
+nav button{margin-left:auto;color:var(--red);font-weight:600}
+main,footer{width:min(90%,1360px);margin:auto}
+section{scroll-margin:64px;border-bottom:1px solid var(--rule);padding:44px 0 50px}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+h2{font-size:clamp(24px,2vw,34px);letter-spacing:.05em}
+.head span{font:italic 24px Georgia;color:var(--red)}
+.head small{margin-left:auto;color:#6a716b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:2vw;row-gap:36px}
+.grid[data-count="2"],.grid[data-count="4"]{grid-template-columns:1fr 1fr}
+.pic{display:block;width:100%;overflow:hidden;border-radius:3px;background:#ece6d8;cursor:zoom-in}
+.pic img{width:100%;aspect-ratio:3/2;display:block;object-fit:contain;transition:transform .5s}
+.pic:hover img{transform:scale(1.025)}
+.meta{margin:14px 0 4px;display:flex;gap:12px;color:#6a716b;align-items:center;font-size:13px}
+.meta b{color:var(--red);letter-spacing:.07em;font-variant-numeric:tabular-nums}
+.meta span:last-child{margin-left:auto}
+h3{font-size:22px;margin:3px 0 6px}
+figure p,.lead p{color:#495851;max-width:45em}
+.lead{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw}
+.lead h2{margin-bottom:16px}
+.lead p+p{margin-top:13px}
+.swatch{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:13px}
+.swatch i{display:inline-block;width:12px;height:12px;background:var(--c);margin-right:6px;border-radius:50%}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0 60px;color:#66736c}
+dialog{border:none;background:#10231f;color:#fcf3e4;width:100vw;max-width:none;height:100dvh;max-height:none;padding:16px 3vw}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+dialog::backdrop{background:#10231f}
+body:has(dialog[open]){overflow:hidden}
+#large{width:100%;min-height:0;flex:1;object-fit:contain}
+.row{display:flex;width:100%;align-items:center;gap:22px;justify-content:space-between;padding:8px 0 14px}
+.row button{white-space:nowrap;font-size:16px;min-height:40px}
+.row button:disabled{opacity:.25;cursor:default}
+.row span,.row a{color:#eac18e}.row a{font-size:14px}
+#info{max-width:820px;text-align:center}#info p{color:#d8dcd6;font-size:14px}
+@media(max-width:950px){.hero>div{padding:32px 5vw}.hero img{min-height:0;height:100%}.grid{grid-template-columns:1fr 1fr}.lead{grid-template-columns:1fr 1fr}.lead h2{font-size:22px}.meta{gap:6px;font-size:12px}}
+@media(max-width:680px){.hero,.lead,.grid,.grid[data-count]{display:block}.hero img{mask-image:none}.hero>div{padding:26px 5vw}h1{margin:10px 0}.hero p{font-size:15px}.hero p br{display:none}section{padding:26px 0}figure+figure{margin-top:30px}.lead>div{margin-top:28px}.row{gap:10px}.row button{font-size:14px}#info h3{font-size:17px}nav{gap:18px}.head{gap:9px}.head small{font-size:12px}}
+</style>
+<header id="start"><div class="hero">
+<div><div class="eyebrow">入卷　／　圣诞特别篇</div>
+<h1>一扇窗的雪</h1>
+<p>六岁那年，我趴在妈妈背上补了两行字。<br>二十年后，才轮到我回答。</p>
+</div>
+<img src="media/dcac5284d8e158a11daec827c002c49dc24c1b3bc47a8d531ebcc9290d7cb832.png" alt="四楼绿窗边，孩子从红手套前接住一片雪">
+</div></header>
+<nav aria-label="跨页目录"><a href="#start">全书美术</a><a href="#s0">封面</a><a href="#s1">01　放学</a><a href="#s2">02　红袜</a><a href="#s3">03　接雪</a><a href="#s4">04　招聘信</a><a href="#s5">05　工坊</a><a href="#s6">06　重逢</a><a href="#s7">07　回礼</a><button id="pair">同景对照 ⇄</button></nav>
+<main id="gallery"></main>
+<footer><span>入卷　·　七跨页美术提案　／　27 张</span><a href="分页计划.md">分页计划</a><a href="art/七跨页美术记录.md">美术记录与提示词</a><a href="#start">回到开头 ↑</a></footer>
+<dialog id="view" aria-labelledby="caption">
+<div class="row"><span id="num"></span><a id="orig" target="_blank" rel="noopener">查看原图 ↗</a><button id="close">关闭　×</button></div>
+<img id="large" alt="">
+<div class="row"><button id="prev" aria-label="上一幅">←　上幅</button><div id="info"><h3 id="caption"></h3><p id="detail"></p></div><button id="next" aria-label="下一幅">下幅　→</button></div>
+</dialog>
+<script>
+const art=[
+  {
+    "id": "00",
+    "page": 0,
+    "title": "一根红线",
+    "code": "S00",
+    "angle": "书面近景",
+    "note": "绿布封面上一扇会透光的窗。先让那片雪往上飘，再让红线从纸签里松开。书名用银色压印，灯光只照亮一半的书角。",
+    "timing": "封面 · 10 秒",
+    "file": "media/e332c66b754dd87b55c34d7604f10dea6393c2d3c1fb911a3b454c3bafbb6b08.png"
+  },
+  {
+    "id": "01a",
+    "page": 1,
+    "title": "两张课桌",
+    "code": "S01A",
+    "angle": "双人近景",
+    "note": "纸朝向孩子，从讲台看，小树倒过来，金星朝着我们。悄悄话说到一半，铅笔尖就停在树枝上。",
+    "timing": "0–10 秒",
+    "file": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png"
+  },
+  {
+    "id": "01b",
+    "page": 1,
+    "title": "没有烟囱的楼",
+    "code": "S01B",
+    "angle": "街区全景",
+    "note": "我站在右边的路灯旁，仰头往左找烟囱。橘猫蹲在修车铺的矮檐上。薄薄一层铺路砖连着街面，单元门前空了出来。",
+    "timing": "10–17 秒",
+    "file": "media/8398ae944538825036750eeb86d665f1c490d97bde12128e76f9f014014808a6.png"
+  },
+  {
+    "id": "01c",
+    "page": 1,
+    "title": "妈妈的纸雪花",
+    "code": "S01C",
+    "angle": "厨房近景",
+    "note": "妈妈的手轻轻落在我头上。我托住一朵薄纸花，六根小枝轮廓分明，折痕接住了窗边的光。",
+    "timing": "17–25 秒",
+    "file": "media/cab4e7332dc6c9591d5a4989fd646148e2afb5547c53c101eb0de004b5476f2e.png"
+  },
+  {
+    "id": "02a",
+    "page": 2,
+    "title": "被子挡住了天",
+    "code": "S02A",
+    "angle": "桌边侧景",
+    "note": "被子上的花比窗台搪瓷杯上的大得多。视线从铅笔移到窗外，桌边两截橡皮留在余光里。信上的字先藏住。",
+    "timing": "0–22 秒",
+    "file": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png"
+  },
+  {
+    "id": "02b",
+    "page": 2,
+    "title": "穿着呢",
+    "code": "S02B",
+    "angle": "卧室中景",
+    "note": "孩子抬起穿着红袜的左脚。隔着厨房门，窗扣上另一只红袜的袜口斜露出一角许愿信，纸背朝外。",
+    "timing": "22–35 秒",
+    "file": "media/3d361502ac90f894ead25657187719adebc78082050392f6e8b2befb7b6a5890.png"
+  },
+  {
+    "id": "03a",
+    "page": 3,
+    "title": "四楼才有的雪",
+    "code": "S03A",
+    "angle": "平视越肩",
+    "note": "从肩后平视，窗前的雪衬着对楼的灯和空栏杆。花被晾在同一栋楼的隔壁窗外，这一眼看不到。",
+    "timing": "0–15 秒",
+    "file": "media/e0bb75fcf97aedc6dc44dc006671fa2310dde7cb05b1f46eed146d9734afddb3.png"
+  },
+  {
+    "id": "03b",
+    "page": 3,
+    "title": "能给我一片吗",
+    "code": "S03B",
+    "angle": "窗外反打",
+    "note": "沾雪的袖口从窗外伸进来，挡住右侧一小段窗框。只看见红手套和雪花，孩子向窗外摊开小手。",
+    "timing": "15–29 秒",
+    "file": "media/dcac5284d8e158a11daec827c002c49dc24c1b3bc47a8d531ebcc9290d7cb832.png"
+  },
+  {
+    "id": "03c",
+    "page": 3,
+    "title": "第二天去寄信",
+    "code": "S03C",
+    "angle": "邮筒旁近景",
+    "note": "“第二天，我打算去寄封信……”妈妈把孩子抱高，他伸手把信推进红邮筒。只拍投口和邮票，补写的两行蓝字留到最后才读。",
+    "timing": "29–45 秒",
+    "file": "media/0fbecd9a6c78875832846a7e5381f02131d3330527375fa7b6393d1f4184e676.png"
+  },
+  {
+    "id": "04a",
+    "page": 4,
+    "title": "门缝底下",
+    "code": "S04 · 1",
+    "angle": "贴地低机位",
+    "note": "贴着地板看钢门下沿，暖光先照亮火漆，信封才慢慢滑进来。门把手高出画面。旧书和钥匙留在纸箱旁。",
+    "timing": "0–14 秒",
+    "file": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png"
+  },
+  {
+    "id": "04b",
+    "page": 4,
+    "title": "小字也念出来了",
+    "code": "S04 · 2",
+    "angle": "拆信近景",
+    "note": "信纸在眼前展开，钢门下沿的暖光仍落在地板上。正文念完，夜班同事连落款前的小字也念了出来。",
+    "timing": "14–46 秒",
+    "file": "media/4b7c85e0dddbeebae991db0d131b58986ac5bfaeba7ab396cd2db34fe8456c9c.png"
+  },
+  {
+    "id": "04c",
+    "page": 4,
+    "title": "按印出发",
+    "code": "S04 · 3",
+    "angle": "指尖特写",
+    "note": "从我的视角看，蓝袖从右下方伸向信纸。食指按住红印，两道金光从指尖前方铺向云上的小屋。",
+    "timing": "46–55 秒",
+    "file": "media/edae98fdfa50882ef77685baec8e3da69d9c5040f3a9734b46726a40edad4e55.png"
+  },
+  {
+    "id": "05a",
+    "page": 5,
+    "title": "云上的平安夜",
+    "code": "S05A",
+    "angle": "云村全景",
+    "note": "左边有人忙着给雪橇装车，右边那扇门虚掩着。让漏到云上的一束灯光引路，抬头才看到更远的雪橇。",
+    "timing": "0–12 秒",
+    "file": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png"
+  },
+  {
+    "id": "05b1",
+    "page": 5,
+    "title": "一封卷边的白信",
+    "code": "S05B · 1",
+    "angle": "工坊全景",
+    "note": "车头向左，车轮贴住同一条轨面，后面的车厢载着红手套。灯下那张白信只卷起一角，下沿仍折着。",
+    "timing": "12–35 秒",
+    "file": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png"
+  },
+  {
+    "id": "05b2",
+    "page": 5,
+    "title": "三个浅窝",
+    "code": "S05B · 2",
+    "angle": "实验台近景",
+    "note": "铜盘只有三个位置。云有绒毛，风裹在玻璃里，火被罩住，纸有折痕。让人先凭质感猜一猜。",
+    "timing": "35–65 秒",
+    "file": "media/30bb985e2278452c26c34dc1f1fb1e4afd7157de7b7d07e518f39305d68137af.png"
+  },
+  {
+    "id": "05b3",
+    "page": 5,
+    "title": "把天空展开",
+    "code": "S05B · 3",
+    "angle": "天窗仰视",
+    "note": "读者手里展开最后一折，屋顶才跟着打开。让掌心、天窗与铜盘里的倒影共用一个花纹。",
+    "timing": "65–95 秒",
+    "file": "media/8d3ea487a5e8cf2ecb905a42cb491f43c7172ade9cfde7e3617d06b5a2e3c6db.png"
+  },
+  {
+    "id": "05b4",
+    "page": 5,
+    "title": "还差些什么呢",
+    "code": "S05B · 4a",
+    "angle": "镜前 · 穿戴前",
+    "note": "灯泡沿拱顶亮起。穿蓝衣的我只在镜中出现。左、右各四件，白假发和红帽分开放。",
+    "timing": "95–110 秒",
+    "file": "media/cd3757343f5d15c1591965a1c30666d950ed281ea9b32d58cc7aa01c618503c7.png"
+  },
+  {
+    "id": "05b5",
+    "page": 5,
+    "title": "手套上也有一颗星",
+    "code": "S05B · 4b",
+    "angle": "镜前 · 穿戴后",
+    "note": "架子空了。抬起手看那颗金星，给读者一拍时间想起第三页伸进画面的手。",
+    "timing": "95–110 秒",
+    "file": "media/87e0c8c68cd59b82d44300bc5e0d411d25b10063e5a9d5b892d3030fd0ba9dc3.png"
+  },
+  {
+    "id": "06a",
+    "page": 6,
+    "title": "同一条街入夜",
+    "code": "S06A",
+    "angle": "街区夜景",
+    "note": "和放学时同一机位。小橘猫在修车铺的矮檐上蜷成一团，车灯掠过铺路砖。四楼绿窗还亮着，左边的花被也没收。",
+    "timing": "0–10 秒",
+    "file": "media/d5fd6e43da5ea024b8a211fb8fa26f1c6a651d963accbf2f81de35ba26f6fd48.png"
+  },
+  {
+    "id": "06b1",
+    "page": 6,
+    "title": "第三下窗响",
+    "code": "S06B · 1",
+    "angle": "窗外主观",
+    "note": "读者成了那只手的主人。三下敲击落在薄雾上，最后一下才落雪。留出一侧空间让开窗口。",
+    "timing": "10–49 秒",
+    "file": "media/ea8a6bb67f95315b22c43fe131136a8977c2f5de2622841e3c00f0f6f2ac457b.png"
+  },
+  {
+    "id": "06b2",
+    "page": 6,
+    "title": "那半块橡皮",
+    "code": "S06B · 2",
+    "angle": "窗侧低机位",
+    "note": "绕开桌布，终于能看清他把粉红色的断面转过来，用拇指推到凳脚底下。第三下没响。",
+    "timing": "10–49 秒",
+    "file": "media/7348804369fc7db094a44905be409090d9d4c4804333accb150cdfb9cf25218c.png"
+  },
+  {
+    "id": "06b3",
+    "page": 6,
+    "title": "他向窗外探了探头",
+    "code": "S06B · 3",
+    "angle": "窗侧反打",
+    "note": "让开了窗户正中的位置，才看见孩子推窗探出头。暖光留在他身后，窗外的雪从画面侧边经过。",
+    "timing": "10–49 秒",
+    "file": "media/a79f72b24d944f733ddfd4cbf6f49592f2b54415120466342a11ac4ac47d3434.png"
+  },
+  {
+    "id": "06c1",
+    "page": 6,
+    "title": "同一扇窗",
+    "code": "S06C",
+    "angle": "窗内双人近景",
+    "note": "第一次把两张脸放进同一个窗框。孩子选好雪花，夹进小书，忍不住再看一眼。合上书，书脊的红线留在画面里。",
+    "timing": "49–88 秒",
+    "file": "media/e54604941a4eeca54d761e227e7481a6336981cea4ee934f03d6c8f62548d3d7.png"
+  },
+  {
+    "id": "07a",
+    "page": 7,
+    "title": "外封里还有一封",
+    "code": "S07 · 1",
+    "angle": "旧书近景",
+    "note": "红线接到二十年后新家的旧书。认出钥匙、纸箱和拆开的信封后，目光才落在那枚盖着 12.25 邮戳的鹿邮票上。",
+    "timing": "0–6 秒",
+    "file": "media/d31ad7156bf92bebdda333d53d728e416e5a53dbeac1bcaa431be54a223d461c.png"
+  },
+  {
+    "id": "07b",
+    "page": 7,
+    "title": "蓝笔补上的两行",
+    "code": "S07 · 2",
+    "angle": "贺卡正面",
+    "note": "最先认出课桌上画的那棵树，再读到蓝笔补上的两行。把“最喜欢的东西”单独排一行，屋里还没有雪。",
+    "timing": "6–25 秒",
+    "file": "media/d57a2e99d9b7cc950698f935e3864b061622a2f7732255f7263a1ad91916f83b.png"
+  },
+  {
+    "id": "07c",
+    "page": 7,
+    "title": "从「西」字落下的雪",
+    "code": "S07 · 3",
+    "angle": "房间落雪",
+    "note": "第一片雪从「西」字里钻出来，第二片才是妈妈的松针。雪绕过卡片飘向窗边，钢门下方仍透着那一线暖光。",
+    "timing": "25–45 秒",
+    "file": "media/590edceddb4fae0090bddc2baeca7e10db0afefd093169b38345590c6c60dedd.png"
+  },
+  {
+    "id": "07d",
+    "page": 7,
+    "title": "把歪树拉出来",
+    "code": "S07 · 4",
+    "angle": "现实房间",
+    "note": "纸上的歪树变成有重量的冷杉。底座让粉红色的小楔子垫稳，顶梢还歪着。把最后一点光留给那颗星。",
+    "timing": "封底 · 自由停留",
+    "file": "media/1fd5f0cf01a38c9c764b28d6c40683bb8e1c8380560c9c3a8c2a5d1fb285b3ea.png"
+  }
+], titles=["没有烟囱", "只有一只袜子", "四楼的雪与邮筒", "招聘信", "走进云上工坊", "四楼窗外", "今年的礼物"], $=id=>document.getElementById(id)
+const chapters=['','25 秒','35 秒','45 秒','55 秒','110 秒','88 秒','45 秒']
+const shot=id=>art.find(x=>x.id===id)
+function tile(s){
+ return `<figure><button class="pic" data-id="${s.id}" aria-label="放大 ${s.title}"><img loading="lazy" src="${s.file}" alt="${s.title}"></button>
+ <figcaption><div class="meta"><b>${s.code}</b><span>${s.angle}</span><span>${s.timing}</span></div><h3>${s.title}</h3><p>${s.note}</p></figcaption></figure>`
+}
+const lead=`<section class="lead" id="s0">${tile(art[0])}<div>
+<h2>一扇窗，两边的灯</h2>
+<p>从暖黄的教室开始。孩子的围巾、窗扣上的袜子和陌生人的手套用同一种红。第三页只露出手，第六页才看见手套的主人。</p>
+<p>让羊毛、纸纤维和木头都接住光。回家后，一片雪先落在指尖，再让真实的冷杉从孩子的画里长出来。</p>
+<div class="swatch"><span><i style="--c:#214e42"></i>绿窗</span><span><i style="--c:#a7322c"></i>红袜</span><span><i style="--c:#d9a652"></i>灯芯</span><span><i style="--c:#203252"></i>夜空</span><span><i style="--c:#e8d7b4"></i>信纸</span></div></div></section>`
+function group(n,title,items,tag){
+ return `<section id="s${n}"><div class="head"><span>${String(n).padStart(2,'0')}</span><h2>${title}</h2><small>${tag}</small></div><div class="grid" data-count="${items.length}">${items.map(tile).join('')}</div></section>`
+}
+const all=lead+titles.map((t,i)=>group(i+1,t,art.filter(s=>s.page===i+1),chapters[i+1])).join('')
+const duos=[['纸上的树与星','01a','07b'],['信藏在哪里','02a','02b'],['同一条街','01b','06a'],['窗前的两只手','03b','06c1'],['藏在桌布下','02a','06b2'],['镜子里的人','05b4','05b5'],['寄出的信与收到的卡','03c','07b'],['从门缝到旧书','04a','07a'],['从一扇窗到一间屋','03a','07c']]
+let compare=false,seq=art,index=0
+$('gallery').innerHTML=all
+function mode(b){
+ compare=b
+ $('pair').textContent=b?'返回全书 ↩':'同景对照 ⇄'
+ $('pair').setAttribute('aria-pressed',String(b))
+ $('gallery').innerHTML=b?duos.map(([title,l,r],i)=>group(i+1,title,[shot(l),shot(r)],'对照')).join(''):all
+ seq=b?duos.flatMap(([,l,r])=>[shot(l),shot(r)]):art
+}
+$('pair').onclick=()=>{mode(!compare);$('gallery').scrollIntoView();window.scrollBy(0,-58)}
+document.querySelector('nav').addEventListener('click',e=>{if(e.target.matches('a')&&compare)mode(false)})
+function show(i){
+ if(i<0||i>=seq.length)return
+ index=i
+ const s=seq[i]
+ $('num').textContent=(index+1)+' / '+seq.length+'　　'+s.code
+ $('orig').href=$('large').src=s.file
+ $('caption').textContent=$('large').alt=s.title
+ $('detail').textContent=s.note
+ $('prev').disabled=!i
+ $('next').disabled=i===seq.length-1
+ if(!$('view').open)$('view').showModal()
+}
+$('gallery').onclick=e=>{const b=e.target.closest('[data-id]');if(b)show(seq.findIndex(x=>x.id===b.dataset.id))}
+$('close').onclick=()=>$('view').close()
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('view').onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+if(/^#s[0-7]$/.test(location.hash))$(location.hash.slice(1)).scrollIntoView()
+</script></html>

@@ -1,0 +1,605 @@
+{
+  "items": [
+    {
+      "slot": "cover",
+      "title": "封面",
+      "label": "封面",
+      "caption": "下雪的时候再拆。\n\n点「翻开书」开始连续排演。拖动旋转，滚轮可看清窗上的雪花。",
+      "seconds": 0,
+      "cuts": [],
+      "model": "media/e7d7b8ca0344be79f664c9c9e8960bcfdbc6ccbb3c39a84dcc23f27735f3086e.glb"
+    },
+    {
+      "slot": "spine",
+      "title": "书脊",
+      "label": "书脊",
+      "caption": "烫金竖排书名，松绿布面。上方的六枝松针呼应妈妈的纸雪花。",
+      "seconds": 0,
+      "cuts": [],
+      "model": "media/f3e47d4d2c3c1fbfed28fb3b8a72be315f5d72335ae30a520259f34227b59322.glb"
+    },
+    {
+      "slot": "roof-mini",
+      "page": 1,
+      "title": "没有烟囱",
+      "seconds": 25,
+      "cuts": [
+        {
+          "number": 40,
+          "source": "p01a",
+          "title": "教室 · 两张课桌",
+          "start": 0,
+          "end": 10,
+          "direction": "同桌凑近，右手拢在嘴边。听的人慢半拍抬头，笔尖停在树上。",
+          "trigger": null,
+          "loop": [
+            2,
+            6
+          ]
+        },
+        {
+          "number": 41,
+          "source": "p01b",
+          "title": "放学 · 没有烟囱的楼",
+          "start": 10,
+          "end": 17,
+          "direction": "同学走出画面，孩子抬头沿着平屋顶找烟囱。",
+          "trigger": 3,
+          "hint": "碰一碰矮檐上的橘猫"
+        },
+        {
+          "number": 42,
+          "source": "p01c",
+          "title": "厨房 · 妈妈的纸雪花",
+          "start": 17,
+          "end": 25,
+          "direction": "妈妈撕开折纸，纸雪翻落在小手上。轻轻拍两下头。",
+          "trigger": null
+        }
+      ],
+      "model": "media/9dc801fbd292e518d328ccfd2908e13fd0744bbefff0532fb9eef85c0f5730de.glb",
+      "label": "01",
+      "classroom": {
+        "model": "media/819ba414c25802f00ea015e13b545ebc7c65a4c56a68a7a6f1c30b46bcbe6e7a.glb",
+        "eye": [
+          -0.064,
+          3.442,
+          9.472
+        ],
+        "look": [
+          0.109,
+          1.179,
+          -0.354
+        ],
+        "lens": 56,
+        "frameRate": 12,
+        "frameCount": 48,
+        "columns": 3,
+        "rows": 2,
+        "plates": [
+          "media/86dd07b67fde9c08e7c709d3b927c1d3061a253974847649dacb1010a2c4d6cf.webp",
+          "media/5988daa3757001a874a48f155ae4a91adea5d44e2750604f0ee1e34c837635f1.webp",
+          "media/0a450f0334e1bbfded54253ed120d858832892f6b5e0ba2e1c9b63319ef743fd.webp",
+          "media/ca0e35b1dba311f23e4d0875c6697c555c196282272bc1f8f459d15cada8bc06.webp",
+          "media/1de52337fb4404e50b470ce20388dfbe1ae09d63d869ec31c6dcee82da8da482.webp",
+          "media/543ef3201f213cc40242a0dbef37b38cca396c02ec9c0cf3bca72baa4f0ac635.webp",
+          "media/81c0edbf913c1b393a8f2e3bcd142dbc51d9dbe0485cd0797d2f306d6f294304.webp",
+          "media/d2e6e635f6bb5d0780926c7851c7fb99917dbc75da865bed8fee89a7414f05f6.webp"
+        ]
+      }
+    },
+    {
+      "slot": "sock-mini",
+      "page": 2,
+      "title": "只有一只袜子",
+      "seconds": 35,
+      "cuts": [
+        {
+          "number": 43,
+          "source": "p02a",
+          "title": "愿望信 · 被子挡住了天",
+          "start": 0,
+          "end": 22,
+          "direction": "花被子鼓起来，铅笔停下。短半块橡皮向桌边滚去。",
+          "trigger": 9,
+          "hint": "擦掉这一行"
+        },
+        {
+          "number": 44,
+          "source": "p02b",
+          "title": "卧室 · 穿着呢",
+          "start": 22,
+          "end": 35,
+          "direction": "藏着红袜的脚晃一下，妈妈低头，远处袜口轻动。",
+          "trigger": null
+        }
+      ],
+      "model": "media/18f541d7c248f97c7f7e32fb46bb8f6c719ac694bcf2a03d191cf2e173ced9b9.glb",
+      "label": "02"
+    },
+    {
+      "slot": "post-mini",
+      "page": 3,
+      "title": "四楼的雪与邮筒",
+      "seconds": 45,
+      "cuts": [
+        {
+          "number": 45,
+          "source": "p03a",
+          "title": "窗内 · 四楼才有的雪",
+          "start": 0,
+          "end": 15,
+          "direction": "三声轻响，孩子探身看窗外。雪只在绿窗前落。",
+          "trigger": null
+        },
+        {
+          "number": 46,
+          "source": "p03b",
+          "title": "窗外 · 能给我一片吗",
+          "start": 15,
+          "end": 29,
+          "direction": "红袖从窗边伸来。手套上那颗星先转过去，雪花才落到掌心。",
+          "trigger": 7,
+          "hint": "接住一片雪"
+        },
+        {
+          "number": 53,
+          "source": "p03c",
+          "title": "邮筒 · 又抽了回来",
+          "start": 29,
+          "end": 33,
+          "direction": "妈妈把孩子抱高，卡片推进投口一半，忽然抽回。",
+          "trigger": null
+        },
+        {
+          "number": 47,
+          "source": "p03c-write",
+          "title": "邮筒旁 · 还得加两行",
+          "start": 33,
+          "end": 39,
+          "direction": "妈妈弯腰当书桌。笔杆分两次晃动，蓝字朝着孩子。",
+          "trigger": null
+        },
+        {
+          "number": 53,
+          "source": "p03c",
+          "title": "邮筒 · 信投进去了",
+          "start": 39,
+          "end": 45,
+          "direction": "补完两行，再把信投到底。这次不再抽回。",
+          "trigger": 2,
+          "hint": "把卡投进去"
+        }
+      ],
+      "model": "media/1acd45cdd524b46adfa01350fa8e510a9af6ab20378ab6e511119a202452fccc.glb",
+      "label": "03"
+    },
+    {
+      "slot": "seal-mini",
+      "page": 4,
+      "title": "招聘信",
+      "seconds": 55,
+      "cuts": [
+        {
+          "number": 48,
+          "source": "p04a",
+          "title": "新家 · 门缝底下",
+          "start": 0,
+          "end": 14,
+          "direction": "门缝下滑进一封厚信。成人转头，火漆轻轻抬起。",
+          "trigger": 9,
+          "hint": "捡起地上的信"
+        },
+        {
+          "number": 49,
+          "source": "p04b",
+          "title": "拆信 · 小字也念出来了",
+          "start": 14,
+          "end": 46,
+          "direction": "两手展开招聘信。纸面停住，拇指又往上挪了挪。",
+          "trigger": null
+        },
+        {
+          "number": 50,
+          "source": "p04c",
+          "title": "确认 · 按印出发",
+          "start": 46,
+          "end": 55,
+          "direction": "指腹压下火漆，信纸向云路展开。",
+          "trigger": 3,
+          "hint": "按下红印"
+        }
+      ],
+      "model": "media/f4ec5023373eccace7591b25e333b4e84b6c0ba9d46e547bd819f357b2ca7ad2.glb",
+      "label": "04"
+    },
+    {
+      "slot": "cloud-mini",
+      "page": 5,
+      "title": "走进云上工坊",
+      "seconds": 110,
+      "cuts": [
+        {
+          "number": 51,
+          "source": "p05a",
+          "title": "云村 · 云上的平安夜",
+          "start": 0,
+          "end": 12,
+          "direction": "驯鹿点头，送礼人转向门廊。小铃一前一后响两次。",
+          "trigger": 8,
+          "hint": "走进亮灯的小屋"
+        },
+        {
+          "number": 52,
+          "source": "p05b1",
+          "title": "工坊 · 一封卷边的白信",
+          "start": 12,
+          "end": 35,
+          "direction": "小火车驶过桌边，抽起那封卷边的白信。",
+          "trigger": 9,
+          "hint": "拿起有缺角星的信"
+        },
+        {
+          "number": 54,
+          "source": "p05b2",
+          "title": "工坊 · 三个浅窝",
+          "start": 35,
+          "end": 65,
+          "direction": "云先落进浅窝，冷风把水滴冻成三颗冰粒。最后放入白纸。",
+          "trigger": 4,
+          "hint": "试试云、冷风和白纸"
+        },
+        {
+          "number": 55,
+          "source": "p05b3",
+          "title": "工坊 · 把天空展开",
+          "start": 65,
+          "end": 95,
+          "direction": "双手收拢纸样，沿折痕撕两次。纸花展开，六扇天窗打开。",
+          "trigger": 10,
+          "hint": "把两只手慢慢分开"
+        },
+        {
+          "number": 66,
+          "source": "p05b4",
+          "title": "灯镜 · 还差些什么呢",
+          "start": 95,
+          "end": 105,
+          "direction": "衣架上的八件衣物逐件穿到镜中的自己身上。",
+          "trigger": 0.6,
+          "hint": "还差些什么呢",
+          "wardrobe": [
+            "白色假发",
+            "红裤子",
+            "红外套",
+            "靴子",
+            "白胡子",
+            "圆眼镜",
+            "红帽子",
+            "红手套"
+          ]
+        },
+        {
+          "number": 56,
+          "source": "p05b5",
+          "title": "灯镜 · 手套上也有一颗星",
+          "start": 105,
+          "end": 110,
+          "direction": "举起缺角星手套，镜子里的自己同时翻掌。",
+          "trigger": 3,
+          "hint": "翻过手掌"
+        }
+      ],
+      "model": "media/472dc3b8b8cf0dde67e30f4e820b77d25caea5ffd925095e530a05cf378cbea6.glb",
+      "label": "05"
+    },
+    {
+      "slot": "cloud-pano",
+      "page": 5,
+      "title": "走进云上工坊",
+      "seconds": 110,
+      "cuts": [
+        {
+          "number": 51,
+          "source": "p05a",
+          "title": "云村 · 云上的平安夜",
+          "start": 0,
+          "end": 12,
+          "direction": "驯鹿点头，送礼人转向门廊。小铃一前一后响两次。",
+          "trigger": 8,
+          "hint": "走进亮灯的小屋"
+        },
+        {
+          "number": 52,
+          "source": "p05b1",
+          "title": "工坊 · 一封卷边的白信",
+          "start": 12,
+          "end": 35,
+          "direction": "小火车驶过桌边，抽起那封卷边的白信。",
+          "trigger": 9,
+          "hint": "拿起有缺角星的信"
+        },
+        {
+          "number": 54,
+          "source": "p05b2",
+          "title": "工坊 · 三个浅窝",
+          "start": 35,
+          "end": 65,
+          "direction": "云先落进浅窝，冷风把水滴冻成三颗冰粒。最后放入白纸。",
+          "trigger": 4,
+          "hint": "试试云、冷风和白纸"
+        },
+        {
+          "number": 55,
+          "source": "p05b3",
+          "title": "工坊 · 把天空展开",
+          "start": 65,
+          "end": 95,
+          "direction": "双手收拢纸样，沿折痕撕两次。纸花展开，六扇天窗打开。",
+          "trigger": 10,
+          "hint": "把两只手慢慢分开"
+        },
+        {
+          "number": 66,
+          "source": "p05b4",
+          "title": "灯镜 · 还差些什么呢",
+          "start": 95,
+          "end": 105,
+          "direction": "衣架上的八件衣物逐件穿到镜中的自己身上。",
+          "trigger": 0.6,
+          "hint": "还差些什么呢",
+          "wardrobe": [
+            "白色假发",
+            "红裤子",
+            "红外套",
+            "靴子",
+            "白胡子",
+            "圆眼镜",
+            "红帽子",
+            "红手套"
+          ]
+        },
+        {
+          "number": 56,
+          "source": "p05b5",
+          "title": "灯镜 · 手套上也有一颗星",
+          "start": 105,
+          "end": 110,
+          "direction": "举起缺角星手套，镜子里的自己同时翻掌。",
+          "trigger": 3,
+          "hint": "翻过手掌"
+        }
+      ],
+      "model": "media/152e6eae3ac9702a8dfe22a74b5adde87dce5fe56e2823e6ed9c0b92a7a5393c.glb",
+      "label": "全景"
+    },
+    {
+      "slot": "window-mini",
+      "page": 6,
+      "title": "四楼窗外",
+      "seconds": 88,
+      "cuts": [
+        {
+          "number": 57,
+          "source": "p06a",
+          "title": "入夜 · 同一条街",
+          "start": 0,
+          "end": 10,
+          "direction": "旧街入夜。骑车人穿过门口，四楼花被子又掀起一角。",
+          "trigger": null
+        },
+        {
+          "number": 58,
+          "source": "p06b1",
+          "title": "窗外 · 第三下窗响",
+          "start": 10,
+          "end": 23,
+          "direction": "手套敲三下窗。第三下才开始下雪，袖口向一侧让开。",
+          "trigger": 3,
+          "hint": "笃、笃——笃"
+        },
+        {
+          "number": 59,
+          "source": "p06b2",
+          "title": "窗内 · 那半块橡皮",
+          "start": 23,
+          "end": 40,
+          "direction": "方凳晃两次。短橡皮抽回、转向、垫牢，第三次安静下来。",
+          "trigger": null
+        },
+        {
+          "number": 60,
+          "source": "p06b3",
+          "title": "窗外 · 探出小脑袋",
+          "start": 40,
+          "end": 49,
+          "direction": "推开两扇绿窗，孩子把头探出来，侧过脸找人。",
+          "trigger": null
+        },
+        {
+          "number": 61,
+          "source": "p06c1",
+          "title": "窗内 · 同一扇窗",
+          "start": 49,
+          "end": 88,
+          "direction": "孩子先扑空两次。手套上长出一朵雪，两个人一起看向小手。",
+          "trigger": 23,
+          "hint": "把雪递给小时候的自己"
+        }
+      ],
+      "model": "media/4530dadb8dd7a9a9dc1bd3a4e3a88329a336251da89fcdb9c04ff2ccb1cac7ae.glb",
+      "label": "06"
+    },
+    {
+      "slot": "reply-mini",
+      "page": 7,
+      "title": "今年的礼物",
+      "seconds": 45,
+      "cuts": [
+        {
+          "number": 62,
+          "source": "p07a",
+          "title": "新家 · 外封里还有一封",
+          "start": 0,
+          "end": 6,
+          "direction": "一张卡片从拆开的厚信封里滑出来。倒贴的鹿邮票露了出来。",
+          "trigger": 4,
+          "hint": "捏住卡角"
+        },
+        {
+          "number": 63,
+          "source": "p07b",
+          "title": "回信 · 蓝笔补上的两行",
+          "start": 6,
+          "end": 25,
+          "direction": "卡片翻正，停下来读蓝笔补上的两行。",
+          "trigger": null
+        },
+        {
+          "number": 64,
+          "source": "p07c",
+          "title": "新家 · 从「西」字落下的雪",
+          "start": 25,
+          "end": 45,
+          "direction": "从「西」字开始，一片、两片，雪落进房间。",
+          "trigger": 3,
+          "hint": "点一下「最喜欢的东西」"
+        }
+      ],
+      "model": "media/34e76f6b19b4fe6b7d2b695309b2c0182b5deca2a24861ad73f2f38ae8eb3e97.glb",
+      "label": "07"
+    },
+    {
+      "slot": "tree-extra",
+      "page": 7,
+      "title": "把歪树拉出来",
+      "seconds": 12,
+      "cuts": [
+        {
+          "number": 65,
+          "source": "p07d",
+          "title": "封底 · 把歪树拉出来",
+          "start": 0,
+          "end": 12,
+          "direction": "歪树从纸面长出来，底座晃两次，垫稳后只留下树梢轻动。",
+          "trigger": 1,
+          "hint": "拉一拉树枝"
+        }
+      ],
+      "model": "media/aa9965f056ab9cf4d13d9bd4ae3da860441094fb5faa102f7a1c2a08f599b7fa.glb",
+      "label": "彩蛋"
+    },
+    {
+      "slot": "back",
+      "title": "封底",
+      "label": "封底",
+      "caption": "收到了。\n\n第七页之后还可以打开「彩蛋」，把画歪的树从纸上拉出来。",
+      "seconds": 0,
+      "cuts": [],
+      "model": "media/486b2ec96abd1c0b5cd6a002dd39485e559fe6e0046afe46c9745b4241dae456.glb"
+    }
+  ],
+  "candidates": {
+    "roof-mini": {
+      "image": "media/303592fad52fc8d04913dc209d6c1fdb4c87e6e625a5873690166fd36d7cf7a3.png",
+      "model": "media/9dc801fbd292e518d328ccfd2908e13fd0744bbefff0532fb9eef85c0f5730de.glb",
+      "approved": false,
+      "prototypePreview": "media/35c56530a95f695b5012cc4e22bed999453cf0e3ccf2b361d86444ac52196b1c.jpg",
+      "editionCandidate": "media/9dc801fbd292e518d328ccfd2908e13fd0744bbefff0532fb9eef85c0f5730de.glb"
+    },
+    "sock-mini": {
+      "image": "media/daa681a38c9d076f01f0c619b84f021b337b82b51fb43f9a31909f770cb2f866.png",
+      "model": "media/18f541d7c248f97c7f7e32fb46bb8f6c719ac694bcf2a03d191cf2e173ced9b9.glb",
+      "approved": false,
+      "prototypePreview": "media/568e3c1cd4d6b51d55b5336875360a60224278f0f2a12733770b19e6d862b354.jpg",
+      "editionCandidate": "media/18f541d7c248f97c7f7e32fb46bb8f6c719ac694bcf2a03d191cf2e173ced9b9.glb"
+    },
+    "post-mini": {
+      "image": "media/e0bb75fcf97aedc6dc44dc006671fa2310dde7cb05b1f46eed146d9734afddb3.png",
+      "model": "media/1acd45cdd524b46adfa01350fa8e510a9af6ab20378ab6e511119a202452fccc.glb",
+      "approved": false,
+      "prototypePreview": "media/c9cd11caa6c75d24431f2a27166fb3d67665c39ffb1b119356357071d3610efb.jpg",
+      "editionCandidate": "media/1acd45cdd524b46adfa01350fa8e510a9af6ab20378ab6e511119a202452fccc.glb"
+    },
+    "seal-mini": {
+      "image": "media/406be0bc44cb87e8b5da5961b6a758d2605a20d418a18539551b087bb085645b.png",
+      "model": "media/f4ec5023373eccace7591b25e333b4e84b6c0ba9d46e547bd819f357b2ca7ad2.glb",
+      "approved": false,
+      "prototypePreview": "media/ad6ec60dc65daa6afbc30c562c4a19ac942d7ee9250736129a81308b8e2f4eb6.jpg",
+      "editionCandidate": "media/f4ec5023373eccace7591b25e333b4e84b6c0ba9d46e547bd819f357b2ca7ad2.glb"
+    },
+    "cloud-mini": {
+      "image": "media/d51951a44f937f2ef80c38024d3cb81781807927a58bbcc5e7516797054327c8.png",
+      "model": "media/472dc3b8b8cf0dde67e30f4e820b77d25caea5ffd925095e530a05cf378cbea6.glb",
+      "approved": false,
+      "prototypePreview": "media/c5c6474ce47ad2540aae9b8d99533bd620a5f043e8c065aba0cfecaeb6c19e40.jpg",
+      "editionCandidate": "media/472dc3b8b8cf0dde67e30f4e820b77d25caea5ffd925095e530a05cf378cbea6.glb"
+    },
+    "cloud-pano": {
+      "image": "media/c625f93cc08452201abe044e1b7602feb596ec3ee62f40e82ab072b7fabf12ee.png",
+      "model": "media/152e6eae3ac9702a8dfe22a74b5adde87dce5fe56e2823e6ed9c0b92a7a5393c.glb",
+      "approved": false,
+      "prototypePreview": "media/22cc4ae0635eaa30633cc344cadd93d0538507e6cd5345b46f25241622cb75db.jpg",
+      "editionCandidate": "media/152e6eae3ac9702a8dfe22a74b5adde87dce5fe56e2823e6ed9c0b92a7a5393c.glb"
+    },
+    "window-mini": {
+      "image": "media/d5fd6e43da5ea024b8a211fb8fa26f1c6a651d963accbf2f81de35ba26f6fd48.png",
+      "model": "media/4530dadb8dd7a9a9dc1bd3a4e3a88329a336251da89fcdb9c04ff2ccb1cac7ae.glb",
+      "approved": false,
+      "prototypePreview": "media/9114a3fb58477f699fd747ae8fb3705ca630349ea8447a8a73cd03ce7c45693f.jpg",
+      "editionCandidate": "media/4530dadb8dd7a9a9dc1bd3a4e3a88329a336251da89fcdb9c04ff2ccb1cac7ae.glb"
+    },
+    "reply-mini": {
+      "image": "media/d31ad7156bf92bebdda333d53d728e416e5a53dbeac1bcaa431be54a223d461c.png",
+      "model": "media/34e76f6b19b4fe6b7d2b695309b2c0182b5deca2a24861ad73f2f38ae8eb3e97.glb",
+      "approved": false,
+      "prototypePreview": "media/994085873d20dda73d7180e5dd0a304a084e1b7ad6139411b11aaa197e62216c.jpg",
+      "editionCandidate": "media/34e76f6b19b4fe6b7d2b695309b2c0182b5deca2a24861ad73f2f38ae8eb3e97.glb"
+    }
+  },
+  "previous": {
+    "sock-mini": {
+      "image": "media/8bfc19650f4af76752f09c35f08404ccca0f99e99c4e0521577eedf3a5f5eb05.jpg",
+      "model": "media/3e6f92294e4b30b66958f629a53b65b3da76a1a4fd62cc2d51bc1595314d6852.glb",
+      "prototypePreview": "media/d7ebce1a5ede59d127395cd60dbf85ef0818295786c5668610ff4313f5e88728.jpg",
+      "approved": false
+    },
+    "post-mini": {
+      "image": "media/b798b35b6e8afa58c7e7c2d4acd713d45fada4ade3bde2911c90ab0e5a81e2b0.png",
+      "model": "media/833f9265ce1b864ca736578179d96a8594c89f73e263a3aa1653283a458c7c1d.glb",
+      "prototypePreview": "media/abe56b5017d35bf04e63dd954fefe1a6be1f17951a7a003844ca2a3617f777cf.jpg",
+      "approved": false
+    },
+    "cloud-mini": {
+      "image": "media/9ff1beebf9faac7056127fae2ce6c53f2fd2ee83ff4063cc1092ed5d79ec37ed.jpg",
+      "model": "media/b7b74c88b7aee6de70e55b0c0c585d0d2ed0b217cba10586fecbf628892b4e32.glb",
+      "prototypePreview": "media/d01497f14fdf1ac5dccde8d5e6b5c705ef6951ea78dd2ba90c57f245ec5ba4e3.jpg",
+      "approved": false
+    },
+    "cloud-pano": {
+      "image": "media/a642422812100df29c697d875e7283e3cbd7003c1b895d6fbfe828e5694f2d36.jpg",
+      "model": "media/ab971f8e912f5c49514dca4654815cb6763339abaaff5f1b6044b88522d44318.glb",
+      "prototypePreview": "media/63f8ca335236c17d91c7b355ba78bacd7a8ec12d6458c5e2923f8c66857caf98.jpg",
+      "approved": false
+    },
+    "window-mini": {
+      "image": "media/08ba3110c4c1765786424adf79badd87ef704d6241e76ce9e7d6ba65e10828b0.jpg",
+      "model": "media/6f1d86d6fa16b95b4fb9b268925bcaf8b35923b500b6d6a20b97bacca7a4988b.glb",
+      "prototypePreview": "media/8629f61bc9c5d12be414d453d6629f6dcd91b019b619ab2aab9ec977504fcf21.jpg",
+      "approved": false
+    },
+    "window-pano": {
+      "image": "media/3cf265d791db03957aadcd2a5271b9646121e2c0667102e6ef5e226af0afd6cf.jpg",
+      "model": "media/d381ae9667c4fc27a03166b7713be80a02acfd97154c6bd9bf8a02a927cdf98d.glb",
+      "prototypePreview": "media/3a3a30ca331dc5ec2a48ec391049e46933426376de31fdb79aa3e6149dd420af.jpg",
+      "approved": false
+    },
+    "reply-mini": {
+      "image": "media/b7d1970ac999ec9649141ce3201d5d511e46235668602234e6f341753b213249.jpg",
+      "model": "media/c77f4f704437f1145cc693de0707ad1ce4a8046b1d907c41c5e2bace82ec3f00.glb",
+      "prototypePreview": "media/c5cb5b545d394273138708a11f8421847ea5b0d09162a445f70098a9ecb6b2fb.jpg",
+      "approved": false
+    }
+  },
+  "seconds": 403
+}
