@@ -4,6 +4,10 @@
 
 一部 24 幕的圣诞互动立体绘本。打开绘本，替住在四楼的孩子接住一片雪。第 12 幕可以走进极地工坊，也可以留在书页上。最后翻开贺卡，试着把树从纸上拉出来。
 
+## 1.0.1 更新
+
+校正窗边两人的站位和递雪动作，增强人物微动。回家时新增成年旁白，结尾的信直接悬浮在阅读者面前。修正回翻时遗留的雪和圣诞树。
+
 ## 构建
 
 在工程根目录使用 JDK 17、Android SDK 35 和 Gradle Wrapper 8.13 运行 `./gradlew assembleRelease`。唯一的 Android 应用位于 `pico/app`，输出未签名的 Release APK，由 Vibe Lab 签名。单元测试使用 `./gradlew :app:testDebugUnitTest`。

@@ -20,6 +20,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.*
 
+// Exclude knocks, the sliding envelope, delivery and other one-shot clips.
+private val idleClips = setOf("roof-0", "roof-10", "roof-17", "sock-0", "sock-22",
+    "post-29", "cloud-12", "cloud-35", "cloud-95", "cloud-105", "window-40", "window-49")
+
 class SnowApplication : Application() {
     override fun onCreate() {
         super.onCreate()
@@ -51,6 +55,7 @@ internal class SnowStory(
     private var pending: WaitFor? = null
     private var earlyLetter = false
     private var queuedTurn by mutableStateOf(false)
+    private var noteReveal by mutableStateOf(0f)
     private var canPull by mutableStateOf(false)
     private var snowing by mutableStateOf(false)
     private var roomError by mutableStateOf(false)
@@ -137,16 +142,15 @@ internal class SnowStory(
             }
         }
         start()
-        if (!sgs) LetterFace.onEntry(page.id)?.let(::showLetter)
+        if (sgs && page.id == "reply-0") showLetter(LetterFace.POSTCARD)
+        else if (!sgs || page.spread == "reply") LetterFace.onEntry(page.id)?.let(::showLetter)
         // Turning by tapping the seal/word carries that single action to the
         // next shot. Skipping directly to it still waits for the reader.
         if (page.lastShot && (reader.onPaper || sgs && pending != null)) {
             val gate = pending
             pending = null
             if (clock.openLetter(gate)) {
-                if (!sgs) {
-                    if (clock.snowing) snowing = true else hideLetter()
-                }
+                if (clock.snowing) snowing = true else if (!sgs) hideLetter()
             }
             waiting = clock.waiting
         }
@@ -184,6 +188,10 @@ internal class SnowStory(
                 // The village keeps moving while the visitor decides whether
                 // to tour it. Its 60 s animation outlasts the spoken cue.
                 if (page.roomScale) motion.draw(page.startMs + elapsed)
+                // Character loops keep breathing while a reader decides. Only
+                // move the performance clock. The cue clock stays at the gate.
+                val loop = sgs && !reader.onPaper && page.id in idleClips
+                if (loop) motion.draw(page.startMs + elapsed)
                 if (sgs && (page.id == "window-40" || clock.taps.size == 3)) {
                     afterKnock += dt
                     motion.drift(afterKnock*.001f)
@@ -196,16 +204,15 @@ internal class SnowStory(
                 if (snowing) room.draw(ns*1e-9f,treeClock ?: clock,checkNotNull(letterPose),delivered)
                 if (!done) {
                     clock.advance(dt)
+                    if (sgs && page.id == "reply-0") {
+                        noteReveal = smooth((clock.ms - 4150) / 1800f)
+                    }
                     if (waiting != clock.waiting) {
                         waiting = clock.waiting
                         waiting?.let { Log.i(TAG,"Waiting ${page.id} $it") }
                     }
-                    if (sgs && clock.snowing && !reader.onPaper && elapsed >= 4300) {
-                        showLetter(LetterFace.REPLY)
-                        snowing = true
-                    }
                     if (!reader.onPaper && !page.roomScale) {
-                        motion.draw(if (sgs && page.id == "window-10") knockPose() else clock.poseMs)
+                        if (!loop) motion.draw(if (sgs && page.id == "window-10") knockPose() else clock.poseMs)
                         paper.draw(clock,motion,crafted,delivered,rhythm)
                     }
                     line()
@@ -425,7 +432,15 @@ internal class SnowStory(
         when (face) {
             LetterFace.WISH -> resolveLetter(WaitFor.SOCK)
             LetterFace.WISH_OPEN, LetterFace.ADDRESS -> hideLetter()
-            LetterFace.POSTCARD, LetterFace.ENVELOPE -> reader.go(reader.index + 1)
+            LetterFace.POSTCARD -> {
+                if (sgs && clock.reading) {
+                    queuedTurn = true
+                    return
+                }
+                if (sgs && !clock.turnPostcard()) return
+                reader.go(reader.index + 1)
+            }
+            LetterFace.ENVELOPE -> reader.go(reader.index + 1)
             LetterFace.REPLY, LetterFace.INVITATION -> {
                 if (roomError) { replay(); return }
                 if (snowing) { if (canPull) pressTree(); return }
@@ -462,7 +477,7 @@ internal class SnowStory(
         val current = face ?: return
         val hint = when {
             roomError -> "重新载入房间"
-            queuedTurn -> "读完这封信后继续"
+            queuedTurn -> if (current == LetterFace.POSTCARD) "旁白结束后翻开" else "读完这封信后继续"
             snowing && !canPull -> ""
             treeDone -> "收回圣诞树"
             treeGate != null -> checkNotNull(treeGate).text
@@ -475,11 +490,17 @@ internal class SnowStory(
         // The adult's last line is also a substring of the child's card.
         // A printed sentence can't tell us who is speaking right now.
         FloatingLetter(current,copy,hint,cue,snowing,canPull,treeClock != null,
-            voice.muted,::pressLetter,room::drag,::backToBook,::replay,voice::toggle,reader::closeCover)
+            voice.muted,::pressLetter,room::drag,::backToBook,::replay,voice::toggle,reader::closeCover,
+            if (sgs && page.spread == "reply") "上一页" else "回到书页",
+            if (sgs && page.id == "reply-0") noteReveal else null)
     }
 
     private fun backToBook() {
         if (reader.busy) return
+        if (sgs && page.spread == "reply") {
+            reader.go(reader.index - 1)
+            return
+        }
         val first = reader.pages.indexOfFirst { it.spread == page.spread }
         if (LetterFace.onEntry(page.id) != null) reader.go(first)
         else if (face in setOf(LetterFace.WISH_OPEN, LetterFace.WISH, LetterFace.ADDRESS))
@@ -497,9 +518,10 @@ internal class SnowStory(
         music.leave(next?.id)
         earlyLetter = false
         queuedTurn = false
+        noteReveal = 0f
         canPull = false
         val continuing = reader.onPaper && next != null && LetterFace.canContinue(page.id,next.id)
-        val keep = continuing && !sgs
+        val keep = continuing && (!sgs || page.spread == "reply")
         val carryGate = if (continuing) pending else null
         if (::motion.isInitialized) motion.stop()
         villageLight?.destroy()
@@ -524,11 +546,13 @@ internal class SnowStory(
     private fun stopScene(keep: Boolean = false) {
         playing?.cancel()
         load?.cancel()
-        if (!keep) {
+        // Going back from the snowfall keeps the card anchored, but the
+        // next reading must start without a frozen tree or snow particles.
+        if (!keep || snowing) {
             room.clear()
             roomError = false
-            session.immersive = null
         }
+        if (!keep) session.immersive = null
     }
 
     // The volume and toolbar may already have been detached by SpatialView.

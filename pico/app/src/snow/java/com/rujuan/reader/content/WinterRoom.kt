@@ -246,7 +246,13 @@ internal class PaperProps {
                     clip.parts["S61_snow"]?.enabled=false
                     val f=ease(72.4f,76.35f)
                     val start = SnowRow.x(snowOptions(craft).indexOf(clock.choice))
-                    show(clock.choice,start*(1-f)-.038f*f,SnowRow.y*(1-f)-.0184f*f+.013f*sin(f*3.14f),.095f-.042f*f,
+                    // The choice starts above the book and settles above the
+                    // lifted palm, in PaperProps space (not screen space).
+                    val palm = clip.windowMeeting
+                    val endX = if (palm) -.003f else -.038f
+                    val endY = if (palm) -.020f else -.0184f
+                    val endZ = if (palm) -.010f else .053f
+                    show(clock.choice,start*(1-f)+endX*f,SnowRow.y*(1-f)+endY*f+.013f*sin(f*3.14f),.095f*(1-f)+endZ*f,
                         .10f*(1-.208f*f)*(1-ease(77.7f,78.9f)),35+180*f)
                 }
             }

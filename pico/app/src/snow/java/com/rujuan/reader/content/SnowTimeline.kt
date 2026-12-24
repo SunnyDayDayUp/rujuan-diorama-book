@@ -48,7 +48,7 @@ internal class SnowTimeline(
     }.filter { it.at in startMs until endMs && !(singlePick && (it == SLOW || it == GIVE)) }
     // Gate ownership follows the original cut, even when the new reading runs longer.
     private fun stopAt(gate: WaitFor) = when {
-        stops.size == 1 && (gate == LETTER || gate == VILLAGE) -> maxOf(gate.at, speechEndMs)
+        stops.size == 1 && (gate == LETTER || gate == VILLAGE || gate == TURN) -> maxOf(gate.at, speechEndMs)
         else -> gate.at
     }
     var ms = startMs
@@ -57,6 +57,12 @@ internal class SnowTimeline(
     val waiting get() = stops.getOrNull(index)?.takeIf { stopAt(it) == ms }
     val complete get() = ms == finishMs && waiting == null
     val reading get() = ms < speechEndMs
+    // An early tap is an intention to turn, never a cue to seek past speech.
+    fun turnPostcard(): Boolean {
+        if (id != "reply" || reading) return false
+        if (ms < TURN.at) advance(TURN.at - ms)
+        return accept(TURN)
+    }
     var held = 0
         private set
     val taps = mutableListOf<Int>()

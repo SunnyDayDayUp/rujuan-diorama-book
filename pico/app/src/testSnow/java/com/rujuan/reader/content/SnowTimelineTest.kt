@@ -5,6 +5,31 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class SnowTimelineTest {
+    @Test fun homecomingNeverCutsTheLineOrConsumesTwoTurns() {
+        for (end in listOf(0, 2400, 7240, 9500)) {
+            val c = SnowTimeline("reply",6000,0,false,end)
+            if (end > 0) {
+                c.advance(end - 1)
+                assertFalse(c.turnPostcard())
+                assertTrue(c.reading)
+                c.advance(1)
+            }
+            assertTrue(c.turnPostcard())
+            assertEquals(maxOf(end, TURN.at), c.ms)
+            assertFalse(c.turnPostcard())
+        }
+    }
+
+    @Test fun lateTapWaitsAtTheActualEndEvenBeyondTheSixSecondShot() {
+        val c = SnowTimeline("reply",6000,0,false,7500)
+        c.advance(12000)
+        assertEquals(TURN,c.waiting)
+        assertFalse(c.reading)
+        assertFalse(c.complete)
+        assertTrue(c.turnPostcard())
+        assertTrue(c.complete)
+    }
+
     @Test fun everyFloatingChoiceMatchesItsTapPosition() {
         for (i in 0..2) for (offset in listOf(-.012f,0f,.012f))
             assertEquals(i,SnowRow.index(SnowRow.x(i)+offset))

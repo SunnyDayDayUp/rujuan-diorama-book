@@ -47,6 +47,7 @@ internal class SnowMotion(assets: AssetManager, id: String, root: Entity, privat
     private val falling = mutableListOf<Entity>()
     private var envelope: Entity? = null
     val deviceHandoff = shotStart != null && id == "post-15"
+    val windowMeeting = shotStart != null && id == "window-49"
     private val tracks: List<Track>
     private var frame = -1
     init {

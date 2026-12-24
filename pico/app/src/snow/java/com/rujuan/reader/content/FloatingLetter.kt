@@ -53,6 +53,24 @@ private fun Envelope(face: LetterFace, action: () -> Unit) {
 }
 
 @Composable
+private fun Homecoming(reveal: Float, action: () -> Unit) {
+    // The smaller note rises out of the original envelope during the last
+    // clause. Keep the outer hit target and the letter's room pose stationary.
+    Box(Modifier.size(510.dp,508.dp).tappable(action), contentAlignment = Alignment.Center) {
+        Column(Modifier.offset(y = (26f - 158f * reveal).dp).size(412.dp,262.dp)
+            .background(Color(0xfffffcf1), RoundedCornerShape(8.dp))
+            .border(2.dp, pineInk, RoundedCornerShape(8.dp)).padding(26.dp)) {
+            Ink("亲爱的圣诞老人，", 24, pineInk)
+            Ink("✦     ✦     ✦", 21, berry, Modifier.padding(top=14.dp))
+        }
+        LetterPaper(318, Modifier.offset(y=55.dp), "12.25") {
+            Ink("圣诞老人  收", 30, ink, Modifier.align(Alignment.Center))
+            Ink("✦", 32, berry, Modifier.align(Alignment.BottomCenter))
+        }
+    }
+}
+
+@Composable
 private fun Invitation(copy: LetterCopy, action: () -> Unit) {
     LetterPaper(630) {
         Ink("极 地 工 坊",22,pineInk)
@@ -134,11 +152,12 @@ internal fun FloatingLetter(
     face: LetterFace, copy: LetterCopy, hint: String, caption: Cue?,
     snowing: Boolean, canPull: Boolean, pulled: Boolean, quiet: Boolean,
     action: () -> Unit, drag: (Float) -> Unit, back: () -> Unit, replay: () -> Unit,
-    toggleVoice: () -> Unit, close: () -> Unit
+    toggleVoice: () -> Unit, close: () -> Unit, backLabel: String = "回到书页", reveal: Float? = null
 ) {
     Box(Modifier.width(1144.dp), contentAlignment = Alignment.Center) {
         when (face) {
-            LetterFace.ENVELOPE, LetterFace.POSTCARD, LetterFace.WISH, LetterFace.ADDRESS -> Envelope(face,action)
+            LetterFace.POSTCARD -> if (reveal != null) Homecoming(reveal,action) else Envelope(face,action)
+            LetterFace.ENVELOPE, LetterFace.WISH, LetterFace.ADDRESS -> Envelope(face,action)
             LetterFace.INVITATION -> Invitation(copy, action)
             LetterFace.REPLY -> Card(copy,snowing,canPull,pulled,action,drag)
             LetterFace.WISH_OPEN -> WishPaper(copy.wish,action)
@@ -155,7 +174,7 @@ internal fun FloatingLetter(
                 if (more) {
                     Hint("重读",replay)
                     Hint(if (quiet) "开启朗读" else "静音",toggleVoice)
-                    Hint("回到书页",back)
+                    Hint(backLabel,back)
                     Hint("合书",close)
                 }
                 Hint(if (more) "收起" else "更多") { more = !more }
