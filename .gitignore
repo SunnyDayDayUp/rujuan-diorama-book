@@ -40,3 +40,6 @@ studio/web/window-snow/player.js
 /stories/window-snow/snow-reader/voice/*.wav
 /stories/window-snow/workshop/assets/v[0-5].wav
 /stories/paper-boat/reader/narration/*.m4a
+
+# Shared file contents and scratch builds of the preview version store
+/stories/*/versions/.store/
